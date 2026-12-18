@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearance-subnet"
+version = "0.1.0"
+license = "MIT"
+description = "Clearance: a Bittensor subnet of sealed forecasts graded by Brazil's trademark examiners"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "bittensor==11.3.11",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "lxml>=5",
+]
+
+[project.optional-dependencies]
+miner = ["scipy>=1.11", "scikit-learn>=1.4"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+clearance-sim = "clearance.sim:main"
+
+[tool.setuptools.packages.find]
+include = ["clearance*"]

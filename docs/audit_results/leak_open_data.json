@@ -1,0 +1,138 @@
+{
+ "dump_date": "2026-12-12",
+ "issue": 2919,
+ "decided": 9398,
+ "queue_undecided": 48244,
+ "queue_pub_range": [
+  2847,
+  2852
+ ],
+ "base_rate": {
+  "approve": 0.7461161949350926,
+  "refuse": 0.22855926792934667,
+  "suspend": 0.025324537135560758
+ },
+ "by_status": [
+  {
+   "code": "IPAS006",
+   "desc": "Aguardando prazo de apresentação de oposição",
+   "n_decided": 8881,
+   "n_approve": 6658,
+   "n_refuse": 1994,
+   "n_suspend": 229,
+   "approve_share": 0.7496903501857899,
+   "n_queue_undecided": 33599,
+   "lift_vs_queue": 1.3568860776335314
+  },
+  {
+   "code": "IPAS209",
+   "desc": "Para liberar para exame de mérito (pedido de registro sem oposição)",
+   "n_decided": 249,
+   "n_approve": 166,
+   "n_refuse": 79,
+   "n_suspend": 4,
+   "approve_share": 0.6666666666666666,
+   "n_queue_undecided": 1078,
+   "lift_vs_queue": 1.185737225107304
+  },
+  {
+   "code": "IPAS016",
+   "desc": "Aguardando cumprimento de exigência de mérito",
+   "n_decided": 205,
+   "n_approve": 146,
+   "n_refuse": 56,
+   "n_suspend": 3,
+   "approve_share": 0.7121951219512195,
+   "n_queue_undecided": 3337,
+   "lift_vs_queue": 0.31535921254868204
+  },
+  {
+   "code": "IPAS389",
+   "desc": "Aguardando exame de conformidade de oposições",
+   "n_decided": 18,
+   "n_approve": 10,
+   "n_refuse": 7,
+   "n_suspend": 1,
+   "approve_share": 0.5555555555555556,
+   "n_queue_undecided": 30,
+   "lift_vs_queue": 3.080059587146201
+  },
+  {
+   "code": "IPAS460",
+   "desc": "Em exame de mérito",
+   "n_decided": 16,
+   "n_approve": 12,
+   "n_refuse": 4,
+   "n_suspend": 0,
+   "approve_share": 0.75,
+   "n_queue_undecided": 31,
+   "lift_vs_queue": 2.649513623351571
+  },
+  {
+   "code": "IPAS015",
+   "desc": "Em exame de mérito",
+   "n_decided": 11,
+   "n_approve": 10,
+   "n_refuse": 0,
+   "n_suspend": 1,
+   "approve_share": 0.9090909090909091,
+   "n_queue_undecided": 1,
+   "lift_vs_queue": 56.46775909768036
+  },
+  {
+   "code": "IPAS096",
+   "desc": "Para solicitação para exame de mérito de pedido de registro sem oposição",
+   "n_decided": 9,
+   "n_approve": 4,
+   "n_refuse": 5,
+   "n_suspend": 0,
+   "approve_share": 0.4444444444444444,
+   "n_queue_undecided": 11,
+   "lift_vs_queue": 4.200081255199365
+  },
+  {
+   "code": "IPAS089",
+   "desc": "Aguardando manifestação sobre oposição",
+   "n_decided": 3,
+   "n_approve": 2,
+   "n_refuse": 1,
+   "n_suspend": 0,
+   "approve_share": 0.6666666666666666,
+   "n_queue_undecided": 5575,
+   "lift_vs_queue": 0.00276238527995175
+  },
+  {
+   "code": "IPAS723",
+   "desc": "Verificando origem do pedido para fins de liberação para exame de mérito (pedido sem oposição)",
+   "n_decided": 3,
+   "n_approve": 3,
+   "n_refuse": 0,
+   "n_suspend": 0,
+   "approve_share": 1.0,
+   "n_queue_undecided": 7,
+   "lift_vs_queue": 2.200042562247287
+  },
+  {
+   "code": "IPAS210",
+   "desc": "Para liberar para exame de mérito (pedido de registro com oposição)",
+   "n_decided": 2,
+   "n_approve": 0,
+   "n_refuse": 2,
+   "n_suspend": 0,
+   "approve_share": 0.0,
+   "n_queue_undecided": 441,
+   "lift_vs_queue": 0.023280873674574463
+  },
+  {
+   "code": "IPAS624",
+   "desc": "Aguardando prazo manual para prosseguir na notificação de oposição",
+   "n_decided": 1,
+   "n_approve": 1,
+   "n_refuse": 0,
+   "n_suspend": 0,
+   "approve_share": 1.0,
+   "n_queue_undecided": 0,
+   "lift_vs_queue": null
+  }
+ ]
+}

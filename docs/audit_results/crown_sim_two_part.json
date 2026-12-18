@@ -1,0 +1,100 @@
+{
+ "rule": {
+  "score": "two_part",
+  "looks": 12,
+  "boot": 200,
+  "margin": 0.03,
+  "obf_c": 2.05,
+  "stride": 4,
+  "n_windows": 24,
+  "items_per_week": 250.0
+ },
+ "null": {
+  "trials": 960,
+  "false_crowns": 0,
+  "rate": 0.0,
+  "rate_ci95": [
+   0.0,
+   0.003985717155184006
+  ],
+  "looks_when_crowned": []
+ },
+ "power": {
+  "r1_over_r0": {
+   "windows": 24,
+   "crowned": 24,
+   "rate": 1.0,
+   "median_look": 1.0,
+   "mean_err_head": 0.39424288362945986,
+   "mean_err_chal": 0.3187630247567652
+  },
+  "r1_over_none": {
+   "windows": 24,
+   "crowned": 24,
+   "rate": 1.0,
+   "median_look": 1.0,
+   "mean_err_head": 0.4047444023668638,
+   "mean_err_chal": 0.3187630247567652
+  },
+  "r1_over_r1a": {
+   "windows": 24,
+   "crowned": 0,
+   "rate": 0.0,
+   "median_look": null,
+   "mean_err_head": 0.3248133294801098,
+   "mean_err_chal": 0.3187630247567652
+  },
+  "r1_over_r1b": {
+   "windows": 24,
+   "crowned": 0,
+   "rate": 0.0,
+   "median_look": null,
+   "mean_err_head": 0.3254264559995054,
+   "mean_err_chal": 0.3187630247567652
+  }
+ },
+ "mde": [
+  {
+   "fraction_from_r1": 0.05,
+   "error_reduction": 0.009337551275577494,
+   "windows": 120,
+   "crown_rate": 0.0,
+   "median_look": null
+  },
+  {
+   "fraction_from_r1": 0.1,
+   "error_reduction": 0.018979184523972716,
+   "windows": 120,
+   "crown_rate": 0.0,
+   "median_look": null
+  },
+  {
+   "fraction_from_r1": 0.15,
+   "error_reduction": 0.028989188522025432,
+   "windows": 120,
+   "crown_rate": 0.0,
+   "median_look": null
+  },
+  {
+   "fraction_from_r1": 0.2,
+   "error_reduction": 0.038884753146571804,
+   "windows": 120,
+   "crown_rate": 0.20833333333333334,
+   "median_look": 9.0
+  },
+  {
+   "fraction_from_r1": 0.3,
+   "error_reduction": 0.05711415499120678,
+   "windows": 120,
+   "crown_rate": 0.9833333333333333,
+   "median_look": 7.0
+  },
+  {
+   "fraction_from_r1": 0.5,
+   "error_reduction": 0.09755241342195502,
+   "windows": 120,
+   "crown_rate": 1.0,
+   "median_look": 2.0
+  }
+ ]
+}

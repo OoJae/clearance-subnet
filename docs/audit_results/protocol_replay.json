@@ -1,0 +1,1188 @@
+{
+ "issues": [
+  2815,
+  2918
+ ],
+ "drand": "live",
+ "insider_agent_items": 508,
+ "insider_class": "35",
+ "insider_class_items": 6223,
+ "insider_counterfactual": {
+  "insider_1firm": {
+   "looks": 99,
+   "crowned": 0,
+   "would_be_crowned_without_removal_groups": 0
+  },
+  "insider_1class": {
+   "looks": 99,
+   "crowned": 0,
+   "would_be_crowned_without_removal_groups": 96
+  }
+ },
+ "crowns": [
+  {
+   "hotkey": "R1",
+   "issue": 2815,
+   "d": "0.102219392"
+  }
+ ],
+ "ledger": [
+  {
+   "miner": "owner_R0",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.3943515148846154,
+   "gate_failures": {
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "R1",
+   "crowns": 1,
+   "weight_share": 1.0,
+   "mean_error": 0.3191925528846154,
+   "gate_failures": {
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "R1_variant",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.32245024841718,
+   "gate_failures": {
+    "no_commitment": 2623,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "clone_of_R1",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.317945884454141,
+   "gate_failures": {
+    "no_commitment": 2623,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "insider_1firm",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.312491077215948,
+   "gate_failures": {
+    "no_commitment": 2623,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "insider_1class",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.23160542997091033,
+   "gate_failures": {
+    "no_commitment": 2623,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "withholder",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.4447955478076923,
+   "gate_failures": {
+    "missing_reveal": 4994,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "late_sealer",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 1.2284615384615385,
+   "gate_failures": {
+    "G1_late": 25997,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "wrong_queue",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 1.2284615384615385,
+   "gate_failures": {
+    "G2_queue": 25997,
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "always_none",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.45703846153846156,
+   "gate_failures": {
+    "no_week": 3
+   }
+  },
+  {
+   "miner": "climatology",
+   "crowns": 0,
+   "weight_share": 0.0,
+   "mean_error": 0.40484005,
+   "gate_failures": {
+    "no_week": 3
+   }
+  }
+ ],
+ "seconds": 837,
+ "timeline": [
+  {
+   "issue": 2815,
+   "date": "2024-12-17",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": [
+    {
+     "issue": 2815,
+     "event": "crown",
+     "hotkey": "R1",
+     "d": "0.102219392",
+     "dethroned": "owner_R0"
+    }
+   ]
+  },
+  {
+   "issue": 2816,
+   "date": "2024-12-24",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2817,
+   "date": "2024-12-31",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2818,
+   "date": "2025-01-07",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2819,
+   "date": "2025-01-14",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2820,
+   "date": "2025-01-21",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2821,
+   "date": "2025-01-28",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2822,
+   "date": "2025-02-04",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2823,
+   "date": "2025-02-11",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2824,
+   "date": "2025-02-18",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2825,
+   "date": "2025-02-25",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2826,
+   "date": "2025-03-06",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2827,
+   "date": "2025-03-11",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2828,
+   "date": "2025-03-18",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2829,
+   "date": "2025-03-25",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2830,
+   "date": "2025-04-01",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2831,
+   "date": "2025-04-08",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2832,
+   "date": "2025-04-15",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2833,
+   "date": "2025-04-23",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2834,
+   "date": "2025-04-29",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2835,
+   "date": "2025-05-06",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2836,
+   "date": "2025-05-13",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2837,
+   "date": "2025-05-20",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2838,
+   "date": "2025-05-27",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2839,
+   "date": "2025-06-03",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2840,
+   "date": "2025-06-10",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2841,
+   "date": "2025-06-17",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2842,
+   "date": "2025-06-24",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2843,
+   "date": "2025-07-01",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2844,
+   "date": "2025-07-08",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2845,
+   "date": "2025-07-15",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2846,
+   "date": "2025-07-22",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2847,
+   "date": "2025-07-29",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2848,
+   "date": "2025-08-05",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2849,
+   "date": "2025-08-12",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2850,
+   "date": "2025-08-19",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2851,
+   "date": "2025-08-26",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2852,
+   "date": "2025-09-02",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2853,
+   "date": "2025-09-09",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2854,
+   "date": "2025-09-16",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2855,
+   "date": "2025-09-23",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2856,
+   "date": "2025-09-30",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2857,
+   "date": "2025-10-07",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2858,
+   "date": "2025-10-14",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2859,
+   "date": "2025-10-21",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2860,
+   "date": "2025-10-28",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2861,
+   "date": "2025-11-04",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2862,
+   "date": "2025-11-11",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2863,
+   "date": "2025-11-18",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2864,
+   "date": "2025-11-25",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2865,
+   "date": "2025-12-02",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2866,
+   "date": "2025-12-09",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2867,
+   "date": "2025-12-16",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2868,
+   "date": "2025-12-23",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2869,
+   "date": "2025-12-30",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2870,
+   "date": "2026-01-06",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2871,
+   "date": "2026-01-13",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2872,
+   "date": "2026-01-21",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2873,
+   "date": "2026-01-27",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2874,
+   "date": "2026-02-03",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2875,
+   "date": "2026-02-10",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2876,
+   "date": "2026-02-18",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2877,
+   "date": "2026-02-24",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2878,
+   "date": "2026-03-03",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2879,
+   "date": "2026-03-10",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2880,
+   "date": "2026-03-17",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2881,
+   "date": "2026-03-24",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2882,
+   "date": "2026-03-31",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2883,
+   "date": "2026-04-07",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2884,
+   "date": "2026-04-14",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2885,
+   "date": "2026-04-22",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2886,
+   "date": "2026-04-28",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2887,
+   "date": "2026-05-05",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2888,
+   "date": "2026-05-12",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2889,
+   "date": "2026-05-19",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2890,
+   "date": "2026-05-26",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2891,
+   "date": "2026-06-02",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2892,
+   "date": "2026-06-09",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2893,
+   "date": "2026-06-16",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2894,
+   "date": "2026-06-23",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2895,
+   "date": "2026-06-30",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2896,
+   "date": "2026-07-07",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2897,
+   "date": "2026-07-14",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2898,
+   "date": "2026-07-21",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2899,
+   "date": "2026-07-28",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2900,
+   "date": "2026-08-04",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2901,
+   "date": "2026-08-11",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2902,
+   "date": "2026-08-18",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2903,
+   "date": "2026-08-25",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2904,
+   "date": "2026-09-01",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2905,
+   "date": "2026-09-08",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2906,
+   "date": "2026-09-15",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2907,
+   "date": "2026-09-22",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2908,
+   "date": "2026-09-29",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2909,
+   "date": "2026-10-06",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2910,
+   "date": "2026-10-13",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2911,
+   "date": "2026-10-20",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2912,
+   "date": "2026-10-27",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2913,
+   "date": "2026-11-03",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2914,
+   "date": "2026-11-10",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2915,
+   "date": "2026-11-17",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2916,
+   "date": "2026-11-24",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2917,
+   "date": "2026-12-01",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  },
+  {
+   "issue": 2918,
+   "date": "2026-12-08",
+   "scored": 250,
+   "head": "R1",
+   "weights": {
+    "R1": 65535
+   },
+   "events": []
+  }
+ ]
+}

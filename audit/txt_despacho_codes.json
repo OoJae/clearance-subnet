@@ -1,0 +1,1429 @@
+{
+ "_meta": {
+  "source": "No legend of the numeric despacho codes exists in the text-era files (each rm{n}.txt holds only entries). Every meaning below is INFERRED from the entry text of RM1800, RM2000, RM2100 and RM2200; none is official.",
+  "confidence": {
+   "high": "the complement names the act (e.g. 'PRORROGADO', 'DEFERIDO', 'CONCEDIDO', 'ANOTADA A PENHORA') or its defining LPI provision (art. 142 I) in nearly all entries",
+   "medium": "implied by complement content, legal basis and layout, but the act name is not printed"
+  },
+  "meaning_null": "code seen but its act could not be determined from the text; 'observed' says what the entries contain",
+  "no_line_date": "what the date on the entry's No. line is, from comparison with XML data-deposito and a process-number model: 'filing' for codes < 500 (application stage), 'registration_term_start' for codes >= 500 (registration stage)",
+  "xml_analog": "XML-era IPAS code with the same apparent meaning (an inference, useful for joining with rpi_labels.py)",
+  "acts_c": "in parsed records the code appears as acts[].c = 'TXT' + key"
+ },
+ "003": {
+  "meaning": "Publicação do pedido de registro para oposição (first publication of a new application)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "No complement on any of 8302 entries; every entry carries the full application data (mark, presentation, Nice class and spec); filing date median 148 days before the issue (p10 32, p90 238). Code 004 republishes the same data 'POR INCORREÇÃO ...'.",
+  "xml_analog": "IPAS009",
+  "no_line_date": "filing",
+  "n_seen": 8302,
+  "n_by_issue": {
+   "RM1800": 1662,
+   "RM2000": 800,
+   "RM2100": 1457,
+   "RM2200": 4383
+  }
+ },
+ "004": {
+  "meaning": "Republicação do pedido (application data republished after a correction or change; complement gives the reason)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "393/434 complements read 'POR INCORREÇÃO NA ESPECIFICAÇÃO/MARCA/NO NOME DO TITULAR', 'POR ALTERAÇÃO NA ESPECIFICAÇÃO', 'PARA INCLUSÃO DE PRODUTOS', 'POR PERDA DA PRIORIDADE UNIONISTA'; full application data as in 003.",
+  "no_line_date": "filing",
+  "n_seen": 434,
+  "n_by_issue": {
+   "RM1800": 69,
+   "RM2000": 144,
+   "RM2100": 135,
+   "RM2200": 86
+  }
+ },
+ "009": {
+  "meaning": "Notificação de oposição (an opposition was filed; complement names the opponent(s) or the opposition petition)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "RM1800 complements read 'OPON: <opponent>' / 'OPON (1): ... OPON (2): ...'; later issues give the petition ('PET.ELETRÔNICA: 8501... DE dd/mm/yyyy'); corrections read 'EM RETIFICAÇÃO À NOTIFICAÇÃO DE OPOSIÇÃO PUBLICADA NA RPI 2051 ... OMISSÃO DE UM OPONENTE'. 1085/1088 complements start with OPON or PET.",
+  "xml_analog": "IPAS423",
+  "no_line_date": "filing",
+  "n_seen": 1088,
+  "n_by_issue": {
+   "RM1800": 290,
+   "RM2000": 119,
+   "RM2100": 307,
+   "RM2200": 372
+  }
+ },
+ "010": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 55,
+  "n_by_issue": {
+   "RM1800": 8,
+   "RM2000": 6,
+   "RM2100": 3,
+   "RM2200": 38
+  }
+ },
+ "011": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 53,
+  "n_by_issue": {
+   "RM2200": 53
+  }
+ },
+ "015": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 10,
+  "n_by_issue": {
+   "RM1800": 10
+  }
+ },
+ "025": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 32,
+  "n_by_issue": {
+   "RM1800": 25,
+   "RM2100": 3,
+   "RM2200": 4
+  }
+ },
+ "027": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "2/3 complements 'ESPECIFICAÇÃO GENÉRICA.'",
+  "no_line_date": "filing",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM1800": 3
+  }
+ },
+ "030": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "filing",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM1800": 3
+  }
+ },
+ "035": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "11/26 complements, about half requirement phrasing",
+  "no_line_date": "filing",
+  "n_seen": 26,
+  "n_by_issue": {
+   "RM1800": 24,
+   "RM2000": 2
+  }
+ },
+ "041": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "31/67 complements, 20 of them requirement phrasing; 36 entries have no complement",
+  "no_line_date": "filing",
+  "n_seen": 67,
+  "n_by_issue": {
+   "RM1800": 19,
+   "RM2000": 10,
+   "RM2100": 8,
+   "RM2200": 30
+  }
+ },
+ "050": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 5,
+  "n_by_issue": {
+   "RM1800": 5
+  }
+ },
+ "060": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 1
+  }
+ },
+ "090": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 403,
+  "n_by_issue": {
+   "RM1800": 188,
+   "RM2000": 79,
+   "RM2100": 47,
+   "RM2200": 89
+  }
+ },
+ "091": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 28,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 21,
+   "RM2100": 4,
+   "RM2200": 1
+  }
+ },
+ "097": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "filing",
+  "n_seen": 10,
+  "n_by_issue": {
+   "RM2000": 2,
+   "RM2100": 2,
+   "RM2200": 6
+  }
+ },
+ "100": {
+  "meaning": "Indeferimento do pedido (refusal); complement = statutory grounds and the earlier marks relied on, e.g. 'INCISO XIX DO ART. 124 DA LPI. REGS. 006139167, 006813356 ...'",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "1981/1992 complements cite LPI refusal grounds (art. 124 incisos, 125, 126, 128, CUP 6bis) and the entry carries the full application data; no requirement phrasing (1/1984). The word INDEFERIMENTO itself is not printed, so this is inferred from content, not stated.",
+  "xml_analog": "IPAS024",
+  "no_line_date": "filing",
+  "n_seen": 1992,
+  "n_by_issue": {
+   "RM1800": 236,
+   "RM2000": 353,
+   "RM2100": 916,
+   "RM2200": 487
+  }
+ },
+ "125": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complements cite 'ART. 134 ...'/'ART. 135 C/C §...' plus a name and petition",
+  "no_line_date": "filing",
+  "n_seen": 12,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 9,
+   "RM2100": 2
+  }
+ },
+ "139": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement on 40/42; filed ~1 month before the issue",
+  "no_line_date": "filing",
+  "n_seen": 42,
+  "n_by_issue": {
+   "RM2200": 42
+  }
+ },
+ "141": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "filing",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM2200": 3
+  }
+ },
+ "145": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement on 6236/6241, no mark data; mostly older applications; 6218 entries in RM2100 alone",
+  "no_line_date": "filing",
+  "n_seen": 6241,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 12,
+   "RM2100": 6218,
+   "RM2200": 9
+  }
+ },
+ "150": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "187/187 complements cite a paragraph of an LPI article ('PARÁGRAFO ÚNICO DO ART. 162', 'PARÁGRAFO SEGUNDO DO ART. ...'); the act is not determinable.",
+  "no_line_date": "filing",
+  "n_seen": 187,
+  "n_by_issue": {
+   "RM1800": 9,
+   "RM2000": 46,
+   "RM2100": 23,
+   "RM2200": 109
+  }
+ },
+ "152": {
+  "meaning": "Processo agrupado a outro processo (complement names the absorbing process); the act name itself is not printed",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "14/14 complements: 'POR TER SIDO AGRUPADO AO PROCESSO: 815296827.'",
+  "no_line_date": "filing",
+  "n_seen": 14,
+  "n_by_issue": {
+   "RM1800": 14
+  }
+ },
+ "155": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complement is only a petition reference",
+  "no_line_date": "filing",
+  "n_seen": 88,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 3,
+   "RM2100": 13,
+   "RM2200": 70
+  }
+ },
+ "160": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "1 entry: 'ART. 224 DA LPI PET ...'",
+  "no_line_date": "filing",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM2100": 1
+  }
+ },
+ "165": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complements 'ART. 224 DA LPI ...' with petition and assignee",
+  "no_line_date": "filing",
+  "n_seen": 15,
+  "n_by_issue": {
+   "RM1800": 3,
+   "RM2100": 11,
+   "RM2200": 1
+  }
+ },
+ "170": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition references concerning divisions (desdobramento)",
+  "no_line_date": "filing",
+  "n_seen": 14,
+  "n_by_issue": {
+   "RM1800": 10,
+   "RM2100": 4
+  }
+ },
+ "171": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition references with a reason (e.g. art. 159 § 1)",
+  "no_line_date": "filing",
+  "n_seen": 23,
+  "n_by_issue": {
+   "RM1800": 6,
+   "RM2100": 9,
+   "RM2200": 8
+  }
+ },
+ "175": {
+  "meaning": "Petição prejudicada / sem objeto (complement names the petition: 'PET ..., POR CARECER DE OBJETO')",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "98/109 complements say 'POR CARECER DE OBJETO' or 'FICA PREJUDICADO ...'.",
+  "no_line_date": "filing",
+  "n_seen": 109,
+  "n_by_issue": {
+   "RM1800": 5,
+   "RM2000": 35,
+   "RM2100": 46,
+   "RM2200": 23
+  }
+ },
+ "180": {
+  "meaning": "Não conhecimento de petição (LPI art. 219: e.g. filed out of time, inciso I)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "62/70 complements name a petition and cite 'INCISO I DO ART. 219 DA LPI'; one cites 'FALTA DE FUNDAMENTAÇÃO LEGAL' (art. 219 II).",
+  "no_line_date": "filing",
+  "n_seen": 70,
+  "n_by_issue": {
+   "RM1800": 7,
+   "RM2000": 6,
+   "RM2100": 43,
+   "RM2200": 14
+  }
+ },
+ "185": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition references, mixed reasons",
+  "no_line_date": "filing",
+  "n_seen": 15,
+  "n_by_issue": {
+   "RM1800": 3,
+   "RM2000": 6,
+   "RM2100": 6
+  }
+ },
+ "191": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "filing",
+  "n_seen": 5,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 3,
+   "RM2100": 1
+  }
+ },
+ "208": {
+  "meaning": "Anotação de ônus/restrição sobre o pedido (penhora, garantia, arrolamento ...)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "10/11 complements: 'ANOTADA A CONCESSÃO DA PRESENTE MARCA C[OMO GARANTIA] ...', 'ANOTADO O ARROLAMENTO DA PRESENTE MARCA ...'.",
+  "no_line_date": "filing",
+  "n_seen": 11,
+  "n_by_issue": {
+   "RM1800": 3,
+   "RM2100": 1,
+   "RM2200": 7
+  }
+ },
+ "209": {
+  "meaning": "Concessão de prazo adicional (60 dias)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "4/4 complements: 'CONCEDIDO O PRAZO ADICIONAL DE 60 (SESSENTA) DIAS'.",
+  "no_line_date": "filing",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM1800": 4
+  }
+ },
+ "210": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "59/59 complements are only 'INDEFERIMENTO.' or 'INDEFERIMENTO PARCIAL.' and the entry has no mark data; it may be an appeal against a (partial) refusal, but that is not stated.",
+  "no_line_date": "filing",
+  "n_seen": 59,
+  "n_by_issue": {
+   "RM1800": 5,
+   "RM2000": 14,
+   "RM2100": 35,
+   "RM2200": 5
+  }
+ },
+ "211": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "mixed: 'ANOTAÇÃO DE TRANSFERÊNCIA.', 'ARQUIVAMENTO EX-OFICIO.'",
+  "no_line_date": "filing",
+  "n_seen": 6,
+  "n_by_issue": {
+   "RM2000": 4,
+   "RM2100": 2
+  }
+ },
+ "230": {
+  "meaning": "Anotação de alteração de nome e/ou sede do titular (application stage)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "681/684 complements: 'NOME ALTERADO.', 'SEDE ALTERADA.', 'NOME E SEDE ALTERADOS.'",
+  "no_line_date": "filing",
+  "n_seen": 684,
+  "n_by_issue": {
+   "RM1800": 140,
+   "RM2000": 174,
+   "RM2100": 230,
+   "RM2200": 140
+  }
+ },
+ "235": {
+  "meaning": "Anotação de transferência/cessão (application stage); complement names the assignor (CED. = cedente)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "281/281 complements begin 'CED.' / 'CED.1 -' followed by a company name; the Tit. line shows the new holder.",
+  "no_line_date": "filing",
+  "n_seen": 281,
+  "n_by_issue": {
+   "RM1800": 8,
+   "RM2000": 121,
+   "RM2100": 107,
+   "RM2200": 45
+  }
+ },
+ "241": {
+  "meaning": "Sobrestamento do exame (stay) until the earlier applications/registrations listed in the complement are decided",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "770/805 complements are bare lists: 'PED. 821384031.', 'PEDS. 815349505, 815349530', 'REG. 812911601 SUB JUDICE', '816932670 (REGISTRO COM CADUCIDADE) E PEDIDOS: ...', 'PED.EXIG. 901703540', 'CAD.AG.REC. 819294802.'",
+  "xml_analog": "IPAS142",
+  "no_line_date": "filing",
+  "n_seen": 805,
+  "n_by_issue": {
+   "RM1800": 135,
+   "RM2000": 280,
+   "RM2100": 194,
+   "RM2200": 196
+  }
+ },
+ "242": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "'REG. nnn EM EXAME DE TRANSFERÊNCIA'",
+  "no_line_date": "filing",
+  "n_seen": 8,
+  "n_by_issue": {
+   "RM2000": 2,
+   "RM2100": 6
+  }
+ },
+ "243": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "mixed: 'FICA PREJUDICADO O EXAME DA TRANSFERÊNCIA ...', 'PET ... ATÉ DECISÃO FINAL ...'",
+  "no_line_date": "filing",
+  "n_seen": 45,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 7,
+   "RM2100": 37
+  }
+ },
+ "251": {
+  "meaning": "Notificação de ação judicial envolvendo o pedido (complement identifies the lawsuit)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "4/4 complements: 'AÇÃO ORDINÁRIA DECLARATÓRIA DE DIREITO AO REGISTRO DE MARCA ...'. Only 4 seen.",
+  "no_line_date": "filing",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM2100": 4
+  }
+ },
+ "252": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "judicial: 'ANULADO O ATO ADMINISTRATIVO ... FACE AO ACÓRDÃO ...', 'AÇÃO EXTINTA SEM RESOLUÇÃO DE MÉRITO ...'",
+  "no_line_date": "filing",
+  "n_seen": 7,
+  "n_by_issue": {
+   "RM2000": 2,
+   "RM2100": 3,
+   "RM2200": 2
+  }
+ },
+ "269": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "Especific./Apostila layout, complement usually absent or repeats the apostila",
+  "no_line_date": "filing",
+  "n_seen": 44,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 17,
+   "RM2100": 8,
+   "RM2200": 18
+  }
+ },
+ "270": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement, no mark data",
+  "no_line_date": "filing",
+  "n_seen": 94,
+  "n_by_issue": {
+   "RM1800": 5,
+   "RM2000": 16,
+   "RM2100": 63,
+   "RM2200": 10
+  }
+ },
+ "276": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "filing",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM2100": 2
+  }
+ },
+ "280": {
+  "meaning": "Decisão de recurso (outcome stated in the complement: 'NEGO-LHE PROVIMENTO', 'DOU-LHE PROVIMENTO', 'MANTENHO O DEFERIMENTO')",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "8/11 complements say 'CONHEÇO DO RECURSO INTERPOSTO ...'; the others 'MANTENHO O DEFERIMENTO ...'.",
+  "no_line_date": "filing",
+  "n_seen": 11,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2100": 8,
+   "RM2200": 1
+  }
+ },
+ "285": {
+  "meaning": "Recurso contra indeferimento não provido (refusal maintained)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "3/4 complements: 'MANTIDO O INDEFERIMENTO DO PEDIDO DE REGISTRO ...'; 1: 'APENAS PELO ART. 124 INCISO XIX DA LPI.' Only 4 seen.",
+  "no_line_date": "filing",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM2000": 1,
+   "RM2100": 3
+  }
+ },
+ "286": {
+  "meaning": "Sobrestamento (stay) of a petition until the final decision named in the complement",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "6/7 complements: 'ATÉ DECISÃO FINAL DO PEDIDO DE PRORROGAÇÃO / DO EXAME DE TRANSFERÊNCIA ...'",
+  "no_line_date": "filing",
+  "n_seen": 7,
+  "n_by_issue": {
+   "RM1800": 6,
+   "RM2000": 1
+  }
+ },
+ "295": {
+  "meaning": "Anulação de despacho anterior (application stage); complement names the annulled act and its RPI",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "134/148 complements: 'DEFERIMENTO/EXIGÊNCIA/ARQUIVAMENTO/INDEFERIMENTO/SOBRESTAMENTO PUBLICADO NA RPI nnnn, DE ..., TENDO EM VISTA ...'.",
+  "no_line_date": "filing",
+  "n_seen": 148,
+  "n_by_issue": {
+   "RM1800": 27,
+   "RM2000": 16,
+   "RM2100": 54,
+   "RM2200": 51
+  }
+ },
+ "296": {
+  "meaning": "Anulação de despacho anterior (mostly transfers); complement names the act and its RPI",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "14/18 complements: 'TRANSFERÊNCIA PUBLICADA NA RPI nnnn ...', 'CANCELAMENTO EX OFFÍCIO PUBLICADO NA RPI ...'.",
+  "no_line_date": "filing",
+  "n_seen": 18,
+  "n_by_issue": {
+   "RM2000": 9,
+   "RM2100": 8,
+   "RM2200": 1
+  }
+ },
+ "351": {
+  "meaning": "Deferimento do pedido (allowance)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "35 complements read 'DEFERIDO CONFORME RESOLUÇÃO 123 ...' and 16 'EM RETIFICAÇÃO AO DEFERIMENTO PUBLICADO NA RPI ...'; full application data; the other complements adjust the specification or add an apostila.",
+  "xml_analog": "IPAS029",
+  "no_line_date": "filing",
+  "n_seen": 5289,
+  "n_by_issue": {
+   "RM1800": 558,
+   "RM2000": 1001,
+   "RM2100": 1336,
+   "RM2200": 2394
+  }
+ },
+ "353": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "national-class layout (Clas.Prod/Serv) with full mark data, usually no complement; 61 say 'ESPECIFICAÇÃO GENÉRICA.'; allowance vs grant not determinable",
+  "no_line_date": "filing",
+  "n_seen": 495,
+  "n_by_issue": {
+   "RM1800": 495
+  }
+ },
+ "400": {
+  "meaning": "Concessão de registro (grant)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "32 complements read 'CONCEDIDO CONFORME RESOLUÇÃO 123 ...'; full mark data, frequent apostilas; others note specification exclusions.",
+  "xml_analog": "IPAS158",
+  "no_line_date": "filing",
+  "n_seen": 5120,
+  "n_by_issue": {
+   "RM1800": 221,
+   "RM2000": 400,
+   "RM2100": 720,
+   "RM2200": 3779
+  }
+ },
+ "401": {
+  "meaning": "Retificação de despacho publicado anteriormente (complement names the RPI and the error)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "6/6: 'RPI 1772, DE 21/12/2004, TENDO EM VISTA INCORREÇÃO NA CLASSIFICAÇÃO', 'EM RETIFICAÇÃO AO DESPACHO PUBLICADO NA ...'. Only 6 seen.",
+  "no_line_date": "filing",
+  "n_seen": 6,
+  "n_by_issue": {
+   "RM1800": 3,
+   "RM2100": 2,
+   "RM2200": 1
+  }
+ },
+ "403": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "full mark data; complements remove items from the specification",
+  "no_line_date": "filing",
+  "n_seen": 25,
+  "n_by_issue": {
+   "RM1800": 25
+  }
+ },
+ "404": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "2 entries: 'RPI 1739, DE 04/05/2004, TENDO EM VISTA A OMISSÃO DA ESPECIFICAÇÃO DO PRODUTO.'",
+  "no_line_date": "filing",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 2
+  }
+ },
+ "450": {
+  "meaning": "Agrupamento de processos (this process absorbed others; complement lists them)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "44/49 complements: 'AGRUPOU PARCIALMENTE O PROCESSO ...', 'AGRUPOU OS PROCESSOS ... E ...', 'AGRUPADOR TOTAL DO PROCESSO ...'.",
+  "no_line_date": "filing",
+  "n_seen": 49,
+  "n_by_issue": {
+   "RM1800": 49
+  }
+ },
+ "511": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complement 'REQ.: <name>' or a petition reference; the date is a grant Tuesday in 100% of entries",
+  "no_line_date": "registration_term_start",
+  "n_seen": 155,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 69,
+   "RM2100": 81,
+   "RM2200": 4
+  }
+ },
+ "512": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complements cite LPI art. 124 grounds (one with a cited registration); only 5 seen",
+  "no_line_date": "registration_term_start",
+  "n_seen": 5,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2100": 3
+  }
+ },
+ "552": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complement is a petition reference (sometimes with a requester name)",
+  "no_line_date": "registration_term_start",
+  "n_seen": 106,
+  "n_by_issue": {
+   "RM1800": 5,
+   "RM2100": 26,
+   "RM2200": 75
+  }
+ },
+ "560": {
+  "meaning": "Anotação de alteração de nome e/ou sede do titular (registration stage)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "1678/1688 complements: 'SEDE ALTERADA.', 'NOME ALTERADO.', 'ALTERAÇÃO DE SEDE.'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1688,
+  "n_by_issue": {
+   "RM1800": 5,
+   "RM2000": 439,
+   "RM2100": 576,
+   "RM2200": 668
+  }
+ },
+ "565": {
+  "meaning": "Anotação de transferência/cessão (registration stage); complement names the assignor (CED. = cedente)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "545/546 complements begin 'CED.'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 546,
+  "n_by_issue": {
+   "RM1800": 88,
+   "RM2000": 143,
+   "RM2100": 235,
+   "RM2200": 80
+  }
+ },
+ "567": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "1 entry, petition reference",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM2000": 1
+  }
+ },
+ "569": {
+  "meaning": "Notificação de ação judicial envolvendo o registro (complement identifies the lawsuit)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "8/8 complements: 'AÇÃO ORDINÁRIA ... VF/RJ, AÇÃO Nº ...', 'AÇÃO DE NULIDADE DE REGISTRO DE MARCA ...'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 8,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 1,
+   "RM2100": 4,
+   "RM2200": 2
+  }
+ },
+ "570": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "judicial: 'MANTIDA A VIGÊNCIA DO REGISTRO, POR DETERMINAÇÃO ...', 'AÇÃO EXTINTA ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 19,
+  "n_by_issue": {
+   "RM1800": 10,
+   "RM2000": 6,
+   "RM2100": 2,
+   "RM2200": 1
+  }
+ },
+ "576": {
+  "meaning": "Concessão/devolução de prazo (60 dias)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "2/2: 'CONCEDIDO O PRAZO ADICIONAL DE 60 (SESSENTA) DIAS', 'DEVOLVIDO PRAZO DE 60 (SESSENTA) DIAS'. Only 2 seen.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2200": 1
+  }
+ },
+ "589": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "mixed: 'NÃO CONHECIMENTO DA PETIÇÃO DE PRORROGAÇÃO', 'INDEFERIMENTO DO PEDIDO DE ANOTAÇÃO ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 2
+  }
+ },
+ "590": {
+  "meaning": "Anotação de ônus/restrição sobre o registro (penhora, garantia, indisponibilidade, arrolamento)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "71/74 complements: 'ANOTADA A PENHORA DA PRESENTE MARCA ...', 'ANOTADA A INDISPONIBILIDADE/BLOQUEIO ...', 'ANOTADA A CONCESSÃO DA PRESENTE MARCA C[OMO GARANTIA] ...'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 74,
+  "n_by_issue": {
+   "RM1800": 10,
+   "RM2000": 12,
+   "RM2100": 8,
+   "RM2200": 44
+  }
+ },
+ "591": {
+  "meaning": "Anotação de levantamento de penhora",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "3/3: 'ANOTADO O LEVANTAMENTO DA PENHORA ...'. Only 3 seen.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM2100": 3
+  }
+ },
+ "610": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "1 entry: 'FACE A ESPECIFICAÇÃO GENÉRICA'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM1800": 1
+  }
+ },
+ "620": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM1800": 1
+  }
+ },
+ "660": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM2200": 4
+  }
+ },
+ "665": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 7,
+  "n_by_issue": {
+   "RM2000": 1,
+   "RM2100": 3,
+   "RM2200": 3
+  }
+ },
+ "670": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 8,
+  "n_by_issue": {
+   "RM2100": 5,
+   "RM2200": 3
+  }
+ },
+ "680": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 2
+  }
+ },
+ "690": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 37,
+  "n_by_issue": {
+   "RM1800": 29,
+   "RM2000": 2,
+   "RM2100": 3,
+   "RM2200": 3
+  }
+ },
+ "691": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM2100": 1
+  }
+ },
+ "695": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complements 'REFERENTE À EXPEDIÇÃO DE CERTIFICADO ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 7,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 4,
+   "RM2100": 1
+  }
+ },
+ "697": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM2100": 1
+  }
+ },
+ "698": {
+  "meaning": "Exigência (requirement: the applicant/holder/petitioner must supply documents, fees or clarification); whether formal, merit or petition-stage is not determinable from the text",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "Complements are imperative requirements ('APRESENTE ...', 'REAPRESENTE ...', 'PRESTE ESCLARECIMENTOS ...', 'COMPLEMENTE A RETRIBUIÇÃO ...', 'DEVE A RECORRENTE APRESENTAR ...'); >= 75% of this code's complements.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 21,
+  "n_by_issue": {
+   "RM2000": 7,
+   "RM2100": 5,
+   "RM2200": 9
+  }
+ },
+ "700": {
+  "meaning": "Extinção do registro pela expiração do prazo de vigência (LPI art. 142 I)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "4977/5005 complements: 'INCISO I DO ART. 142 DA LPI.' (art. 142 I: extinction by expiry of the term); variants 'ART. 142, INC. I, DA LPI.'; one cites inciso II with a correction note.",
+  "xml_analog": "IPAS161",
+  "no_line_date": "registration_term_start",
+  "n_seen": 5005,
+  "n_by_issue": {
+   "RM1800": 4951,
+   "RM2000": 8,
+   "RM2100": 25,
+   "RM2200": 21
+  }
+ },
+ "701": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition reference with a partial scope",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2200": 1
+  }
+ },
+ "702": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "1 entry: 'POR TER SIDO AGRUPADO AO REGISTRO: ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM1800": 1
+  }
+ },
+ "710": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "'ART. 134 C/C ... DA LPI' with assignee and petition",
+  "no_line_date": "registration_term_start",
+  "n_seen": 8,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2100": 7
+  }
+ },
+ "715": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "'ART. 224 DA LPI PET ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 3,
+  "n_by_issue": {
+   "RM2100": 3
+  }
+ },
+ "720": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "mostly 'ART. 224 DA LPI PET ...'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 34,
+  "n_by_issue": {
+   "RM1800": 3,
+   "RM2100": 31
+  }
+ },
+ "725": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "'ART. 224 C/C ART. 221 DA LPI. FALTA DE CUMPRIMENTO DE EXIGÊNCIA.'; only 4 seen",
+  "no_line_date": "registration_term_start",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM1800": 4
+  }
+ },
+ "730": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition references, mixed reasons",
+  "no_line_date": "registration_term_start",
+  "n_seen": 5,
+  "n_by_issue": {
+   "RM1800": 4,
+   "RM2000": 1
+  }
+ },
+ "735": {
+  "meaning": "Petição prejudicada / sem objeto (registration stage; complement names the petition)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "53/55 complements: 'PET ..., POR CARECER DE OBJETO ...'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 55,
+  "n_by_issue": {
+   "RM1800": 13,
+   "RM2000": 5,
+   "RM2100": 20,
+   "RM2200": 17
+  }
+ },
+ "736": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition reference 'POR FALTA DE CUMPRIMENTO DE EXIGÊNCIA'; only 2 seen",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2100": 1
+  }
+ },
+ "740": {
+  "meaning": "Não conhecimento de petição (LPI art. 219, registration stage)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "15/15 complements name a petition and cite 'INCISO I DO ART. 219 DA LPI' / 'FACE AO DISPOSTO NO INCISO I DO ART. 219'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 15,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 8,
+   "RM2100": 4,
+   "RM2200": 2
+  }
+ },
+ "745": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "petition references",
+  "no_line_date": "registration_term_start",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2100": 1,
+   "RM2200": 1
+  }
+ },
+ "786": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 6,
+  "n_by_issue": {
+   "RM2000": 2,
+   "RM2200": 4
+  }
+ },
+ "787": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 17,
+  "n_by_issue": {
+   "RM2100": 15,
+   "RM2200": 2
+  }
+ },
+ "795": {
+  "meaning": "Anulação de despacho anterior (registration stage); complement names the act and its RPI",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "58/67 complements: '<ACT> PUBLICADA NA RPI nnnn ...'; one reads 'ANULO A DECISÃO PROFERIDA NA RPI 2195 ... PARA REEXAME DA MATÉRIA'. Note: 1 of 6 modelled entries shows a filing date rather than a term start.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 67,
+  "n_by_issue": {
+   "RM1800": 32,
+   "RM2000": 12,
+   "RM2100": 12,
+   "RM2200": 11
+  }
+ },
+ "796": {
+  "meaning": "Anulação de despacho anterior (registration stage, mostly transfers)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "22/38 '... PUBLICADA NA RPI ...'; the rest 'RPI nnnn, DE dd/mm/yy, PARA REEXAME DA MATÉRIA'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 38,
+  "n_by_issue": {
+   "RM2000": 1,
+   "RM2100": 37
+  }
+ },
+ "820": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "complements 'NOS TERMOS DO ART. 168 DA LEI 9.279/96 ...' (administrative nullity); whether opening or decision is not stated",
+  "no_line_date": "registration_term_start",
+  "n_seen": 6,
+  "n_by_issue": {
+   "RM2100": 5,
+   "RM2200": 1
+  }
+ },
+ "821": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "Especific./Apostila layout, no complement; dates are grant Tuesdays",
+  "no_line_date": "registration_term_start",
+  "n_seen": 90,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 18,
+   "RM2100": 23,
+   "RM2200": 48
+  }
+ },
+ "822": {
+  "meaning": "Sobrestamento (stay) of an administrative proceeding until the final decision named in the complement",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "6/6: 'ATÉ DECISÃO FINAL SOBRE O PROCESSO Nº 817760300, MARCA \"DERMOVATE\", APONTADO COMO ANTERIORIDADE', 'SOBRESTADO O EXAME DO PROCESSO ADMINISTRATIVO ...'. Only 6 seen.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 6,
+  "n_by_issue": {
+   "RM2000": 1,
+   "RM2200": 5
+  }
+ },
+ "823": {
+  "meaning": "Decisão em processo administrativo de nulidade (all 11 seen: not upheld, registration maintained)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "11/11: 'CONHEÇO DOS PROCESSOS ADMINISTRATIVOS DE NULIDADE. NEGO-LHES PROVIMENTO ... MANTIDA A CONCESSÃO DO REGISTRO.'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 11,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 1,
+   "RM2100": 1,
+   "RM2200": 7
+  }
+ },
+ "844": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "Especific./Apostila layout, no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 4,
+  "n_by_issue": {
+   "RM2100": 1,
+   "RM2200": 3
+  }
+ },
+ "900": {
+  "meaning": "Caducidade do registro declarada (LPI art. 143)",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "180/196 'POR FALTA DE CONTESTAÇÃO.'; others 'POR FALTA DE USO EFETIVO DA MARCA, NOS TERMOS DO INCISO II DO ART. 143 DA LPI', 'NÃO COMPROVADO O USO DA MARCA ...'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 196,
+  "n_by_issue": {
+   "RM1800": 2,
+   "RM2000": 1,
+   "RM2100": 7,
+   "RM2200": 186
+  }
+ },
+ "910": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement on 23/24 (one 'DECLARADA A CADUCIDADE PARCIAL ...')",
+  "no_line_date": "registration_term_start",
+  "n_seen": 24,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2000": 1,
+   "RM2100": 10,
+   "RM2200": 12
+  }
+ },
+ "911": {
+  "meaning": "Caducidade parcial do registro declarada",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "2/2: 'DECLARADA A CADUCIDADE PARCIAL DO REGISTRO. MANTIDA A VIGÊNCIA PARCIAL ...'. Only 2 seen.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM2100": 1,
+   "RM2200": 1
+  }
+ },
+ "920": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 5,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2100": 1,
+   "RM2200": 3
+  }
+ },
+ "990": {
+  "meaning": "Prorrogação do registro (renewal)",
+  "inferred": true,
+  "confidence": "high",
+  "basis": "1283/1431 complements: 'PRORROGADO CONFORME RESOLUÇÃO 123 DE 06/01/2006 ...'; the rest have no complement; full mark data.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1431,
+  "n_by_issue": {
+   "RM1800": 148,
+   "RM2000": 455,
+   "RM2100": 706,
+   "RM2200": 122
+  }
+ },
+ "991": {
+  "meaning": "Retificação de despacho anterior, mainly of renewals",
+  "inferred": true,
+  "confidence": "medium",
+  "basis": "8/19 'RETIFICAÇÃO DO DESPACHO DE PRORROGAÇÃO ...'; others 'RPI nnnn, DE ..., TENDO EM VISTA INCORREÇÃO NA DATA DE VIGÊNCIA'.",
+  "no_line_date": "registration_term_start",
+  "n_seen": 19,
+  "n_by_issue": {
+   "RM1800": 1,
+   "RM2100": 10,
+   "RM2200": 8
+  }
+ },
+ "992": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "full mark data, no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 28,
+  "n_by_issue": {
+   "RM1800": 28
+  }
+ },
+ "993": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "1 entry: 'RPI 1656 ..., TENDO EM VISTA INCORREÇÃO NA ESPECIFICAÇÃO'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM1800": 1
+  }
+ },
+ "994": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "full mark data, no complement",
+  "no_line_date": "registration_term_start",
+  "n_seen": 1,
+  "n_by_issue": {
+   "RM1800": 1
+  }
+ },
+ "996": {
+  "meaning": null,
+  "inferred": false,
+  "confidence": null,
+  "observed": "'RPI Nº 1812 ..., TENDO EM VISTA QUE A MARCA MISTA (FIGURA) SAIU ILEGIVEL'",
+  "no_line_date": "registration_term_start",
+  "n_seen": 2,
+  "n_by_issue": {
+   "RM2100": 2
+  }
+ }
+}

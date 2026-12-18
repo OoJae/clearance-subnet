@@ -1,0 +1,97 @@
+{
+ "test_issues": [
+  2815,
+  2918
+ ],
+ "train_issues": [
+  2763,
+  2814
+ ],
+ "n_test": 26000,
+ "n_train": 13000,
+ "policy": {
+  "a_thr": 0.1,
+  "b_thr": 0.7,
+  "tune_ap": 0.8032167294125627
+ },
+ "overall": {
+  "none": 0.7715384615384615,
+  "r0": 0.720924832112332,
+  "r1": 0.8123619565696649,
+  "n": 26000
+ },
+ "refusal_xix": {
+  "none": 0.0,
+  "r0": 0.026750871849203196,
+  "r1": 0.18007242243047103,
+  "n": 5034
+ },
+ "suspension": {
+  "none": 0.0,
+  "r0": 0.13366270717264095,
+  "r1": 0.17372291717766333,
+  "n": 906
+ },
+ "approval": {
+  "none": 1.0,
+  "r0": 0.9216492190096377,
+  "r1": 0.9998770355599866,
+  "n": 20060
+ },
+ "skill_vs_none": {
+  "r0": -0.22154113890225013,
+  "r1": 0.17868869878977922
+ },
+ "diff_r1_r0_overall_ci95": [
+  0.08831554836521494,
+  0.09483043822072988
+ ],
+ "diff_r1_r0_refusal_ci95": [
+  0.12975682803356925,
+  0.1425754519202196
+ ],
+ "r0_overall_ci95": [
+  0.7164220352564102,
+  0.7254456253815629
+ ],
+ "r1_overall_ci95": [
+  0.8087013908687763,
+  0.8160073312538157
+ ],
+ "r1_refusal_ci95": [
+  0.1735943942665451,
+  0.1848228063991839
+ ],
+ "candidates_test": {
+  "label_marks": 8888,
+  "in_register_asof": 8885,
+  "in_candidates": 5768,
+  "register_coverage": 0.9996624662466247,
+  "candidate_recall": 0.648964896489649
+ },
+ "candidates_train": {
+  "label_marks": 4558,
+  "in_register_asof": 4557,
+  "in_candidates": 3074,
+  "register_coverage": 0.9997806055287407,
+  "candidate_recall": 0.6744186046511628
+ },
+ "feature_names": [
+  "exact",
+  "dice3",
+  "tokjac",
+  "maxidf",
+  "phonjac",
+  "contain",
+  "samecls",
+  "clsprior",
+  "prevcited",
+  "lenratio",
+  "ntok_c",
+  "ntok_i"
+ ],
+ "phonetic": "phonetic_pt.buscabr",
+ "register_size": 5818481,
+ "open_register": "data/rpi/tables_full/open_register.parquet",
+ "dead_before": "2023-06-19"
+}

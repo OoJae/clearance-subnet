@@ -1,0 +1,155 @@
+{
+ "test_issues": [
+  2815,
+  2918
+ ],
+ "train_issues": [
+  2763,
+  2814
+ ],
+ "register_size": 5818481,
+ "open_register": "data/rpi/tables_full/open_register.parquet",
+ "dead_before": "2023-06-19",
+ "phonetic": "phonetic_pt.buscabr",
+ "n_test": 26000,
+ "n_train": 13000,
+ "cross_fit": "2-fold pair models; item model on out-of-fold pair scores",
+ "policy": {
+  "a_thr": 0.5,
+  "b_thr": 0.5,
+  "tune_ap_oof": 0.810321357310018
+ },
+ "ap10": {
+  "overall": {
+   "none": 0.7715384615384615,
+   "r0": 0.720924832112332,
+   "r1": 0.813508567364624,
+   "n": 26000
+  },
+  "refusal_xix": {
+   "none": 0.0,
+   "r0": 0.026750871849203196,
+   "r1": 0.18506984828687723,
+   "n": 5034
+  },
+  "suspension": {
+   "none": 0.0,
+   "r0": 0.13366270717264095,
+   "r1": 0.1761381183268009,
+   "n": 906
+  },
+  "approval": {
+   "none": 1.0,
+   "r0": 0.9216492190096377,
+   "r1": 1.0,
+   "n": 20060
+  },
+  "skill_vs_none": {
+   "r0": -0.22154113890225013,
+   "r1": 0.18370753391922956
+  },
+  "variants_overall": {
+   "r1a": 0.8117790337798224,
+   "r1b": 0.8122931275619222
+  },
+  "diff_r1_r0_overall_ci95": [
+   0.0894385878790797,
+   0.09605382411071617
+  ],
+  "diff_r1_r0_refusal_ci95": [
+   0.13413118824253173,
+   0.14738153186644393
+  ],
+  "r0_overall_ci95": [
+   0.7160429029304031,
+   0.7256324908424909
+  ],
+  "r1_overall_ci95": [
+   0.8098690403340734,
+   0.8172322481286763
+  ],
+  "r1_refusal_ci95": [
+   0.1782982049095907,
+   0.18928358533952086
+  ],
+  "share_r1_none_first": 1.0
+ },
+ "two_part": {
+  "models": {
+   "none": {
+    "brier": 0.17628286390532544,
+    "ranking_ap_on_conflicts": 0.0,
+    "e_mean": 0.4047444023668638,
+    "skill_vs_climatology": 0.0
+   },
+   "r0": {
+    "brier": 0.17561835676743295,
+    "ranking_ap_on_conflicts": 0.04305762652984875,
+    "e_mean": 0.39424288362945986,
+    "skill_vs_climatology": 0.02594605058400612
+   },
+   "r1": {
+    "brier": 0.16347677383616904,
+    "ranking_ap_on_conflicts": 0.3202958713913299,
+    "e_mean": 0.3187630247567652,
+    "skill_vs_climatology": 0.21243376587124319
+   },
+   "r1a": {
+    "brier": 0.16665237918866843,
+    "ranking_ap_on_conflicts": 0.3077130121923442,
+    "e_mean": 0.3248133294801098,
+    "skill_vs_climatology": 0.1974853078123704
+   },
+   "r1b": {
+    "brier": 0.16794720612184777,
+    "ranking_ap_on_conflicts": 0.31069688605739093,
+    "e_mean": 0.3254264559995054,
+    "skill_vs_climatology": 0.19597045914291344
+   }
+  },
+  "conflict_rate_train": 0.23246153846153847,
+  "conflict_rate_test": 0.22846153846153847,
+  "auc_p_r1": 0.6800188491763764,
+  "auc_p_r0": 0.5268460611431698,
+  "diff_e_r0_minus_r1_ci95": [
+   0.07248366240794428,
+   0.07855119677575016
+  ],
+  "r1_skill_ci95": [
+   0.20528841021640717,
+   0.21956822466678966
+  ],
+  "diff_rank_r1_r0_ci95": [
+   0.267282766909752,
+   0.2877614818654705
+  ]
+ },
+ "candidates_test": {
+  "label_marks": 8888,
+  "in_register_asof": 8885,
+  "in_candidates": 5765,
+  "register_coverage": 0.9996624662466247,
+  "candidate_recall": 0.6486273627362736
+ },
+ "candidates_train": {
+  "label_marks": 4558,
+  "in_register_asof": 4557,
+  "in_candidates": 3072,
+  "register_coverage": 0.9997806055287407,
+  "candidate_recall": 0.6739798157086442
+ },
+ "feature_names": [
+  "exact",
+  "dice3",
+  "tokjac",
+  "maxidf",
+  "phonjac",
+  "contain",
+  "samecls",
+  "clsprior",
+  "prevcited",
+  "lenratio",
+  "ntok_c",
+  "ntok_i"
+ ]
+}

@@ -1,0 +1,2635 @@
+{
+ "seed": 2919,
+ "issues": [
+  2815,
+  2919
+ ],
+ "note": "Raw gazette text removed; look each process up in the RPI issue or pePI to re-check.",
+ "xix_refusals": [
+  {
+   "issue": 2839,
+   "p": "932459137",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "900556463",
+     "915267144"
+    ],
+    "cited_names": {
+     "900556463": "BELLO SABORE",
+     "915267144": "BELLO SABORE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2839,
+   "p": "923241698",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "827691831",
+     "920746888"
+    ],
+    "cited_names": {
+     "827691831": "IDEAL AUTO PEÇAS",
+     "920746888": "IDEAL PEÇAS E MOTORES"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2892,
+   "p": "936148993",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "932600824"
+    ],
+    "cited_names": {
+     "932600824": "EASY LAB"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2840,
+   "p": "932456758",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "826480543"
+    ],
+    "cited_names": {
+     "826480543": "MB"
+    },
+    "pending_anterioridades": [
+     "930712846",
+     "925808709"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2906,
+   "p": "938616382",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "910732930"
+    ],
+    "cited_names": {
+     "910732930": "Dona Dina Produtos Caseiros"
+    },
+    "pending_anterioridades": [
+     "937431567",
+     "937429708",
+     "937431052",
+     "937432148",
+     "937431176",
+     "937430870"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2841,
+   "p": "932665349",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "921073291"
+    ],
+    "cited_names": {
+     "921073291": "DETETIVE ALUDE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2874,
+   "p": "935160663",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "926046136"
+    ],
+    "cited_names": {
+     "926046136": "DISCO LASER"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2917,
+   "p": "939705508",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925739553",
+     "934061521"
+    ],
+    "cited_names": {
+     "925739553": "OCLIN",
+     "934061521": "OOCLIN"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2879,
+   "p": "935614524",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "840658869",
+     "825243165"
+    ],
+    "cited_names": {
+     "840658869": "OTUS",
+     "825243165": "OPTO"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2853,
+   "p": "933239564",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "818751517",
+     "923854444"
+    ],
+    "cited_names": {
+     "818751517": "ON",
+     "923854444": "on"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2899,
+   "p": "934205655",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "914444131"
+    ],
+    "cited_names": {
+     "914444131": "B Motos"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2840,
+   "p": "932590578",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "840471378"
+    ],
+    "cited_names": {
+     "840471378": "SELARIA TEXAS"
+    },
+    "pending_anterioridades": [
+     "928780635"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2831,
+   "p": "931019109",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "824083296",
+     "916856380",
+     "918023874",
+     "918024528",
+     "909760292",
+     "916856275",
+     "824083300"
+    ],
+    "cited_names": {
+     "824083296": "TRANSAMERICA EXPO CENTER",
+     "916856380": "TRANSAMERICA EXHIBITION & CONVENTION HALLS",
+     "918023874": "TRANSAMERICA EXPO CENTER",
+     "918024528": "TRANSAMERICA EXPO CENTER",
+     "909760292": "TRANSAMÉRICA EXPO",
+     "916856275": "TRANSAMERICA EXHIBITION & CONVENTION HALLS",
+     "824083300": "TRANSAMERICA EXPO CENTER"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2844,
+   "p": "932916554",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "921115733",
+     "840171072"
+    ],
+    "cited_names": {
+     "921115733": "VAI LÁ E FAZ",
+     "840171072": "VAI LÁ E FAZ"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2870,
+   "p": "933957114",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "931381622",
+     "933119313"
+    ],
+    "cited_names": {
+     "931381622": "MB Microcimento Brasília PINTURAS ESPECIAIS",
+     "933119313": "MB REFORMAS E CONSTRUÇÃO EM GERAL"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2881,
+   "p": "929883756",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "826900062"
+    ],
+    "cited_names": {
+     "826900062": "ARMAZÉM 33"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2866,
+   "p": "934335893",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "920155030"
+    ],
+    "cited_names": {
+     "920155030": "Zion cosméticos"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2895,
+   "p": "937322512",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "840546190",
+     "820516635",
+     "929256751"
+    ],
+    "cited_names": {
+     "840546190": "STAFF SISTEMA DE CONTROLE E AUDITORIA INTERNA PARA O SETOR PÚBLICO",
+     "820516635": "STAFF CONSULTORIA",
+     "929256751": "STAFF SOLUÇÕES EMPRESARIAIS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2824,
+   "p": "931477336",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "915192527"
+    ],
+    "cited_names": {
+     "915192527": "ELO"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2892,
+   "p": "936953837",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "914499084"
+    ],
+    "cited_names": {
+     "914499084": "RK ALIMENTOS"
+    },
+    "pending_anterioridades": [
+     "933206852"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2839,
+   "p": "932429475",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "911540016"
+    ],
+    "cited_names": {
+     "911540016": "aurora, senhora!"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2846,
+   "p": "933001614",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "912502070",
+     "912506610",
+     "926504800"
+    ],
+    "cited_names": {
+     "912502070": "TropCrew",
+     "912506610": "TropCrew",
+     "926504800": "Crew Activewear"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2899,
+   "p": "937694258",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "840320736"
+    ],
+    "cited_names": {
+     "840320736": "R&D TERRAPLENAGEM"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2829,
+   "p": "926890204",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "922160074"
+    ],
+    "cited_names": {
+     "922160074": "Alegra Food Trailer"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2900,
+   "p": "937553468",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "926350811"
+    ],
+    "cited_names": {
+     "926350811": "VOARETOUR"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2913,
+   "p": "939433591",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "933967608"
+    ],
+    "cited_names": {
+     "933967608": "UNIVERSAL TUR JALAPÃO ECOTURISMO ADVENTURE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2881,
+   "p": "935809465",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "919507107",
+     "934260206",
+     "909440190"
+    ],
+    "cited_names": {
+     "919507107": "VELOO TELECOM",
+     "934260206": "Velô Internet",
+     "909440190": "VELOO"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2890,
+   "p": "936760524",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "933932430",
+     "923928340"
+    ],
+    "cited_names": {
+     "933932430": "Milky Go",
+     "923928340": "Quy Milk"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2907,
+   "p": "935358579",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "918536421",
+     "915807645"
+    ],
+    "cited_names": {
+     "918536421": "FitBank",
+     "915807645": "FIT CONTA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2901,
+   "p": "938098470",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "934882487"
+    ],
+    "cited_names": {
+     "934882487": "PALLIARE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2828,
+   "p": "931738210",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "911592393"
+    ],
+    "cited_names": {
+     "911592393": "ELIS DOCES E COOKIES"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2872,
+   "p": "935042687",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "932624758"
+    ],
+    "cited_names": {
+     "932624758": "New Renova Hair"
+    },
+    "pending_anterioridades": [
+     "934120471"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2917,
+   "p": "939698854",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "927731886"
+    ],
+    "cited_names": {
+     "927731886": "JBC TERRAPLANAGEM E PERFURAÇÕES"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2854,
+   "p": "933719795",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "828009104"
+    ],
+    "cited_names": {
+     "828009104": "JULES RIMET CUP"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2865,
+   "p": "934662681",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "914072536"
+    ],
+    "cited_names": {
+     "914072536": "HASH"
+    },
+    "pending_anterioridades": [
+     "930833627"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2892,
+   "p": "937009091",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "922868255"
+    ],
+    "cited_names": {
+     "922868255": "FastBuy"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2859,
+   "p": "934210675",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "914441345"
+    ],
+    "cited_names": {
+     "914441345": "U H UNIQ HAIR"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2900,
+   "p": "937929832",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "902414500"
+    ],
+    "cited_names": {
+     "902414500": "JL JÓIAS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2893,
+   "p": "937041378",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "829295640"
+    ],
+    "cited_names": {
+     "829295640": "STRONGER"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2884,
+   "p": "936181850",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "912592303"
+    ],
+    "cited_names": {
+     "912592303": "KION"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2904,
+   "p": "936928956",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "936793600"
+    ],
+    "cited_names": {
+     "936793600": "mini panda"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2919,
+   "p": "938572180",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "938445693"
+    ],
+    "cited_names": {
+     "938445693": "SUMMER BEACH"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2833,
+   "p": "931779774",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "926141368"
+    ],
+    "cited_names": {
+     "926141368": "O BAR TÁ ON"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2874,
+   "p": "935164260",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "932513620"
+    ],
+    "cited_names": {
+     "932513620": "Concept ni - Negócios Imobiliários"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2899,
+   "p": "937367826",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "933141025",
+     "923589937"
+    ],
+    "cited_names": {
+     "933141025": "TESTO LIFT BLACK",
+     "923589937": "THERMO TESTO BLACK"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2827,
+   "p": "931658268",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "929208064",
+     "920628443"
+    ],
+    "cited_names": {
+     "929208064": "BEIRA MAR",
+     "920628443": "Artigos religiosos Beira-mar"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2895,
+   "p": "937306720",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "935259384"
+    ],
+    "cited_names": {
+     "935259384": "RMF MODA FITNESS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2857,
+   "p": "934024898",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "907855776"
+    ],
+    "cited_names": {
+     "907855776": "Plansaúde"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2883,
+   "p": "935796746",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "909097895",
+     "921897774"
+    ],
+    "cited_names": {
+     "909097895": "TIGREFIGHT MUAY THAI",
+     "921897774": "TIGRES ASTORGA"
+    },
+    "pending_anterioridades": [
+     "828055890",
+     "825675561"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2855,
+   "p": "933875053",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "909417202"
+    ],
+    "cited_names": {
+     "909417202": "L LIVING MOOVIE SBC"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2849,
+   "p": "933287798",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "826183280"
+    ],
+    "cited_names": {
+     "826183280": "VAMOS BRINCAR"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2890,
+   "p": "936724234",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "906818176"
+    ],
+    "cited_names": {
+     "906818176": "WANESSA JÓIAS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2832,
+   "p": "931931541",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "930147855"
+    ],
+    "cited_names": {
+     "930147855": "VICTORS Cosméticos"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2842,
+   "p": "932728251",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "926839977"
+    ],
+    "cited_names": {
+     "926839977": "Sou Virtuosa"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2904,
+   "p": "930922670",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "913984140"
+    ],
+    "cited_names": {
+     "913984140": "FORTUNA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2889,
+   "p": "936657057",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "907703321"
+    ],
+    "cited_names": {
+     "907703321": "ZANATTA CASA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2906,
+   "p": "938621726",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925676993",
+     "919212840"
+    ],
+    "cited_names": {
+     "925676993": "CJ CASA DE JEANS Atacado e Varejo",
+     "919212840": "FSA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2838,
+   "p": "932382142",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "908255985"
+    ],
+    "cited_names": {
+     "908255985": "GINGA IMÓVEIS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2919,
+   "p": "939919460",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "930024605"
+    ],
+    "cited_names": {
+     "930024605": "AP MOTORS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2850,
+   "p": "933272430",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "825330262"
+    ],
+    "cited_names": {
+     "825330262": "LOVELY"
+    },
+    "pending_anterioridades": [
+     "930029445",
+     "932017770"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2896,
+   "p": "937489522",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "922833630"
+    ],
+    "cited_names": {
+     "922833630": "Entre Elas lingeries e pijamas"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2842,
+   "p": "932607187",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "927040212",
+     "924166878"
+    ],
+    "cited_names": {
+     "927040212": "ROTA RH & GESTÃO",
+     "924166878": "ROTA LOGÍSTICA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2890,
+   "p": "936549920",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "911545522",
+     "915131838",
+     "920017487",
+     "908003030",
+     "823464199",
+     "921337981"
+    ],
+    "cited_names": {
+     "911545522": "ViaBrasil MATERIAIS ELÉTRICOS E SERVIÇOS",
+     "915131838": "COLÉGIO VIA BRASIL",
+     "920017487": "VIA BRASIL ÁGUAS MINERAIS",
+     "908003030": "VIABRASIL",
+     "823464199": "VIA BRASIL VEÍCULOS",
+     "921337981": "VIA BRASIL ÓPTICA & JOALHERIA"
+    },
+    "pending_anterioridades": [
+     "936353732"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2875,
+   "p": "934582122",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "830417176"
+    ],
+    "cited_names": {
+     "830417176": "E.L.E.V. ENERGY DRINK"
+    },
+    "pending_anterioridades": [
+     "930881877"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2909,
+   "p": "939105888",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "936960124"
+    ],
+    "cited_names": {
+     "936960124": "Move Up Agency"
+    },
+    "pending_anterioridades": [
+     "934705577",
+     "935437517"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2818,
+   "p": "930739523",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "914952641"
+    ],
+    "cited_names": {
+     "914952641": "Spartacus Cervejaria Artesanal"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2887,
+   "p": "934942340",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "910445362",
+     "911388796",
+     "911388630",
+     "910446806",
+     "922872252",
+     "910445427",
+     "910446741",
+     "907266479",
+     "907266509",
+     "910445311",
+     "910445257"
+    ],
+    "cited_names": {
+     "910445362": "CB AIR",
+     "911388796": "CB Global",
+     "911388630": "CBAir Global",
+     "910446806": "CB AIR",
+     "922872252": "CB CONTAINER",
+     "910445427": "CB AIR",
+     "910446741": "CB AIR",
+     "907266479": "CB AIR",
+     "907266509": "CB AIR",
+     "910445311": "CB AIR",
+     "910445257": "CB AIR"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2919,
+   "p": "938337386",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "917807731"
+    ],
+    "cited_names": {
+     "917807731": "LOC FÁCIL NETIMÓVEIS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2889,
+   "p": "936693703",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "909855536"
+    ],
+    "cited_names": {
+     "909855536": "MARY LOCAÇÃO"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2832,
+   "p": "932101844",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "907419305",
+     "931312140"
+    ],
+    "cited_names": {
+     "907419305": "SERENO REPRODUÇÃO, PRODUTOS E SERVIÇOS VETERINÁRIOS",
+     "931312140": "SERENUS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2837,
+   "p": "932340229",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "919029736"
+    ],
+    "cited_names": {
+     "919029736": "S SUPER DIESEL"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2898,
+   "p": "937690180",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "928241327"
+    ],
+    "cited_names": {
+     "928241327": "HORI CLÍNICA ODONTOLÓGICA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2855,
+   "p": "933858388",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "827668686"
+    ],
+    "cited_names": {
+     "827668686": "MB M.BIGUCCI"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2873,
+   "p": "929486854",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "909426988"
+    ],
+    "cited_names": {
+     "909426988": "MD REVESTIMENTOS ESPECIAIS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2845,
+   "p": "932985394",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "927703696"
+    ],
+    "cited_names": {
+     "927703696": "DEZAN"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2896,
+   "p": "937437824",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "921323115",
+     "925852546"
+    ],
+    "cited_names": {
+     "921323115": "C&M Transportes & Logísticas",
+     "925852546": "CM CAPITAL"
+    },
+    "pending_anterioridades": [
+     "936467851",
+     "932125956"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2909,
+   "p": "939099594",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "937345270"
+    ],
+    "cited_names": {
+     "937345270": "YKYI"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2858,
+   "p": "928823890",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925069493"
+    ],
+    "cited_names": {
+     "925069493": "Legacy Barbershop SINCE 1966"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2880,
+   "p": "935650806",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "910209375"
+    ],
+    "cited_names": {
+     "910209375": "POUSADA COQUEIRO BEACH"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2919,
+   "p": "939872374",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "918135699"
+    ],
+    "cited_names": {
+     "918135699": "HOUSE IMÓVEIS"
+    },
+    "pending_anterioridades": [
+     "938821482",
+     "936558601"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2874,
+   "p": "935154442",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925447730",
+     "827852584"
+    ],
+    "cited_names": {
+     "925447730": "INSTITUTO ORALLY",
+     "827852584": "ORALE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2895,
+   "p": "937261050",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "929440315"
+    ],
+    "cited_names": {
+     "929440315": "SÓ PISCINAS MANUTENÇÃO E LIMPEZAS DE PISCINAS"
+    },
+    "pending_anterioridades": [
+     "932965202"
+    ],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2919,
+   "p": "939870380",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "916703533"
+    ],
+    "cited_names": {
+     "916703533": "DAVIK"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2883,
+   "p": "935920137",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925906980"
+    ],
+    "cited_names": {
+     "925906980": "clareira"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2853,
+   "p": "933649096",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "908716834"
+    ],
+    "cited_names": {
+     "908716834": "Osempic"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2899,
+   "p": "937808393",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "933637020"
+    ],
+    "cited_names": {
+     "933637020": "D' BIKE SHOP"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2874,
+   "p": "934989877",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "919763880"
+    ],
+    "cited_names": {
+     "919763880": "SebraeprevCast"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2891,
+   "p": "936859300",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "922571767",
+     "931704588"
+    ],
+    "cited_names": {
+     "922571767": "JÚPITER",
+     "931704588": "JUPITER"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2852,
+   "p": "933519907",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "904704122",
+     "921006578"
+    ],
+    "cited_names": {
+     "904704122": "PREMIADA",
+     "921006578": "Premiato Laticínios"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2885,
+   "p": "936258012",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "824226380"
+    ],
+    "cited_names": {
+     "824226380": "CRISTAL ICE CRISTAL ICE"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2859,
+   "p": "934245819",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "823105911"
+    ],
+    "cited_names": {
+     "823105911": "INSTITUTO DE CARDIOLOGIA DE BLUMENAU CARDIO BLU"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2852,
+   "p": "933573324",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "929898923"
+    ],
+    "cited_names": {
+     "929898923": "JM ENGENHARIA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2858,
+   "p": "934097623",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "920873669"
+    ],
+    "cited_names": {
+     "920873669": "FAZENDA ALVORADA HORTALIÇAS E CEREAIS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2835,
+   "p": "931416370",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "822664208",
+     "917006240"
+    ],
+    "cited_names": {
+     "822664208": "SPD",
+     "917006240": "SPD"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2877,
+   "p": "935281762",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "908695250"
+    ],
+    "cited_names": {
+     "908695250": "CASAPRO MÓVEIS PLANEJADOS"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2864,
+   "p": "934612773",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "925720070"
+    ],
+    "cited_names": {
+     "925720070": "NOTION"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2905,
+   "p": "936977086",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "903002833",
+     "935472851",
+     "925423220"
+    ],
+    "cited_names": {
+     "903002833": "JJ CONSTRUTORA J.J.",
+     "935472851": "JJ SERVIÇOS GERAIS",
+     "925423220": "JJ PINTURAS E ACABAMENTOS EM GERAL"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2905,
+   "p": "938360035",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "931323231"
+    ],
+    "cited_names": {
+     "931323231": "VENTURE BARBEARIA"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2848,
+   "p": "928528928",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "916997324"
+    ],
+    "cited_names": {
+     "916997324": "REJUVEcel Q10+"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  },
+  {
+   "issue": 2889,
+   "p": "936494263",
+   "parsed": {
+    "xix": true,
+    "grounds": [
+     "124:XIX"
+    ],
+    "cited": [
+     "921005482"
+    ],
+    "cited_names": {
+     "921005482": "eWoopers"
+    },
+    "pending_anterioridades": [],
+    "method": "lead"
+   }
+  }
+ ],
+ "other_refusals": [
+  {
+   "issue": 2838,
+   "p": "932400876",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2854,
+   "p": "933735944",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VII"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2817,
+   "p": "931016070",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2865,
+   "p": "934637296",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2915,
+   "p": "939604116",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2911,
+   "p": "935722424",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "128:§1"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2857,
+   "p": "934066124",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2896,
+   "p": "937429678",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2911,
+   "p": "939239400",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VII"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2815,
+   "p": "930860101",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:IV"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2895,
+   "p": "937334057",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2824,
+   "p": "931444314",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2904,
+   "p": "930933338",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VII"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2863,
+   "p": "934491860",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2834,
+   "p": "932252370",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2918,
+   "p": "939726599",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2859,
+   "p": "934228094",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:XX"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2838,
+   "p": "932369901",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2880,
+   "p": "935652116",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2870,
+   "p": "929333608",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2906,
+   "p": "938508865",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2823,
+   "p": "931420067",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2868,
+   "p": "933694083",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2852,
+   "p": "933319100",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:XX"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  },
+  {
+   "issue": 2828,
+   "p": "931620120",
+   "parsed": {
+    "xix": false,
+    "grounds": [
+     "124:VI"
+    ],
+    "cited": [],
+    "cited_names": {},
+    "pending_anterioridades": [],
+    "method": "none"
+   }
+  }
+ ],
+ "suspensions": [
+  {
+   "issue": 2898,
+   "p": "937725897",
+   "parsed_blockers": [
+    "937687740"
+   ]
+  },
+  {
+   "issue": 2840,
+   "p": "932561772",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2866,
+   "p": "934588490",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2878,
+   "p": "935489657",
+   "parsed_blockers": [
+    "501738010"
+   ]
+  },
+  {
+   "issue": 2883,
+   "p": "935392041",
+   "parsed_blockers": [
+    "934980420"
+   ]
+  },
+  {
+   "issue": 2884,
+   "p": "936224819",
+   "parsed_blockers": [
+    "936224851",
+    "936224738"
+   ]
+  },
+  {
+   "issue": 2861,
+   "p": "934387044",
+   "parsed_blockers": [
+    "933781024"
+   ]
+  },
+  {
+   "issue": 2885,
+   "p": "936180005",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2827,
+   "p": "931658144",
+   "parsed_blockers": [
+    "931626102"
+   ]
+  },
+  {
+   "issue": 2881,
+   "p": "935823310",
+   "parsed_blockers": [
+    "935124772"
+   ]
+  },
+  {
+   "issue": 2916,
+   "p": "939640554",
+   "parsed_blockers": [
+    "939554607"
+   ]
+  },
+  {
+   "issue": 2906,
+   "p": "938616854",
+   "parsed_blockers": [
+    "935498966"
+   ]
+  },
+  {
+   "issue": 2894,
+   "p": "937217417",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2888,
+   "p": "936510633",
+   "parsed_blockers": [
+    "932262929"
+   ]
+  },
+  {
+   "issue": 2870,
+   "p": "934993262",
+   "parsed_blockers": [
+    "930756401"
+   ]
+  },
+  {
+   "issue": 2903,
+   "p": "938184610",
+   "parsed_blockers": [
+    "934567913"
+   ]
+  },
+  {
+   "issue": 2895,
+   "p": "937229075",
+   "parsed_blockers": [
+    "936183080"
+   ]
+  },
+  {
+   "issue": 2894,
+   "p": "937247758",
+   "parsed_blockers": [
+    "937209856"
+   ]
+  },
+  {
+   "issue": 2894,
+   "p": "937163910",
+   "parsed_blockers": [
+    "932693059"
+   ]
+  },
+  {
+   "issue": 2877,
+   "p": "935288767",
+   "parsed_blockers": [
+    "929463463"
+   ]
+  },
+  {
+   "issue": 2893,
+   "p": "937069868",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2884,
+   "p": "936200898",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2905,
+   "p": "938543342",
+   "parsed_blockers": [
+    "935139869"
+   ]
+  },
+  {
+   "issue": 2879,
+   "p": "935631798",
+   "parsed_blockers": [
+    "933156847"
+   ]
+  },
+  {
+   "issue": 2890,
+   "p": "936763949",
+   "parsed_blockers": [
+    "932656285"
+   ]
+  },
+  {
+   "issue": 2840,
+   "p": "929303253",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2879,
+   "p": "935599410",
+   "parsed_blockers": [
+    "935560548"
+   ]
+  },
+  {
+   "issue": 2879,
+   "p": "935571930",
+   "parsed_blockers": [
+    "935336583",
+    "933972792"
+   ]
+  },
+  {
+   "issue": 2876,
+   "p": "935347593",
+   "parsed_blockers": [
+    "935158758"
+   ]
+  },
+  {
+   "issue": 2852,
+   "p": "933540442",
+   "parsed_blockers": [
+    "932635210"
+   ]
+  },
+  {
+   "issue": 2893,
+   "p": "937117790",
+   "parsed_blockers": [
+    "933134649",
+    "934847185"
+   ]
+  },
+  {
+   "issue": 2909,
+   "p": "939009447",
+   "parsed_blockers": [
+    "937405310"
+   ]
+  },
+  {
+   "issue": 2869,
+   "p": "929296109",
+   "parsed_blockers": [
+    "929733100"
+   ]
+  },
+  {
+   "issue": 2884,
+   "p": "935780459",
+   "parsed_blockers": [
+    "935573658"
+   ]
+  },
+  {
+   "issue": 2841,
+   "p": "932586368",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2867,
+   "p": "934666776",
+   "parsed_blockers": [
+    "929234367"
+   ]
+  },
+  {
+   "issue": 2903,
+   "p": "938336746",
+   "parsed_blockers": [
+    "933272847"
+   ]
+  },
+  {
+   "issue": 2892,
+   "p": "936978945",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2820,
+   "p": "931200377",
+   "parsed_blockers": [
+    "931200121",
+    "931200172",
+    "931200253",
+    "931200326"
+   ]
+  },
+  {
+   "issue": 2840,
+   "p": "932554989",
+   "parsed_blockers": [
+    "932478980",
+    "931800994",
+    "931801524"
+   ]
+  },
+  {
+   "issue": 2893,
+   "p": "937095680",
+   "parsed_blockers": [
+    "936570369"
+   ]
+  },
+  {
+   "issue": 2839,
+   "p": "932238190",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2901,
+   "p": "938073397",
+   "parsed_blockers": [
+    "935043195"
+   ]
+  },
+  {
+   "issue": 2832,
+   "p": "932088864",
+   "parsed_blockers": [
+    "931353661"
+   ]
+  },
+  {
+   "issue": 2862,
+   "p": "934450250",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2873,
+   "p": "935141227",
+   "parsed_blockers": []
+  },
+  {
+   "issue": 2834,
+   "p": "932244459",
+   "parsed_blockers": [
+    "932074600"
+   ]
+  },
+  {
+   "issue": 2861,
+   "p": "934392498",
+   "parsed_blockers": [
+    "934040826"
+   ]
+  },
+  {
+   "issue": 2861,
+   "p": "929034171",
+   "parsed_blockers": [
+    "929531884"
+   ]
+  },
+  {
+   "issue": 2909,
+   "p": "938957724",
+   "parsed_blockers": [
+    "936895675"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "rule": {
+  "score": "ap10",
+  "looks": 12,
+  "boot": 200,
+  "margin": 0.03,
+  "obf_c": 2.05,
+  "stride": 4,
+  "n_windows": 24,
+  "items_per_week": 250.0
+ },
+ "null": {
+  "trials": 960,
+  "false_crowns": 0,
+  "rate": 0.0,
+  "rate_ci95": [
+   0.0,
+   0.003985717155184006
+  ],
+  "looks_when_crowned": []
+ },
+ "power": {
+  "r1_over_r0": {
+   "windows": 24,
+   "crowned": 24,
+   "rate": 1.0,
+   "median_look": 1.0,
+   "mean_err_head": 0.2790751678876679,
+   "mean_err_chal": 0.1864914326353761
+  },
+  "r1_over_none": {
+   "windows": 24,
+   "crowned": 24,
+   "rate": 1.0,
+   "median_look": 1.0,
+   "mean_err_head": 0.22846153846153847,
+   "mean_err_chal": 0.1864914326353761
+  },
+  "r1_over_r1a": {
+   "windows": 24,
+   "crowned": 0,
+   "rate": 0.0,
+   "median_look": null,
+   "mean_err_head": 0.18822096622017753,
+   "mean_err_chal": 0.1864914326353761
+  },
+  "r1_over_r1b": {
+   "windows": 24,
+   "crowned": 0,
+   "rate": 0.0,
+   "median_look": null,
+   "mean_err_head": 0.18770687243807777,
+   "mean_err_chal": 0.1864914326353761
+  }
+ },
+ "mde": [
+  {
+   "fraction_from_r1": 0.05,
+   "error_reduction": 0.016484325752687767,
+   "windows": 120,
+   "crown_rate": 0.0,
+   "median_look": null
+  },
+  {
+   "fraction_from_r1": 0.1,
+   "error_reduction": 0.03358024858802795,
+   "windows": 120,
+   "crown_rate": 0.06666666666666667,
+   "median_look": 9.0
+  },
+  {
+   "fraction_from_r1": 0.15,
+   "error_reduction": 0.050595572658996814,
+   "windows": 120,
+   "crown_rate": 0.9083333333333333,
+   "median_look": 8.0
+  },
+  {
+   "fraction_from_r1": 0.2,
+   "error_reduction": 0.06509961686317675,
+   "windows": 120,
+   "crown_rate": 0.9916666666666667,
+   "median_look": 4.0
+  },
+  {
+   "fraction_from_r1": 0.3,
+   "error_reduction": 0.09778432899977552,
+   "windows": 120,
+   "crown_rate": 1.0,
+   "median_look": 2.0
+  },
+  {
+   "fraction_from_r1": 0.5,
+   "error_reduction": 0.16799650866665786,
+   "windows": 120,
+   "crown_rate": 1.0,
+   "median_look": 1.0
+  }
+ ]
+}

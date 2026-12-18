@@ -1,0 +1,87 @@
+{
+ "issue": 2919,
+ "snapshots": [
+  {
+   "dir": "data/pepi/snap1_mon14",
+   "rows": 500,
+   "fetched_utc": [
+    "2026-12-14T10:08:47Z",
+    "2026-12-14T11:04:06Z"
+   ],
+   "page_stamps": [
+    "14/12/2026 07:08:48",
+    "14/12/2026 08:04:07"
+   ],
+   "detail_updated_until": {
+    "08/12/2026 2918": 100
+   },
+   "detail_pages_listing_issue": 0,
+   "situacao_by_outcome": {
+    "refuse": {
+     "Aguardando exame de mérito": 42,
+     "Para liberar para exame de mérito (pedido de registro sem oposição)": 2
+    },
+    "undecided": {
+     "Aguardando exame de mérito": 258,
+     "Em exame de mérito (encerrado prazo para cumprimento da exigência)": 54,
+     "Pedido definitivamente arquivado": 14,
+     "Aguardando cumprimento de exigência de mérito": 12,
+     "Para liberar para exame de mérito (pedido de registro sem oposição)": 8,
+     "Aguardando prazo de apresentação de oposição": 3,
+     "<none>": 3
+    },
+    "suspend": {
+     "Aguardando exame de mérito": 6
+    },
+    "approve": {
+     "Aguardando exame de mérito": 96,
+     "Para liberar para exame de mérito (pedido de registro sem oposição)": 2
+    }
+   },
+   "undecided_with_other_acts_in_issue": {
+    "IPAS136": 7,
+    "IPAS139": 1
+   }
+  },
+  {
+   "dir": "data/pepi/snap3_fri18",
+   "rows": 500,
+   "fetched_utc": [
+    "2026-12-18T11:14:45Z",
+    "2026-12-18T11:53:37Z"
+   ],
+   "page_stamps": [
+    "18/12/2026 08:14:46",
+    "18/12/2026 08:53:38"
+   ],
+   "detail_updated_until": {
+    "15/12/2026 2919": 99
+   },
+   "detail_pages_listing_issue": 24,
+   "situacao_by_outcome": {
+    "refuse": {
+     "Aguardando apresentação e exame de recurso contra o indeferimento": 44
+    },
+    "undecided": {
+     "Aguardando exame de mérito": 250,
+     "Em exame de mérito (encerrado prazo para cumprimento da exigência)": 54,
+     "Aguardando cumprimento de exigência de mérito": 18,
+     "Pedido definitivamente arquivado": 15,
+     "Para liberar para exame de mérito (pedido de registro sem oposição)": 8,
+     "<none>": 4,
+     "Aguardando prazo de apresentação de oposição": 3
+    },
+    "suspend": {
+     "Aguardando fim de sobrestamento": 6
+    },
+    "approve": {
+     "Aguardando processamento da concessão do registro de marca": 98
+    }
+   },
+   "undecided_with_other_acts_in_issue": {
+    "IPAS136": 7,
+    "IPAS139": 1
+   }
+  }
+ ]
+}

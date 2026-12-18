@@ -1,0 +1,1589 @@
+{
+ "tables": "data/rpi/tables_full",
+ "issues_xml": [
+  2220,
+  2919
+ ],
+ "n_issues_xml": 700,
+ "decision_issues": [
+  2815,
+  2919
+ ],
+ "parse": {
+  "by_year": {
+   "2013": {
+    "refusals": 8294,
+    "xix": 6289,
+    "xix_with_cited": 6238,
+    "rate": 0.9918906026395293,
+    "methods": {
+     "lead": 6288,
+     "fallback": 1
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2014": {
+    "refusals": 27399,
+    "xix": 20501,
+    "xix_with_cited": 20488,
+    "rate": 0.9993658845909955,
+    "methods": {
+     "lead": 20501
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2015": {
+    "refusals": 36814,
+    "xix": 28226,
+    "xix_with_cited": 28226,
+    "rate": 1.0,
+    "methods": {
+     "lead": 28225,
+     "fallback": 1
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2016": {
+    "refusals": 41610,
+    "xix": 31934,
+    "xix_with_cited": 31929,
+    "rate": 0.9998434270683284,
+    "methods": {
+     "lead": 31930,
+     "fallback": 4
+    },
+    "mentions_xix_not_classed": 2
+   },
+   "2017": {
+    "refusals": 65503,
+    "xix": 51600,
+    "xix_with_cited": 51599,
+    "rate": 0.9999806201550387,
+    "methods": {
+     "lead": 51600
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2018": {
+    "refusals": 105379,
+    "xix": 82391,
+    "xix_with_cited": 82391,
+    "rate": 1.0,
+    "methods": {
+     "lead": 82391
+    },
+    "mentions_xix_not_classed": 1
+   },
+   "2019": {
+    "refusals": 86749,
+    "xix": 67351,
+    "xix_with_cited": 67345,
+    "rate": 0.9999109144630369,
+    "methods": {
+     "lead": 67348,
+     "fallback": 3
+    },
+    "mentions_xix_not_classed": 3
+   },
+   "2020": {
+    "refusals": 63953,
+    "xix": 51780,
+    "xix_with_cited": 51774,
+    "rate": 0.9998841251448436,
+    "methods": {
+     "lead": 51775,
+     "fallback": 5
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2021": {
+    "refusals": 71517,
+    "xix": 57746,
+    "xix_with_cited": 57738,
+    "rate": 0.9998614622657847,
+    "methods": {
+     "lead": 57738,
+     "fallback": 8
+    },
+    "mentions_xix_not_classed": 1
+   },
+   "2022": {
+    "refusals": 77307,
+    "xix": 64945,
+    "xix_with_cited": 64887,
+    "rate": 0.9991069366386943,
+    "methods": {
+     "lead": 64886,
+     "fallback": 59
+    },
+    "mentions_xix_not_classed": 10
+   },
+   "2023": {
+    "refusals": 80887,
+    "xix": 67128,
+    "xix_with_cited": 67123,
+    "rate": 0.9999255154332023,
+    "methods": {
+     "lead": 67123,
+     "fallback": 5
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2024": {
+    "refusals": 73455,
+    "xix": 61926,
+    "xix_with_cited": 61920,
+    "rate": 0.9999031101637438,
+    "methods": {
+     "lead": 61921,
+     "fallback": 5
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2025": {
+    "refusals": 83941,
+    "xix": 71885,
+    "xix_with_cited": 71881,
+    "rate": 0.9999443555679209,
+    "methods": {
+     "lead": 71884,
+     "fallback": 1
+    },
+    "mentions_xix_not_classed": 0
+   },
+   "2026": {
+    "refusals": 108803,
+    "xix": 94069,
+    "xix_with_cited": 94066,
+    "rate": 0.9999681085160893,
+    "methods": {
+     "lead": 94069
+    },
+    "mentions_xix_not_classed": 0
+   }
+  },
+  "window": {
+   "refusals": 197477,
+   "xix": 169953,
+   "xix_with_cited": 169946,
+   "rate": 0.9999588121421805,
+   "xix_with_pending": 25809,
+   "citations": 271533,
+   "mentions_xix_not_classed": 0,
+   "suspensions": 26559,
+   "suspensions_structured": 21314
+  }
+ },
+ "queue": {
+  "window_issues": 104,
+  "per_issue": [
+   {
+    "d": 2815,
+    "ref_issue": 2810,
+    "first_merit_national": 6198,
+    "recall": 0.9858018715714747,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 87,
+    "miss_terminal_before": 0,
+    "eligible": 5725,
+    "recall_eligible": 0.9993013100436681
+   },
+   {
+    "d": 2816,
+    "ref_issue": 2811,
+    "first_merit_national": 6214,
+    "recall": 0.9859993562922433,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 83,
+    "miss_terminal_before": 1,
+    "eligible": 5718,
+    "recall_eligible": 0.9986009094088842
+   },
+   {
+    "d": 2817,
+    "ref_issue": 2812,
+    "first_merit_national": 6981,
+    "recall": 0.9914052428018908,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 59,
+    "miss_terminal_before": 0,
+    "eligible": 6541,
+    "recall_eligible": 0.9993884727105947
+   },
+   {
+    "d": 2818,
+    "ref_issue": 2813,
+    "first_merit_national": 6371,
+    "recall": 0.9938785120075342,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 38,
+    "miss_terminal_before": 0,
+    "eligible": 5945,
+    "recall_eligible": 0.9989907485281749
+   },
+   {
+    "d": 2819,
+    "ref_issue": 2814,
+    "first_merit_national": 2717,
+    "recall": 0.9698196540301803,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 82,
+    "miss_terminal_before": 0,
+    "eligible": 2480,
+    "recall_eligible": 0.9995967741935484
+   },
+   {
+    "d": 2820,
+    "ref_issue": 2815,
+    "first_merit_national": 4563,
+    "recall": 0.9717291255752795,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 129,
+    "miss_terminal_before": 0,
+    "eligible": 4202,
+    "recall_eligible": 0.9969062351261304
+   },
+   {
+    "d": 2821,
+    "ref_issue": 2816,
+    "first_merit_national": 5475,
+    "recall": 0.9663926940639269,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 183,
+    "miss_terminal_before": 0,
+    "eligible": 5006,
+    "recall_eligible": 0.9994007191370355
+   },
+   {
+    "d": 2822,
+    "ref_issue": 2817,
+    "first_merit_national": 5653,
+    "recall": 0.9808950999469308,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 107,
+    "miss_terminal_before": 0,
+    "eligible": 5249,
+    "recall_eligible": 0.9996189750428653
+   },
+   {
+    "d": 2823,
+    "ref_issue": 2818,
+    "first_merit_national": 6285,
+    "recall": 0.9748607796340494,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 156,
+    "miss_terminal_before": 0,
+    "eligible": 5749,
+    "recall_eligible": 0.999826056705514
+   },
+   {
+    "d": 2824,
+    "ref_issue": 2819,
+    "first_merit_national": 6382,
+    "recall": 0.981823879661548,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 115,
+    "miss_terminal_before": 0,
+    "eligible": 5856,
+    "recall_eligible": 0.9994877049180327
+   },
+   {
+    "d": 2825,
+    "ref_issue": 2820,
+    "first_merit_national": 6606,
+    "recall": 0.9797154102331214,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 132,
+    "miss_terminal_before": 2,
+    "eligible": 6065,
+    "recall_eligible": 0.9991755976916735
+   },
+   {
+    "d": 2826,
+    "ref_issue": 2822,
+    "first_merit_national": 4621,
+    "recall": 0.9900454447089374,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 45,
+    "miss_terminal_before": 0,
+    "eligible": 4322,
+    "recall_eligible": 0.999537251272559
+   },
+   {
+    "d": 2827,
+    "ref_issue": 2822,
+    "first_merit_national": 4891,
+    "recall": 0.9736250255571458,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 128,
+    "miss_terminal_before": 1,
+    "eligible": 4471,
+    "recall_eligible": 0.9997763363900694
+   },
+   {
+    "d": 2828,
+    "ref_issue": 2823,
+    "first_merit_national": 5682,
+    "recall": 0.9859204505455825,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 79,
+    "miss_terminal_before": 1,
+    "eligible": 5264,
+    "recall_eligible": 0.9994300911854104
+   },
+   {
+    "d": 2829,
+    "ref_issue": 2824,
+    "first_merit_national": 6773,
+    "recall": 0.9750479846449136,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 166,
+    "miss_terminal_before": 1,
+    "eligible": 6255,
+    "recall_eligible": 0.9995203836930455
+   },
+   {
+    "d": 2830,
+    "ref_issue": 2825,
+    "first_merit_national": 7356,
+    "recall": 0.9879010331702012,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 89,
+    "miss_terminal_before": 0,
+    "eligible": 6843,
+    "recall_eligible": 0.9998538652637732
+   },
+   {
+    "d": 2831,
+    "ref_issue": 2826,
+    "first_merit_national": 8952,
+    "recall": 0.9874888293118856,
+    "miss_no_pub_in_archive": 5,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 106,
+    "miss_terminal_before": 1,
+    "eligible": 8377,
+    "recall_eligible": 0.9982093828339501
+   },
+   {
+    "d": 2832,
+    "ref_issue": 2827,
+    "first_merit_national": 6858,
+    "recall": 0.9811898512685914,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 126,
+    "miss_terminal_before": 3,
+    "eligible": 6380,
+    "recall_eligible": 0.9987460815047022
+   },
+   {
+    "d": 2833,
+    "ref_issue": 2828,
+    "first_merit_national": 6437,
+    "recall": 0.9850862202889544,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 94,
+    "miss_terminal_before": 1,
+    "eligible": 6020,
+    "recall_eligible": 0.9955149501661129
+   },
+   {
+    "d": 2834,
+    "ref_issue": 2829,
+    "first_merit_national": 5426,
+    "recall": 0.9950239587172871,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 24,
+    "miss_terminal_before": 0,
+    "eligible": 5078,
+    "recall_eligible": 0.999409216226861
+   },
+   {
+    "d": 2835,
+    "ref_issue": 2830,
+    "first_merit_national": 3746,
+    "recall": 0.9781099839829152,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 79,
+    "miss_terminal_before": 0,
+    "eligible": 3472,
+    "recall_eligible": 0.9985599078341014
+   },
+   {
+    "d": 2836,
+    "ref_issue": 2831,
+    "first_merit_national": 3988,
+    "recall": 0.9791875626880642,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 82,
+    "miss_terminal_before": 1,
+    "eligible": 3675,
+    "recall_eligible": 0.9997278911564625
+   },
+   {
+    "d": 2837,
+    "ref_issue": 2832,
+    "first_merit_national": 2357,
+    "recall": 0.9745439117522274,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 60,
+    "miss_terminal_before": 0,
+    "eligible": 2153,
+    "recall_eligible": 1.0
+   },
+   {
+    "d": 2838,
+    "ref_issue": 2833,
+    "first_merit_national": 6363,
+    "recall": 0.9790979097909791,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 133,
+    "miss_terminal_before": 0,
+    "eligible": 5925,
+    "recall_eligible": 0.999662447257384
+   },
+   {
+    "d": 2839,
+    "ref_issue": 2834,
+    "first_merit_national": 7852,
+    "recall": 0.9793683138053999,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 161,
+    "miss_terminal_before": 0,
+    "eligible": 7266,
+    "recall_eligible": 0.9988989815579411
+   },
+   {
+    "d": 2840,
+    "ref_issue": 2835,
+    "first_merit_national": 7276,
+    "recall": 0.985981308411215,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 97,
+    "miss_terminal_before": 4,
+    "eligible": 6792,
+    "recall_eligible": 0.9976442873969376
+   },
+   {
+    "d": 2841,
+    "ref_issue": 2836,
+    "first_merit_national": 7266,
+    "recall": 0.9775667492430499,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 162,
+    "miss_terminal_before": 1,
+    "eligible": 6684,
+    "recall_eligible": 0.9991023339317774
+   },
+   {
+    "d": 2842,
+    "ref_issue": 2837,
+    "first_merit_national": 7015,
+    "recall": 0.9767640769779045,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 161,
+    "miss_terminal_before": 1,
+    "eligible": 6536,
+    "recall_eligible": 0.9978580171358629
+   },
+   {
+    "d": 2843,
+    "ref_issue": 2838,
+    "first_merit_national": 4668,
+    "recall": 0.9762210796915167,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 110,
+    "miss_terminal_before": 0,
+    "eligible": 4290,
+    "recall_eligible": 0.9993006993006993
+   },
+   {
+    "d": 2844,
+    "ref_issue": 2839,
+    "first_merit_national": 8840,
+    "recall": 0.9647058823529412,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 312,
+    "miss_terminal_before": 0,
+    "eligible": 8078,
+    "recall_eligible": 0.9992572418915573
+   },
+   {
+    "d": 2845,
+    "ref_issue": 2840,
+    "first_merit_national": 7172,
+    "recall": 0.9796430563301729,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 144,
+    "miss_terminal_before": 1,
+    "eligible": 6654,
+    "recall_eligible": 0.9995491433724075
+   },
+   {
+    "d": 2846,
+    "ref_issue": 2841,
+    "first_merit_national": 5794,
+    "recall": 0.9748015188125647,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 145,
+    "miss_terminal_before": 0,
+    "eligible": 5379,
+    "recall_eligible": 0.9957241122885294
+   },
+   {
+    "d": 2847,
+    "ref_issue": 2842,
+    "first_merit_national": 6964,
+    "recall": 0.9712808730614589,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 200,
+    "miss_terminal_before": 0,
+    "eligible": 6388,
+    "recall_eligible": 0.9992172824045085
+   },
+   {
+    "d": 2848,
+    "ref_issue": 2843,
+    "first_merit_national": 6087,
+    "recall": 0.9655002464268112,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 207,
+    "miss_terminal_before": 1,
+    "eligible": 5587,
+    "recall_eligible": 0.9989260783962771
+   },
+   {
+    "d": 2849,
+    "ref_issue": 2844,
+    "first_merit_national": 5975,
+    "recall": 0.9740585774058578,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 152,
+    "miss_terminal_before": 1,
+    "eligible": 5506,
+    "recall_eligible": 0.9996367598982928
+   },
+   {
+    "d": 2850,
+    "ref_issue": 2845,
+    "first_merit_national": 8650,
+    "recall": 0.9683236994219653,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 274,
+    "miss_terminal_before": 0,
+    "eligible": 7929,
+    "recall_eligible": 0.9996216420734014
+   },
+   {
+    "d": 2851,
+    "ref_issue": 2846,
+    "first_merit_national": 8363,
+    "recall": 0.9721391845031687,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 232,
+    "miss_terminal_before": 0,
+    "eligible": 7715,
+    "recall_eligible": 0.9998703823720025
+   },
+   {
+    "d": 2852,
+    "ref_issue": 2847,
+    "first_merit_national": 9068,
+    "recall": 0.9690119100132334,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 280,
+    "miss_terminal_before": 0,
+    "eligible": 8287,
+    "recall_eligible": 0.9987932906962713
+   },
+   {
+    "d": 2853,
+    "ref_issue": 2848,
+    "first_merit_national": 8817,
+    "recall": 0.9692639219689236,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 269,
+    "miss_terminal_before": 1,
+    "eligible": 8070,
+    "recall_eligible": 0.9991325898389095
+   },
+   {
+    "d": 2854,
+    "ref_issue": 2849,
+    "first_merit_national": 9178,
+    "recall": 0.9688385269121813,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 285,
+    "miss_terminal_before": 0,
+    "eligible": 8428,
+    "recall_eligible": 0.9995253915519696
+   },
+   {
+    "d": 2855,
+    "ref_issue": 2850,
+    "first_merit_national": 8027,
+    "recall": 0.9595116481873677,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 324,
+    "miss_terminal_before": 1,
+    "eligible": 7227,
+    "recall_eligible": 0.9994465199944652
+   },
+   {
+    "d": 2856,
+    "ref_issue": 2851,
+    "first_merit_national": 8644,
+    "recall": 0.9554604349838038,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 385,
+    "miss_terminal_before": 0,
+    "eligible": 7835,
+    "recall_eligible": 0.999617102744097
+   },
+   {
+    "d": 2857,
+    "ref_issue": 2852,
+    "first_merit_national": 10146,
+    "recall": 0.9581115710624877,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 424,
+    "miss_terminal_before": 0,
+    "eligible": 9229,
+    "recall_eligible": 0.9985913966843645
+   },
+   {
+    "d": 2858,
+    "ref_issue": 2853,
+    "first_merit_national": 8331,
+    "recall": 0.9594286400192054,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 3,
+    "miss_pub_before_window": 335,
+    "miss_terminal_before": 0,
+    "eligible": 7596,
+    "recall_eligible": 0.99855186940495
+   },
+   {
+    "d": 2859,
+    "ref_issue": 2854,
+    "first_merit_national": 8325,
+    "recall": 0.9458258258258259,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 451,
+    "miss_terminal_before": 0,
+    "eligible": 7443,
+    "recall_eligible": 0.9985221013032379
+   },
+   {
+    "d": 2860,
+    "ref_issue": 2855,
+    "first_merit_national": 8450,
+    "recall": 0.9372781065088758,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 529,
+    "miss_terminal_before": 1,
+    "eligible": 7494,
+    "recall_eligible": 0.9987990392313851
+   },
+   {
+    "d": 2861,
+    "ref_issue": 2856,
+    "first_merit_national": 6173,
+    "recall": 0.9232139964360927,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 472,
+    "miss_terminal_before": 0,
+    "eligible": 5398,
+    "recall_eligible": 0.99870322341608
+   },
+   {
+    "d": 2862,
+    "ref_issue": 2857,
+    "first_merit_national": 5345,
+    "recall": 0.9408793264733396,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 313,
+    "miss_terminal_before": 0,
+    "eligible": 4762,
+    "recall_eligible": 0.99685006299874
+   },
+   {
+    "d": 2863,
+    "ref_issue": 2858,
+    "first_merit_national": 7195,
+    "recall": 0.9296733842946491,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 504,
+    "miss_terminal_before": 0,
+    "eligible": 6304,
+    "recall_eligible": 0.9988895939086294
+   },
+   {
+    "d": 2864,
+    "ref_issue": 2859,
+    "first_merit_national": 6182,
+    "recall": 0.9425752183759302,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 354,
+    "miss_terminal_before": 0,
+    "eligible": 5485,
+    "recall_eligible": 0.9992707383773929
+   },
+   {
+    "d": 2865,
+    "ref_issue": 2860,
+    "first_merit_national": 4335,
+    "recall": 0.9206459054209919,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 343,
+    "miss_terminal_before": 0,
+    "eligible": 3778,
+    "recall_eligible": 0.9989412387506618
+   },
+   {
+    "d": 2866,
+    "ref_issue": 2861,
+    "first_merit_national": 5659,
+    "recall": 0.9036932320197915,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 543,
+    "miss_terminal_before": 0,
+    "eligible": 4807,
+    "recall_eligible": 0.9995839400873726
+   },
+   {
+    "d": 2867,
+    "ref_issue": 2862,
+    "first_merit_national": 6315,
+    "recall": 0.9477434679334917,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 326,
+    "miss_terminal_before": 1,
+    "eligible": 5628,
+    "recall_eligible": 0.9985785358919688
+   },
+   {
+    "d": 2868,
+    "ref_issue": 2863,
+    "first_merit_national": 5396,
+    "recall": 0.9475537435137139,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 282,
+    "miss_terminal_before": 1,
+    "eligible": 4840,
+    "recall_eligible": 0.9993801652892562
+   },
+   {
+    "d": 2869,
+    "ref_issue": 2864,
+    "first_merit_national": 6515,
+    "recall": 0.9490406753645434,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 331,
+    "miss_terminal_before": 0,
+    "eligible": 5808,
+    "recall_eligible": 0.9977617079889807
+   },
+   {
+    "d": 2870,
+    "ref_issue": 2865,
+    "first_merit_national": 5441,
+    "recall": 0.9189487226612755,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 441,
+    "miss_terminal_before": 0,
+    "eligible": 4743,
+    "recall_eligible": 0.9959940965633566
+   },
+   {
+    "d": 2871,
+    "ref_issue": 2866,
+    "first_merit_national": 3081,
+    "recall": 0.9357351509250244,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 198,
+    "miss_terminal_before": 0,
+    "eligible": 2740,
+    "recall_eligible": 0.997080291970803
+   },
+   {
+    "d": 2872,
+    "ref_issue": 2867,
+    "first_merit_national": 4715,
+    "recall": 0.9219512195121952,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 366,
+    "miss_terminal_before": 0,
+    "eligible": 4102,
+    "recall_eligible": 0.9956118966357874
+   },
+   {
+    "d": 2873,
+    "ref_issue": 2868,
+    "first_merit_national": 4894,
+    "recall": 0.9205149162239477,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 388,
+    "miss_terminal_before": 1,
+    "eligible": 4301,
+    "recall_eligible": 0.9876772843524761
+   },
+   {
+    "d": 2874,
+    "ref_issue": 2869,
+    "first_merit_national": 5228,
+    "recall": 0.9322876817138485,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 353,
+    "miss_terminal_before": 1,
+    "eligible": 4546,
+    "recall_eligible": 0.9945006599208095
+   },
+   {
+    "d": 2875,
+    "ref_issue": 2870,
+    "first_merit_national": 6306,
+    "recall": 0.90453536314621,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 602,
+    "miss_terminal_before": 0,
+    "eligible": 5447,
+    "recall_eligible": 0.9963282540848173
+   },
+   {
+    "d": 2876,
+    "ref_issue": 2871,
+    "first_merit_national": 6295,
+    "recall": 0.9439237490071485,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 353,
+    "miss_terminal_before": 0,
+    "eligible": 5642,
+    "recall_eligible": 0.9982275788727402
+   },
+   {
+    "d": 2877,
+    "ref_issue": 2872,
+    "first_merit_national": 6931,
+    "recall": 0.9419997114413504,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 401,
+    "miss_terminal_before": 1,
+    "eligible": 6181,
+    "recall_eligible": 0.9983821388124899
+   },
+   {
+    "d": 2878,
+    "ref_issue": 2873,
+    "first_merit_national": 8280,
+    "recall": 0.9365942028985508,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 522,
+    "miss_terminal_before": 1,
+    "eligible": 7338,
+    "recall_eligible": 0.9986372308530935
+   },
+   {
+    "d": 2879,
+    "ref_issue": 2874,
+    "first_merit_national": 8913,
+    "recall": 0.937507012229328,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 557,
+    "miss_terminal_before": 0,
+    "eligible": 7912,
+    "recall_eligible": 0.9983569261880687
+   },
+   {
+    "d": 2880,
+    "ref_issue": 2875,
+    "first_merit_national": 9214,
+    "recall": 0.9433470805296288,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 520,
+    "miss_terminal_before": 0,
+    "eligible": 8347,
+    "recall_eligible": 0.9976039295555289
+   },
+   {
+    "d": 2881,
+    "ref_issue": 2876,
+    "first_merit_national": 11021,
+    "recall": 0.9499138009255058,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 552,
+    "miss_terminal_before": 0,
+    "eligible": 9438,
+    "recall_eligible": 0.9967154058063149
+   },
+   {
+    "d": 2882,
+    "ref_issue": 2877,
+    "first_merit_national": 11239,
+    "recall": 0.9475932022421923,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 588,
+    "miss_terminal_before": 0,
+    "eligible": 9336,
+    "recall_eligible": 0.9985004284490145
+   },
+   {
+    "d": 2883,
+    "ref_issue": 2878,
+    "first_merit_national": 12155,
+    "recall": 0.9440559440559441,
+    "miss_no_pub_in_archive": 5,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 675,
+    "miss_terminal_before": 0,
+    "eligible": 10265,
+    "recall_eligible": 0.9990258158792011
+   },
+   {
+    "d": 2884,
+    "ref_issue": 2879,
+    "first_merit_national": 6189,
+    "recall": 0.9424785910486346,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 356,
+    "miss_terminal_before": 0,
+    "eligible": 5617,
+    "recall_eligible": 0.9962613494748086
+   },
+   {
+    "d": 2885,
+    "ref_issue": 2880,
+    "first_merit_national": 9184,
+    "recall": 0.9484973867595818,
+    "miss_no_pub_in_archive": 3,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 469,
+    "miss_terminal_before": 1,
+    "eligible": 7445,
+    "recall_eligible": 0.9971793149764943
+   },
+   {
+    "d": 2886,
+    "ref_issue": 2881,
+    "first_merit_national": 8123,
+    "recall": 0.9549427551397267,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 365,
+    "miss_terminal_before": 0,
+    "eligible": 7459,
+    "recall_eligible": 0.9982571390266792
+   },
+   {
+    "d": 2887,
+    "ref_issue": 2882,
+    "first_merit_national": 5248,
+    "recall": 0.9592225609756098,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 203,
+    "miss_terminal_before": 11,
+    "eligible": 3987,
+    "recall_eligible": 0.99899673940306
+   },
+   {
+    "d": 2888,
+    "ref_issue": 2883,
+    "first_merit_national": 7524,
+    "recall": 0.9658426368952685,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 256,
+    "miss_terminal_before": 0,
+    "eligible": 6965,
+    "recall_eligible": 0.9985642498205313
+   },
+   {
+    "d": 2889,
+    "ref_issue": 2884,
+    "first_merit_national": 8566,
+    "recall": 0.9599579733831427,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 341,
+    "miss_terminal_before": 1,
+    "eligible": 7855,
+    "recall_eligible": 0.9987269255251432
+   },
+   {
+    "d": 2890,
+    "ref_issue": 2885,
+    "first_merit_national": 8624,
+    "recall": 0.9576762523191095,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 363,
+    "miss_terminal_before": 2,
+    "eligible": 7943,
+    "recall_eligible": 0.9978597507239079
+   },
+   {
+    "d": 2891,
+    "ref_issue": 2886,
+    "first_merit_national": 8735,
+    "recall": 0.9482541499713795,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 451,
+    "miss_terminal_before": 0,
+    "eligible": 7994,
+    "recall_eligible": 0.9971228421315987
+   },
+   {
+    "d": 2892,
+    "ref_issue": 2887,
+    "first_merit_national": 8950,
+    "recall": 0.9626815642458101,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 333,
+    "miss_terminal_before": 1,
+    "eligible": 8316,
+    "recall_eligible": 0.9990379990379991
+   },
+   {
+    "d": 2893,
+    "ref_issue": 2888,
+    "first_merit_national": 8361,
+    "recall": 0.9666307857911733,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 278,
+    "miss_terminal_before": 1,
+    "eligible": 5514,
+    "recall_eligible": 0.9967355821545157
+   },
+   {
+    "d": 2894,
+    "ref_issue": 2889,
+    "first_merit_national": 9868,
+    "recall": 0.9564248074584516,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 427,
+    "miss_terminal_before": 3,
+    "eligible": 9027,
+    "recall_eligible": 0.9976736457294783
+   },
+   {
+    "d": 2895,
+    "ref_issue": 2890,
+    "first_merit_national": 10192,
+    "recall": 0.9561420722135008,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 445,
+    "miss_terminal_before": 2,
+    "eligible": 9335,
+    "recall_eligible": 0.998821638993037
+   },
+   {
+    "d": 2896,
+    "ref_issue": 2891,
+    "first_merit_national": 13362,
+    "recall": 0.9607094746295465,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 521,
+    "miss_terminal_before": 3,
+    "eligible": 12306,
+    "recall_eligible": 0.9989436047456526
+   },
+   {
+    "d": 2897,
+    "ref_issue": 2892,
+    "first_merit_national": 10205,
+    "recall": 0.9582557569818716,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 426,
+    "miss_terminal_before": 0,
+    "eligible": 9349,
+    "recall_eligible": 0.9990373301957428
+   },
+   {
+    "d": 2898,
+    "ref_issue": 2893,
+    "first_merit_national": 9645,
+    "recall": 0.9588387765681701,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 396,
+    "miss_terminal_before": 1,
+    "eligible": 8861,
+    "recall_eligible": 0.9980814806455254
+   },
+   {
+    "d": 2899,
+    "ref_issue": 2894,
+    "first_merit_national": 9314,
+    "recall": 0.9550139574833584,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 419,
+    "miss_terminal_before": 0,
+    "eligible": 8502,
+    "recall_eligible": 0.9981180898612091
+   },
+   {
+    "d": 2900,
+    "ref_issue": 2895,
+    "first_merit_national": 8559,
+    "recall": 0.954317093118355,
+    "miss_no_pub_in_archive": 5,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 385,
+    "miss_terminal_before": 1,
+    "eligible": 7830,
+    "recall_eligible": 0.9966794380587484
+   },
+   {
+    "d": 2901,
+    "ref_issue": 2896,
+    "first_merit_national": 8869,
+    "recall": 0.9471191791633781,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 469,
+    "miss_terminal_before": 0,
+    "eligible": 8070,
+    "recall_eligible": 0.9966542750929368
+   },
+   {
+    "d": 2902,
+    "ref_issue": 2897,
+    "first_merit_national": 7089,
+    "recall": 0.9506277331076315,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 349,
+    "miss_terminal_before": 0,
+    "eligible": 6477,
+    "recall_eligible": 0.9966033657557511
+   },
+   {
+    "d": 2903,
+    "ref_issue": 2898,
+    "first_merit_national": 10034,
+    "recall": 0.9628263902730716,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 373,
+    "miss_terminal_before": 0,
+    "eligible": 9327,
+    "recall_eligible": 0.9981773346199206
+   },
+   {
+    "d": 2904,
+    "ref_issue": 2899,
+    "first_merit_national": 8141,
+    "recall": 0.9486549563935635,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 418,
+    "miss_terminal_before": 0,
+    "eligible": 7487,
+    "recall_eligible": 0.9981300921597436
+   },
+   {
+    "d": 2905,
+    "ref_issue": 2900,
+    "first_merit_national": 10944,
+    "recall": 0.9667397660818714,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 364,
+    "miss_terminal_before": 0,
+    "eligible": 10131,
+    "recall_eligible": 0.9995064653045109
+   },
+   {
+    "d": 2906,
+    "ref_issue": 2901,
+    "first_merit_national": 9171,
+    "recall": 0.9509322865554465,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 448,
+    "miss_terminal_before": 2,
+    "eligible": 8380,
+    "recall_eligible": 0.9982100238663485
+   },
+   {
+    "d": 2907,
+    "ref_issue": 2902,
+    "first_merit_national": 8353,
+    "recall": 0.9567819944929965,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 360,
+    "miss_terminal_before": 0,
+    "eligible": 7709,
+    "recall_eligible": 0.9944221040342457
+   },
+   {
+    "d": 2908,
+    "ref_issue": 2903,
+    "first_merit_national": 9665,
+    "recall": 0.9580962234868081,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 404,
+    "miss_terminal_before": 0,
+    "eligible": 8936,
+    "recall_eligible": 0.9970904207699194
+   },
+   {
+    "d": 2909,
+    "ref_issue": 2904,
+    "first_merit_national": 13094,
+    "recall": 0.9560867572934169,
+    "miss_no_pub_in_archive": 4,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 566,
+    "miss_terminal_before": 5,
+    "eligible": 12109,
+    "recall_eligible": 0.9986786687587744
+   },
+   {
+    "d": 2910,
+    "ref_issue": 2905,
+    "first_merit_national": 8839,
+    "recall": 0.9658332390541916,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 299,
+    "miss_terminal_before": 2,
+    "eligible": 8184,
+    "recall_eligible": 0.998533724340176
+   },
+   {
+    "d": 2911,
+    "ref_issue": 2906,
+    "first_merit_national": 8601,
+    "recall": 0.9015230787117777,
+    "miss_no_pub_in_archive": 2,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 842,
+    "miss_terminal_before": 3,
+    "eligible": 7851,
+    "recall_eligible": 0.942427716214495
+   },
+   {
+    "d": 2912,
+    "ref_issue": 2907,
+    "first_merit_national": 6042,
+    "recall": 0.920059582919563,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 483,
+    "miss_terminal_before": 0,
+    "eligible": 5412,
+    "recall_eligible": 0.9691426459719142
+   },
+   {
+    "d": 2913,
+    "ref_issue": 2908,
+    "first_merit_national": 7965,
+    "recall": 0.9408662900188324,
+    "miss_no_pub_in_archive": 16,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 455,
+    "miss_terminal_before": 0,
+    "eligible": 7250,
+    "recall_eligible": 0.989103448275862
+   },
+   {
+    "d": 2914,
+    "ref_issue": 2909,
+    "first_merit_national": 6934,
+    "recall": 0.9619267378136718,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 264,
+    "miss_terminal_before": 0,
+    "eligible": 6430,
+    "recall_eligible": 0.9944012441679627
+   },
+   {
+    "d": 2915,
+    "ref_issue": 2910,
+    "first_merit_national": 7714,
+    "recall": 0.9559242934923515,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 340,
+    "miss_terminal_before": 0,
+    "eligible": 7030,
+    "recall_eligible": 0.9937411095305833
+   },
+   {
+    "d": 2916,
+    "ref_issue": 2911,
+    "first_merit_national": 7516,
+    "recall": 0.9555614688664184,
+    "miss_no_pub_in_archive": 21,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 311,
+    "miss_terminal_before": 2,
+    "eligible": 6982,
+    "recall_eligible": 0.9934116299054712
+   },
+   {
+    "d": 2917,
+    "ref_issue": 2912,
+    "first_merit_national": 5173,
+    "recall": 0.925575101488498,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 384,
+    "miss_terminal_before": 1,
+    "eligible": 4670,
+    "recall_eligible": 0.9856531049250535
+   },
+   {
+    "d": 2918,
+    "ref_issue": 2913,
+    "first_merit_national": 8959,
+    "recall": 0.9600401830561447,
+    "miss_no_pub_in_archive": 0,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 351,
+    "miss_terminal_before": 7,
+    "eligible": 8323,
+    "recall_eligible": 0.9901477832512315
+   },
+   {
+    "d": 2919,
+    "ref_issue": 2914,
+    "first_merit_national": 9752,
+    "recall": 0.9609310910582445,
+    "miss_no_pub_in_archive": 1,
+    "miss_pub_after_ref": 0,
+    "miss_pub_before_window": 369,
+    "miss_terminal_before": 11,
+    "eligible": 9045,
+    "recall_eligible": 0.9964621337755666
+   }
+  ],
+  "min_recall_eligible": 0.942427716214495,
+  "median_recall_eligible": 0.9985913966843645,
+  "pooled_recall_eligible": 0.9970572369541764,
+  "min_recall_national": 0.9015230787117777,
+  "pooled_recall_national": 0.9582206172450796,
+  "misses": {
+   "miss_no_pub_in_archive": 129,
+   "miss_pub_after_ref": 3,
+   "miss_pub_before_window": 32288,
+   "miss_terminal_before": 90
+  }
+ },
+ "opposition": {
+  "none": {
+   "n": 551503,
+   "opposed_before": 12184,
+   "share": 0.02209235489199515,
+   "gap_issues": {
+    "p5": 100.0,
+    "p25": 132.0,
+    "p50": 136.0,
+    "p75": 145.0,
+    "p95": 155.0,
+    "n": 12184
+   },
+   "same_issue": 0
+  },
+  "other_refusal": {
+   "n": 25956,
+   "opposed_before": 934,
+   "share": 0.03598397287717676,
+   "gap_issues": {
+    "p5": 66.30000000000001,
+    "p25": 132.0,
+    "p50": 136.0,
+    "p75": 146.0,
+    "p95": 156.0,
+    "n": 934
+   },
+   "same_issue": 0
+  },
+  "sob": {
+   "n": 25760,
+   "opposed_before": 1593,
+   "share": 0.06184006211180124,
+   "gap_issues": {
+    "p5": 64.60000000000001,
+    "p25": 131.0,
+    "p50": 135.0,
+    "p75": 143.0,
+    "p95": 154.0,
+    "n": 1593
+   },
+   "same_issue": 0
+  },
+  "suspend_noblock": {
+   "n": 112,
+   "opposed_before": 6,
+   "share": 0.05357142857142857,
+   "gap_issues": {
+    "p5": 110.25,
+    "p25": 135.25,
+    "p50": 142.0,
+    "p75": 148.75,
+    "p95": 149.0,
+    "n": 6
+   },
+   "same_issue": 0
+  },
+  "xix": {
+   "n": 156956,
+   "opposed_before": 16002,
+   "share": 0.10195213945309513,
+   "gap_issues": {
+    "p5": 105.0,
+    "p25": 132.0,
+    "p50": 136.0,
+    "p75": 145.0,
+    "p95": 156.0,
+    "n": 16002
+   },
+   "same_issue": 0
+  },
+  "xix_pending_only": {
+   "n": 1,
+   "opposed_before": 0,
+   "share": 0.0,
+   "gap_issues": {},
+   "same_issue": 0
+  }
+ },
+ "labels": {
+  "eligible_total": 704440,
+  "by_kind": {
+   "none": 539319,
+   "xix": 140954,
+   "sob": 24167
+  },
+  "none_share": 0.7655996252342286,
+  "per_issue_mean": {
+   "none": 5136.371428571429,
+   "sob": 230.16190476190476,
+   "xix": 1342.4190476190477
+  },
+  "per_issue_min_xix": 445
+ },
+ "lag_issues": {
+  "p5": 71.0,
+  "p25": 75.0,
+  "p50": 78.0,
+  "p75": 80.0,
+  "p95": 83.0,
+  "n": 704440
+ },
+ "lag_by_kind": {
+  "none": {
+   "p5": 71.0,
+   "p25": 75.0,
+   "p50": 78.0,
+   "p75": 80.0,
+   "p95": 83.0,
+   "n": 539319
+  },
+  "sob": {
+   "p5": 71.0,
+   "p25": 76.0,
+   "p50": 78.0,
+   "p75": 80.0,
+   "p95": 83.0,
+   "n": 24167
+  },
+  "xix": {
+   "p5": 71.0,
+   "p25": 75.0,
+   "p50": 78.0,
+   "p75": 80.0,
+   "p95": 83.0,
+   "n": 140954
+  }
+ },
+ "cited_per_xix": {
+  "p5": 1.0,
+  "p25": 1.0,
+  "p50": 1.0,
+  "p75": 2.0,
+  "p95": 3.0,
+  "n": 140954
+ }
+}
