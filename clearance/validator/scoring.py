@@ -42,12 +42,12 @@ class ItemScore:
 
 
 def score_issue(issue: int, scored: pd.DataFrame, qi: QueueIndex, randomness_hex: str,
-                miners: list[MinerInputs]) -> list[ItemScore]:
+                miners: list[MinerInputs], genesis: int = 0) -> list[ItemScore]:
     qmeta: dict[int, tuple[int, bytes]] = {}
     out = []
     for r in scored.itertuples():
         pid, y, cited = int(r.pid), int(r.y), set(r.cited)
-        w = scored_week(pid, issue, int(r.pub_n), randomness_hex)
+        w = scored_week(pid, issue, int(r.pub_n), randomness_hex, genesis=genesis)
         if w is None:
             continue   # published too recently for any sealed table to cover it: not scored
         errs, fails = {}, {}

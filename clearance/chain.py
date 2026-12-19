@@ -35,6 +35,44 @@ def channel_for(week: int) -> int:
     return week % CHANNELS
 
 
+def raw_field_bytes(value: str) -> bytes:
+    """Bytes of one Raw commitment field as the SDK transport renders it: 0x-prefixed hex when the
+    bytes are not UTF-8, otherwise the UTF-8 text itself (an ASCII payload such as CLR1 arrives as text)."""
+    if value.startswith("0x"):
+        try:
+            return bytes.fromhex(value[2:])
+        except ValueError:
+            pass
+    return value.encode("utf-8")
+
+
+def _patch_sdk_commitment_decoder() -> None:
+    """bittensor 11.3.11 joins Raw fields with bytes.fromhex, which fails on text-rendered payloads
+    (every CLR1 payload), so the channel_commitment read raises. Swap in a decoder that follows the
+    transport's own rendering rule. Idempotent; a no-op if the SDK layout changes."""
+    try:
+        from bittensor import metagraph as mg
+        from bittensor.reads import identity
+    except ImportError:
+        return
+    if getattr(identity._decode_commitment_data, "_clearance", False):
+        return
+
+    def _decode(fields: list) -> str:
+        data = b""
+        for entry in fields:
+            for variant, value in mg._field_items(entry):
+                if (variant.startswith("Raw") or variant == "BigRaw") and isinstance(value, str):
+                    data += raw_field_bytes(value)
+        try:
+            return data.decode("utf-8")
+        except UnicodeDecodeError:
+            return "0x" + data.hex()
+
+    _decode._clearance = True
+    identity._decode_commitment_data = _decode
+
+
 def encode_payload(c: TableCommitment) -> str:
     s = f"CLR1|{c.week}|{c.root.hex()}|{c.n}|{c.queue_hash.hex()}|{c.mirror}"
     if len(s.encode()) > MAX_PAYLOAD:
@@ -57,6 +95,21 @@ def decode_payload(s: str, block: int | None = None) -> TableCommitment | None:
         return None
 
 
+def keychain_wallet(spec: str, path: str | None = None):
+    """A 'coldkey/hotkey' wallet whose coldkey unlocks from the macOS Keychain (stored once with
+    `btcli wallet keychain`), so a miner can sign its weekly commitment unattended. The password never
+    passes through this code. Other wallet shapes are returned unchanged."""
+    if not isinstance(spec, str):
+        return spec
+    from types import SimpleNamespace
+
+    import bittensor as bt
+    from bittensor.signing import WalletSigner
+    w = bt.Wallet(spec, path=path) if path else bt.Wallet(spec)
+    return SimpleNamespace(coldkey=WalletSigner(w, "coldkey", keychain=True), coldkeypub=w.coldkeypub,
+                           hotkey=w.hotkey)
+
+
 class Chain:
     def __init__(self, network: str = "test", netuid: int | None = None, dry_run: bool = True):
         self.network, self.netuid, self.dry_run = network, netuid, dry_run
@@ -66,6 +119,7 @@ class Chain:
     def sub(self):
         if self._sub is None:
             import bittensor as bt
+            _patch_sdk_commitment_decoder()
             self._sub = bt.Subtensor(self.network)
         return self._sub
 
@@ -76,7 +130,7 @@ class Chain:
                                          data=encode_payload(c), max_burn_tao=bt.tao(max_burn_tao))
         if self.dry_run:
             return {"dry_run": True, "intent": repr(intent)}
-        return self.sub.execute(intent, wallet)
+        return self.sub.execute(intent, keychain_wallet(wallet))
 
     # ---------------------------------------------------------------- validator side
     def read_table_commitment(self, hotkey: str, week: int, block: int | None = None) -> TableCommitment | None:
@@ -90,27 +144,65 @@ class Chain:
 
     def block_timestamp(self, block: int) -> int:
         """Unix seconds of a block (the Timestamp pallet stores milliseconds)."""
-        ms = self.sub.at(block).read("timestamp")
-        return int(ms) // 1000 if int(ms) > 10**11 else int(ms)
+        t = self.sub.at(block).read("timestamp")
+        if isinstance(t, dict):            # bittensor 11.3: {"block", "unix", "iso"}
+            return int(t["unix"])
+        ms = int(t)
+        return ms // 1000 if ms > 10**11 else ms
 
     def hotkeys(self) -> dict[str, int]:
         mg = self.sub.read("metagraph", netuid=self.netuid)
-        return {hk: uid for uid, hk in enumerate(mg.hotkeys)}
+        hks = mg["hotkeys"] if isinstance(mg, dict) else mg.hotkeys
+        return {hk: uid for uid, hk in enumerate(hks)}
 
-    def set_weights(self, wallet_name: str, hotkey_name: str, uids: list[int], weights_u16: list[int]):
+    def set_weights(self, wallet, uids: list[int], weights_u16: list[int]):
+        """wallet: anything the SDK accepts (a Wallet, a "coldkey/hotkey" name, or a keyed dev wallet).
+        Signed by the hotkey; plaintext or timelocked commit-reveal is picked from the subnet's settings."""
         import bittensor as bt
         if self.dry_run:
             return {"dry_run": True, "uids": uids, "weights": weights_u16}
-        return bt.set_weights(self.netuid, dict(zip(uids, weights_u16)), wallet=wallet_name, hotkey=hotkey_name,
-                              network=self.network)
+        return self.sub.execute(bt.SetWeights(netuid=self.netuid, uids=list(uids), weights=list(weights_u16)),
+                                wallet)
 
 
-def drand_randomness(round_: int, timeout: float = 10.0) -> str:
-    """Quicknet randomness for a round from the public drand HTTP API (hex)."""
+DRAND_ENDPOINTS = ("https://api.drand.sh", "https://drand.cloudflare.com", "https://api2.drand.sh",
+                   "https://api3.drand.sh")
+_DRAND_CACHE: dict[int, str] = {}
+
+
+def check_drand_beacon(round_: int, beacon: dict) -> str:
+    """The beacon's randomness (hex) after checking it is the requested round and that randomness is
+    sha256(signature), as drand defines it. (Not a BLS check: anyone can re-verify that offline.)"""
+    import hashlib
+    if int(beacon.get("round", -1)) != round_:
+        raise ValueError(f"drand returned round {beacon.get('round')}, asked for {round_}")
+    rnd, sig = beacon["randomness"], beacon["signature"]
+    if hashlib.sha256(bytes.fromhex(sig)).hexdigest() != rnd.lower():
+        raise ValueError(f"drand round {round_}: randomness is not sha256(signature)")
+    return rnd.lower()
+
+
+def drand_randomness(round_: int, timeout: float = 15.0, attempts: int = 4, backoff: float = 5.0) -> str:
+    """Quicknet randomness for a round (hex), tried across the public drand mirrors with retries.
+    Rounds are immutable once published, so results are cached for the life of the process."""
     import json
+    import time
     import urllib.request
     from .protocol.horizon import QUICKNET_CHAIN
-    url = f"https://api.drand.sh/{QUICKNET_CHAIN}/public/{round_}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "clearance-subnet"}),
-                                timeout=timeout) as r:
-        return json.loads(r.read(1 << 16))["randomness"]
+    if round_ in _DRAND_CACHE:
+        return _DRAND_CACHE[round_]
+    errors = []
+    for attempt in range(attempts):
+        for base in DRAND_ENDPOINTS:
+            url = f"{base}/{QUICKNET_CHAIN}/public/{round_}"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "clearance-subnet"})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    rnd = check_drand_beacon(round_, json.loads(r.read(1 << 16)))
+                _DRAND_CACHE[round_] = rnd
+                return rnd
+            except Exception as e:          # network, HTTP, JSON or a failed check: try the next mirror
+                errors.append(f"{base}: {type(e).__name__}: {e}"[:200])
+        if attempt < attempts - 1:
+            time.sleep(backoff * (attempt + 1))
+    raise RuntimeError(f"drand round {round_} unavailable after {attempts} passes: {errors[-len(DRAND_ENDPOINTS):]}")

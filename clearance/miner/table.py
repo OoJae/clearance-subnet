@@ -98,12 +98,12 @@ class Table:
 
 
 def reveals_for_issue(issue: int, decided: Iterable[tuple[int, int]], randomness_hex: str,
-                      tables: dict[int, Table]) -> list[dict]:
+                      tables: dict[int, Table], genesis: int = 0) -> list[dict]:
     """decided: (pid, pub_issue) for every item first decided in `issue` (a superset of the scored
     items is fine). Returns the reveal records to publish at <mirror>/reveals/<issue>.jsonl.gz."""
     out = []
     for pid, pub in decided:
-        w = scored_week(pid, issue, pub, randomness_hex)
+        w = scored_week(pid, issue, pub, randomness_hex, genesis=genesis)
         if w is None or w not in tables:
             continue
         r = tables[w].reveal(pid)

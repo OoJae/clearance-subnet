@@ -67,7 +67,8 @@ class CrownState:
         self.records.append(IssueRecord(issue, items, meta))
         self.records = self.records[-(K_LOOKS + 1):]
         for hk in hotkeys:
-            if hk != self.head and hk not in self.challengers and hk in self.first_week:
+            if (hk != self.head and hk not in self.challengers and hk in self.first_week
+                    and hk not in self.owner_hotkeys):      # a dethroned owner never re-enters
                 self.challengers[hk] = Challenger(hk, issue, self.first_week[hk])
         results = {}
         winners = []

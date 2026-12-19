@@ -165,3 +165,14 @@ def test_weights_sum_and_owner_excluded():
     assert weights.to_u16({}, {}, fallback_uid=0) == ([0], [weights.U16])
     # bait-and-switch: an inactive holder gets nothing
     assert "hkB" not in weights.shares(cr, 2919, {"hkA": True, "hkB": False}, set())
+
+
+def test_scored_week_respects_genesis():
+    r = "ab" * 32
+    ws = {horizon.scored_week(940000000 + i, 2925, 2840, r, genesis=2920) for i in range(500)}
+    assert ws <= set(range(2920, 2925)) and len(ws) == 5
+    assert horizon.scored_week(1, 2920, 2840, r, genesis=2920) is None
+    assert horizon.scored_week(1, 2921, 2840, r, genesis=2920) == 2920
+    # genesis 0 keeps the original draw
+    assert [horizon.scored_week(940000000 + i, 2919, 2840, r) for i in range(50)] == \
+           [horizon.scored_week(940000000 + i, 2919, 2840, r, genesis=0) for i in range(50)]

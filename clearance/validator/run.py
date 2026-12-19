@@ -1,103 +1,71 @@
-"""Weekly validator cycle against the live gazette and chain (first draft; chain paths untested until
-testnet registration).
+"""Weekly validator cycle against the live gazette and chain.
 
-    python -I -m clearance.validator.run --data DIR --netuid N [--network test]
-                                         [--wallet NAME --hotkey NAME] [--apply]
+    python -I -m clearance.validator.run --data DIR --netuid N --genesis-week W --start-issue W+1
+                                         [--network test] [--wallet NAME --hotkey NAME] [--apply] [--once]
 
-For each newly published gazette issue N:
-  1. download RM<N>.zip, test it, and pin its SHA-256 on first fetch (INPI sometimes re-uploads a zip
-     after publication; only the first-seen bytes are ever scored)
-  2. parse it and rebuild the archive tables and items (clearance.rpi)
-  3. take the scored items: eligible applications whose first merit decision is in N
-  4. fetch the drand quicknet beacon for N, and draw each item's scored week
-  5. for every miner hotkey, read its channel commitments for the drawn weeks, check each was made before
-     its sealing deadline (Saturday 03:00 UTC after the week's issue), fetch <mirror>/reveals/<N>.jsonl.gz
-  6. score with the gates (clearance.validator.scoring), update the crown state, compute weights
-  7. set weights (only with --apply; dry run otherwise), and archive every input for `verify`
+Every poll: fetch any newly published gazette issues into the shared archive (clearance.archive). Then,
+for each issue N not yet scored whose deadline has passed (Saturday 03:00 UTC after N, by when every
+table for week N is sealed and every reveal for issue N is published):
+  1. take the scored items: eligible applications whose first merit decision is in N
+  2. fetch the drand quicknet beacon for N and draw each item's scored week (never before genesis)
+  3. for every miner hotkey, read its channel commitments for the drawn weeks, check each was made
+     before its sealing deadline (block timestamp), fetch <mirror>/reveals/<N>.jsonl.gz
+  4. score with the gates (clearance.validator.scoring), update the crown state, compute weights
+  5. set weights (only with --apply; dry run otherwise), and archive every input for `verify`
+
+--deadline-shift-days moves every deadline later, so a rehearsal on a local chain can replay past weeks
+with commitments made today. Never use it on testnet or mainnet.
 """
 from __future__ import annotations
 
 import argparse
 import gzip
-import hashlib
-import io
 import json
 import os
 import pickle
-import subprocess
 import sys
-import urllib.request
-import zipfile
-from datetime import datetime, timedelta, timezone
+import time
+from collections import Counter
 
-import pandas as pd
-
-from ..chain import Chain, drand_randomness
-from ..protocol.horizon import H_WEEKS, beacon_time_for_issue, quicknet_round_at
-from ..rpi.parse import parse_zip
+from .. import archive
+from ..chain import DRAND_ENDPOINTS, Chain, drand_randomness
+from ..protocol.horizon import H_WEEKS, QUICKNET_CHAIN, beacon_time_for_issue, quicknet_round_at
 from ..rpi.queue import QueueIndex, load_items, scored_items
 from .scoring import MinerInputs, score_issue
 from .state import CrownState
 
-RPI_URL = "https://revistas.inpi.gov.br/txt/RM{n}.zip"
-UA = "Mozilla/5.0 (research-client)"
-MAX_ZIP = 64 << 20
 MAX_REVEALS = 64 << 20
+DAY = 86400
 
 
-def _get(url: str, limit: int, timeout: float = 60.0) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            if r.status != 200:
-                return None
-            data = r.read(limit + 1)
-            return data if len(data) <= limit else None
-    except Exception:
-        return None
+class ValidatorOffline(Exception):
+    """The validator cannot reach the internet itself: scoring now would punish miners for our outage."""
 
 
-def fetch_issue(n: int, zipdir: str, manifest: dict) -> str | None:
-    path = os.path.join(zipdir, f"RM{n}.zip")
-    if os.path.exists(path):
-        return path
-    data = _get(RPI_URL.format(n=n), MAX_ZIP)
-    if not data:
-        return None
-    try:
-        with zipfile.ZipFile(io.BytesIO(data)) as z:
-            if z.testzip() is not None:
-                return None
-    except zipfile.BadZipFile:
-        return None
-    sha = hashlib.sha256(data).hexdigest()
-    pinned = manifest.get(str(n))
-    if pinned and pinned != sha:
-        print(f"RM{n}: re-uploaded zip differs from the pinned first fetch; keeping the pinned bytes", flush=True)
-        return None
-    os.makedirs(zipdir, exist_ok=True)
-    with open(path + ".tmp", "wb") as f:
-        f.write(data)
-    os.replace(path + ".tmp", path)
-    manifest[str(n)] = sha
-    return path
+def internet_ok() -> bool:
+    """Can this machine reach the public internet right now? (drand's info page, any mirror)"""
+    return any(archive.http_fetch(f"{b}/{QUICKNET_CHAIN}/info", 1 << 16, timeout=30)[0] == "ok"
+               for b in DRAND_ENDPOINTS)
 
 
-def rebuild(data: str) -> None:
-    py = sys.executable
-    parsed, tables = os.path.join(data, "parsed"), os.path.join(data, "tables")
-    subprocess.run([py, "-I", "-m", "clearance.rpi.tables", parsed, tables], check=True)
-    subprocess.run([py, "-I", "-m", "clearance.rpi.items", tables], check=True)
-
-
-def deadline_ts(issue_date: str) -> int:
-    """Sealing deadline for the table built on the issue of Tuesday `issue_date`: Saturday 03:00 UTC."""
-    d = datetime.strptime(issue_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    return int((d + timedelta(days=4, hours=3)).timestamp())
+def fetch_reveals_status(mirror: str, n: int, attempts: int = 3, wait: float = 20.0) -> tuple[str, dict]:
+    """("ok" | "absent" | "unreachable", reveals). Only "unreachable" is retried: a 4xx is the miner's."""
+    url = f"{mirror.rstrip('/')}/reveals/{n}.jsonl.gz"
+    status, raw = "unreachable", None
+    for i in range(attempts):
+        status, raw = archive.http_fetch(url, MAX_REVEALS)
+        if status != "unreachable":
+            break
+        if i < attempts - 1:
+            time.sleep(wait)
+    return status, (parse_reveals(raw) if status == "ok" else {})
 
 
 def fetch_reveals(mirror: str, n: int) -> dict:
-    raw = _get(f"{mirror.rstrip('/')}/reveals/{n}.jsonl.gz", MAX_REVEALS)
+    return fetch_reveals_status(mirror, n)[1]
+
+
+def parse_reveals(raw: bytes) -> dict:
     out = {}
     if not raw:
         return out
@@ -114,6 +82,166 @@ def fetch_reveals(mirror: str, n: int) -> dict:
     return out
 
 
+class Validator:
+    def __init__(self, a):
+        self.a = a
+        self.D = a.data
+        self.vdir = os.path.join(self.D, "validator")
+        os.makedirs(self.vdir, exist_ok=True)
+        self.chain = Chain(a.network, a.netuid, dry_run=not a.apply)
+        self.wallet = f"{a.wallet}/{a.hotkey}"      # hotkey-signed weights; a rehearsal may swap in dev keys
+        self.owners = {h for h in a.owner_hotkeys.split(",") if h}
+        sp = os.path.join(self.vdir, "state.pkl")
+        if os.path.exists(sp):
+            self.state = pickle.load(open(sp, "rb"))
+        else:
+            self.state = CrownState(head=next(iter(self.owners), "owner"), owner_hotkeys=self.owners)
+        pp = os.path.join(self.vdir, "progress.json")
+        prog = json.load(open(pp)) if os.path.exists(pp) else {}
+        self.next_issue = prog.get("next_issue", a.start_issue)
+        self.last_weights = prog.get("weights")          # [uids, weights] from the latest scored issue
+        self.last_set_ts = prog.get("last_set_ts", 0)
+        if self.next_issue is None:
+            sys.exit("pass --start-issue (the first decision issue to score, usually genesis week + 1)")
+        self.shift = int(a.deadline_shift_days * DAY)
+        bp = os.path.join(self.vdir, "block_times.json")
+        self.block_times = {int(k): v for k, v in json.load(open(bp)).items()} if os.path.exists(bp) else {}
+
+    def block_time(self, block: int) -> int:
+        """Unix time of a block, cached on disk: a block's time never changes, and the first lookup
+        (about a week after a seal) is well inside a public node's state window, later ones may not be."""
+        if block not in self.block_times:
+            self.block_times[block] = self.chain.block_timestamp(block)
+        return self.block_times[block]
+
+    def deadline(self, date: str) -> int:
+        return archive.deadline_ts(date) + self.shift
+
+    def save(self) -> None:
+        sp = os.path.join(self.vdir, "state.pkl")
+        with open(sp + ".tmp", "wb") as f:
+            pickle.dump(self.state, f)
+        os.replace(sp + ".tmp", sp)
+        pp = os.path.join(self.vdir, "progress.json")
+        with open(pp + ".tmp", "w") as f:
+            json.dump({"next_issue": self.next_issue, "weights": self.last_weights,
+                       "last_set_ts": self.last_set_ts}, f)
+        os.replace(pp + ".tmp", pp)
+        bp = os.path.join(self.vdir, "block_times.json")
+        with open(bp + ".tmp", "w") as f:
+            json.dump({str(k): v for k, v in sorted(self.block_times.items())}, f)
+        os.replace(bp + ".tmp", bp)
+
+    def due(self, dates) -> bool:
+        n = self.next_issue
+        return n in dates.index and time.time() >= self.deadline(dates[n])
+
+    def score(self, n: int, dates) -> dict:
+        a = self.a
+        with archive.locked(self.D):
+            items = load_items(os.path.join(self.D, "tables"))
+        qi = QueueIndex(items)
+        scored = scored_items(items, n)
+        rnd_round = quicknet_round_at(beacon_time_for_issue(dates[n]))
+        try:
+            rnd = drand_randomness(rnd_round)
+        except RuntimeError as e:
+            raise ValidatorOffline(str(e)) from e
+        uid_of = self.chain.hotkeys()
+        mirror_status, online = {}, None
+        lo = max(a.genesis_week, n - H_WEEKS)
+        weeks = [w for w in range(lo, n) if w in dates.index]
+        miners = []
+        for hk in uid_of:            # owners too: the owner's baseline is the starting head, scored but never paid
+            commits, on_time, reveals = {}, {}, {}
+            for w in weeks:
+                c = self.chain.read_table_commitment(hk, w)
+                if c is None:
+                    continue
+                commits[w] = c
+                on_time[w] = c.block is not None and self.block_time(c.block) < self.deadline(dates[w])
+                if on_time[w]:
+                    self.state.register_commit(hk, w)
+            ms = {}
+            for m in sorted({c.mirror for c in commits.values()}):
+                st, got = fetch_reveals_status(m, n)
+                if st == "unreachable":
+                    # an unreachable mirror is the miner's problem only if we can reach the internet
+                    online = internet_ok() if online is None else online
+                    if not online:
+                        raise ValidatorOffline(f"cannot reach {m} nor drand; issue {n} waits for the next poll")
+                ms[m] = st
+                reveals.update(got)
+            mirror_status[hk] = ms
+            miners.append(MinerInputs(hk, commits, on_time, reveals))
+        res = score_issue(n, scored, qi, rnd, miners, genesis=a.genesis_week)
+        meta = {int(r.pid): (r.agent, r.applicant, r.nice1) for r in scored.itertuples()}
+        looks = self.state.on_issue(n, res, meta, rnd, list(uid_of))
+        uids, wts, shares = self.state.weights(n, uid_of, a.burn_uid)
+        per_miner = {}
+        for m in miners:
+            errs = [s.errors[m.hotkey] for s in res if m.hotkey in s.errors]
+            fails = Counter(s.gate_fail.get(m.hotkey, "ok") for s in res if m.hotkey in s.errors)
+            per_miner[m.hotkey] = {"uid": uid_of[m.hotkey], "items": len(errs),
+                                   "mean_error": (sum(errs) / len(errs) / 1e6) if errs else None,
+                                   "gates": dict(fails), "weeks_committed": sorted(m.commitments),
+                                   "weeks_on_time": sorted(w for w, ok in m.on_time.items() if ok)}
+        summary = {"issue": n, "drand_round": rnd_round, "scored_items": len(scored),
+                   "items_with_week": len(res), "head": self.state.head, "uids": uids, "weights": wts,
+                   "shares": shares, "miners": per_miner, "looks": looks}
+        print(json.dumps(summary, default=str), flush=True)
+        self.last_weights = [uids, wts]
+        self.set_weights(uids, wts)
+        os.makedirs(os.path.join(self.vdir, "archive"), exist_ok=True)
+        with open(os.path.join(self.vdir, "archive", f"issue{n}.json"), "w") as f:
+            json.dump({**summary, "randomness": rnd, "genesis_week": a.genesis_week,
+                       "deadline_shift_days": a.deadline_shift_days, "uid_of": uid_of, "burn_uid": a.burn_uid,
+                       "owner_hotkeys": sorted(self.owners),
+                       "commitments": {m.hotkey: {w: [c.week, c.root.hex(), c.n, c.queue_hash.hex(), c.mirror, c.block]
+                                                  for w, c in m.commitments.items()} for m in miners},
+                       "on_time": {m.hotkey: m.on_time for m in miners},
+                       "mirror_status": mirror_status}, f, default=str)
+        return summary
+
+    def set_weights(self, uids: list[int], wts: list[int]) -> bool:
+        """Send weights; a failure (rate limit, connection) is logged and retried at a later poll."""
+        try:
+            tx = self.chain.set_weights(self.wallet, uids, wts)
+        except Exception as e:
+            print(json.dumps({"set_weights": "failed", "error": f"{type(e).__name__}: {e}"[:400]}), flush=True)
+            return False
+        ok = isinstance(tx, dict) or bool(getattr(tx, "success", False))
+        print(json.dumps({"set_weights": "ok" if ok else "failed", "tx": repr(tx)[:300]}), flush=True)
+        if ok:
+            self.last_set_ts = time.time()
+        return ok
+
+    def poll(self) -> list[dict]:
+        try:
+            new = archive.update(self.D)
+        except Exception as e:             # INPI unreachable: score what the archive already holds
+            new = []
+            print(json.dumps({"archive_update_failed": f"{type(e).__name__}: {e}"[:400]}), flush=True)
+        if new:
+            print(json.dumps({"archive": "updated", "new_issues": new}), flush=True)
+        with archive.locked(self.D):
+            dates = archive.issue_dates(self.D)
+        done = []
+        while self.due(dates):
+            try:
+                done.append(self.score(self.next_issue, dates))
+            except ValidatorOffline as e:
+                print(json.dumps({"issue": self.next_issue, "deferred": str(e)[:400]}), flush=True)
+                break
+            self.next_issue += 1
+            self.save()
+        # Weights older than the subnet's activity cutoff stop counting: re-send the latest ones regularly.
+        if self.last_weights and time.time() - self.last_set_ts >= self.a.resend_minutes * 60:
+            if self.set_weights(*self.last_weights):
+                self.save()
+        return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -123,71 +251,25 @@ def main():
     ap.add_argument("--hotkey", default="default")
     ap.add_argument("--owner-hotkeys", default="", help="comma-separated hotkeys that never receive weight")
     ap.add_argument("--burn-uid", type=int, default=0)
+    ap.add_argument("--genesis-week", type=int, required=True, help="first week any table could be sealed")
+    ap.add_argument("--start-issue", type=int, default=None, help="first decision issue to score")
     ap.add_argument("--apply", action="store_true", help="actually set weights (default: dry run)")
-    ap.add_argument("--start-issue", type=int, default=None,
-                    help="first issue to score when the archive is new (the archive must already hold all earlier issues)")
+    ap.add_argument("--once", action="store_true", help="one poll, then exit")
+    ap.add_argument("--poll-seconds", type=int, default=900)
+    ap.add_argument("--resend-minutes", type=float, default=60.0, help="re-send the latest weights this often")
+    ap.add_argument("--deadline-shift-days", type=float, default=0.0, help="local rehearsals only")
     a = ap.parse_args()
-    D = a.data
-    zipdir, parsed = os.path.join(D, "zip"), os.path.join(D, "parsed")
-    man_path, state_path = os.path.join(D, "manifest.json"), os.path.join(D, "state.pkl")
-    manifest = json.load(open(man_path)) if os.path.exists(man_path) else {}
-    chain = Chain(a.network, a.netuid, dry_run=not a.apply)
-    owners = {h for h in a.owner_hotkeys.split(",") if h}
-    if os.path.exists(state_path):
-        state = pickle.load(open(state_path, "rb"))
-    else:
-        state = CrownState(head=next(iter(owners), "owner"), owner_hotkeys=owners)
-    if manifest:
-        n = max(int(k) for k in manifest) + 1
-    elif a.start_issue:
-        n = a.start_issue
-    else:
-        sys.exit("new archive: bootstrap it with the audit fetch/parse scripts and pass --start-issue")
+    v = Validator(a)
     while True:
-        z = fetch_issue(n, zipdir, manifest)
-        if z is None:
+        try:
+            v.poll()
+        except Exception as e:             # chain or network trouble: log it and try again next poll
+            if a.once:
+                raise
+            print(json.dumps({"poll": "failed", "error": f"{type(e).__name__}: {e}"[:600]}), flush=True)
+        if a.once:
             break
-        json.dump(manifest, open(man_path, "w"), indent=0)
-        parse_zip((z, parsed, False))
-        rebuild(D)
-        items = load_items(os.path.join(D, "tables"))
-        qi = QueueIndex(items)
-        scored = scored_items(items, n)
-        iss = pd.read_parquet(os.path.join(D, "tables", "issues.parquet")).set_index("n").date
-        rnd_round = quicknet_round_at(beacon_time_for_issue(str(iss[n])[:10]))
-        rnd = drand_randomness(rnd_round)
-        uid_of = chain.hotkeys()
-        miners = []
-        for hk in uid_of:
-            commits, on_time, reveals = {}, {}, {}
-            for w in range(n - H_WEEKS, n):
-                c = chain.read_table_commitment(hk, w)
-                if c is None or w not in iss.index:
-                    continue
-                commits[w] = c
-                on_time[w] = c.block is not None and chain.block_timestamp(c.block) < deadline_ts(str(iss[w])[:10])
-                if on_time[w]:
-                    state.register_commit(hk, w)
-            mirrors = {c.mirror for c in commits.values()}
-            for m in mirrors:
-                reveals.update(fetch_reveals(m, n))
-            miners.append(MinerInputs(hk, commits, on_time, reveals))
-        res = score_issue(n, scored, qi, rnd, miners)
-        meta = {int(r.pid): (r.agent, r.applicant, r.nice1) for r in scored.itertuples()}
-        looks = state.on_issue(n, res, meta, rnd, list(uid_of))
-        uids, wts, sh = state.weights(n, uid_of, a.burn_uid)
-        print(json.dumps({"issue": n, "drand_round": rnd_round, "scored": len(scored), "head": state.head,
-                          "uids": uids, "weights": wts, "looks": looks}, default=str), flush=True)
-        print(chain.set_weights(a.wallet, a.hotkey, uids, wts), flush=True)
-        os.makedirs(os.path.join(D, "archive"), exist_ok=True)
-        with open(os.path.join(D, "archive", f"issue{n}.json"), "w") as f:
-            json.dump({"issue": n, "drand_round": rnd_round, "randomness": rnd,
-                       "commitments": {m.hotkey: {w: [c.week, c.root.hex(), c.n, c.queue_hash.hex(), c.mirror, c.block]
-                                                  for w, c in m.commitments.items()} for m in miners},
-                       "on_time": {m.hotkey: m.on_time for m in miners},
-                       "weights": {"uids": uids, "weights": wts}}, f, default=str)
-        pickle.dump(state, open(state_path, "wb"))
-        n += 1
+        time.sleep(a.poll_seconds)
 
 
 if __name__ == "__main__":

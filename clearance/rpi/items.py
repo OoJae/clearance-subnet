@@ -99,7 +99,9 @@ def main():
     items = items.sort_values("p").reset_index(drop=True)
     for c in ["merit_n", "opp_n", "annul_n", "arch_n", "n136"]:
         items[c] = items[c].astype("Int32")
-    items.to_parquet(os.path.join(T, "items.parquet"), index=False)
+    # temp file + rename: a live archive may hard-link items.parquet to another archive
+    items.to_parquet(os.path.join(T, "items.parquet.tmp"), index=False)
+    os.replace(os.path.join(T, "items.parquet.tmp"), os.path.join(T, "items.parquet"))
     print(items.label_kind.value_counts(dropna=False).to_string())
     print("eligible decided:", int(items.eligible.sum()), "of", len(items), "published")
 

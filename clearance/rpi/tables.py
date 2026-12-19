@@ -147,7 +147,9 @@ def main():
     evw.close()
     mkw.close()
     issues = sorted(seen.values(), key=lambda x: x["n"])
-    pq.write_table(pa.Table.from_pylist(issues), os.path.join(outdir, "issues.parquet"))
+    # temp file + rename everywhere: a live archive may hard-link these files to another archive
+    pq.write_table(pa.Table.from_pylist(issues), os.path.join(outdir, "issues.parquet.tmp"))
+    os.replace(os.path.join(outdir, "issues.parquet.tmp"), os.path.join(outdir, "issues.parquet"))
     os.replace(os.path.join(outdir, "events.parquet.tmp"), os.path.join(outdir, "events.parquet"))
     os.replace(os.path.join(outdir, "marks.parquet.tmp"), os.path.join(outdir, "marks.parquet"))
     print(f"issues={len(issues)} written to {outdir}")

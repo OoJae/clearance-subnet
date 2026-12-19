@@ -6,7 +6,9 @@ item is decided in issue N, the week whose table is scored is drawn uniformly fr
 
     [max(pub_issue, N - H_WEEKS), N - 1]
 
-using the drand quicknet round that follows the publication of issue N. Every miner is scored on the
+using the drand quicknet round that follows the publication of issue N. A live subnet also passes its
+genesis week (the first week any table was sealed): weeks before it are never drawn, so a new subnet is
+scored only on tables that could exist. Every miner is scored on the
 same week for the same item, so the draw is fair. A miner cannot know the week in advance, so it must
 keep every weekly table good. It cannot coast on old forecasts or forecast only at the last minute.
 """
@@ -39,8 +41,8 @@ def beacon_time_for_issue(issue_date: str) -> int:
 
 
 def scored_week(process: int, decision_issue: int, pub_issue: int, randomness_hex: str,
-                h: int = H_WEEKS) -> int | None:
-    lo = max(pub_issue, decision_issue - h)
+                h: int = H_WEEKS, genesis: int = 0) -> int | None:
+    lo = max(pub_issue, decision_issue - h, genesis)
     hi = decision_issue - 1
     if lo > hi:
         return None

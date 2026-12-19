@@ -78,10 +78,17 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/protocol/horizon.py`](clearance/protocol/horizon.py) | drand quicknet draw of the scored week |
 | [`clearance/protocol/weights.py`](clearance/protocol/weights.py) | Crown credit to a u16 weight vector |
 | [`clearance/rpi/`](clearance/rpi/) | Hash-pinned gazette parser (the audited one), labels, canonical queue Q_w |
+| [`clearance/archive.py`](clearance/archive.py) | Live gazette archive: fetch each new weekly issue, pin its SHA-256, rebuild the tables |
 | [`clearance/miner/table.py`](clearance/miner/table.py) | Seal, store and reveal a weekly table |
-| [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`, a draft) |
-| [`clearance/chain.py`](clearance/chain.py) | bittensor 11.3 adapter: channel commitments (16 rotating channels), weights; dry-run by default |
+| [`clearance/miner/run.py`](clearance/miner/run.py) | Reference miner: seal every Tuesday, reveal after every decision issue, publish |
+| [`clearance/miner/forecast.py`](clearance/miner/forecast.py), [`forecast_r1.py`](clearance/miner/forecast_r1.py) | Base rate, R0 (exact name match, the owner's starting head) and R1 (retrieval plus a learned ranker) |
+| [`clearance/miner/publish.py`](clearance/miner/publish.py) | Commit and push reveals to a git mirror ([clearance-reveals](https://github.com/OoJae/clearance-reveals)) |
+| [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`) |
+| [`clearance/verify.py`](clearance/verify.py) | Recompute every archived score, crown and weight from the gazette, drand, the mirrors and the chain |
+| [`clearance/chain.py`](clearance/chain.py) | bittensor 11.3 adapter: channel commitments (16 rotating channels), weights, drand; dry-run by default |
 | [`clearance/sim.py`](clearance/sim.py) | Historical replay of the full protocol with reference and attack miners |
+| [`scripts/localnet_rehearsal.py`](scripts/localnet_rehearsal.py) | Full weekly cycle on a private subtensor chain (runtime 600) with dev keys |
+| [`docs/TESTNET.md`](docs/TESTNET.md) | Testnet runbook: wallet, subnet, archive, mirror, the three processes, verification |
 
 ## Design decisions
 
@@ -100,24 +107,21 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 
 ## Status
 
-This is the first draft for the hackathon's second checkpoint. The project proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
+The project proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 
-**Done and tested:**
-- the protocol core;
-- the gazette parser and queue;
-- table sealing and reveals;
-- validator gates and scoring;
-- the crown state machine;
-- the full-protocol replay.
+**Working end to end on a private chain** (a local subtensor built from the testnet branch, runtime 600, with past gazette issues 2915 to 2919): miners seal full tables and commit them on chain, publish reveals after the drand beacon, and the validator checks every proof, scores, runs the crown test and sets weights.
 
-**Drafted, untested until testnet registration:**
-- the weekly validator loop against the live gazette and chain ([`clearance/validator/run.py`](clearance/validator/run.py)).
+In the last rehearsal the owner's R0 baseline started as head and two miners challenged it:
+
+| Issue | Scored items | R0 (owner) | R1 | Base rate | Result |
+|---|---|---|---|---|---|
+| 2918 | 8,323 | 0.390 | **0.316** | 0.399 | R1 crowned at its first look (D = 0.175); all weight moves to R1 |
+| 2919 | 9,045 | 0.373 | **0.330** | 0.406 | R1 keeps the head |
+
+Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.py) then recomputed the commitments, timing, scores, crown and weights from the gazette, drand, the reveals and the chain, with no mismatch. The deadlines were shifted, because the commitments were made after those issues had been published; each table was still fitted only on data up to its own week.
 
 **Next:**
-- the miner's reveal publishing;
-- the reference miner on today's queue;
-- testnet registration with live sealed tables before three gazette Tuesdays;
-- the one-command `verify`;
+- testnet registration, with live tables sealed before each decision issue ([runbook](docs/TESTNET.md));
 - a Portuguese results page.
 
 ## Data and licence
