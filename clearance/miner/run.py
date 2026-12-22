@@ -18,15 +18,12 @@ Without --apply the commitment is printed, not signed.
 from __future__ import annotations
 
 import argparse
-import contextlib
-import fcntl
 import json
+import multiprocessing
 import os
 import subprocess
 import time
-
-import numpy as np
-import pandas as pd
+from concurrent.futures import ProcessPoolExecutor
 
 from .. import archive
 from ..chain import Chain, drand_randomness
@@ -36,21 +33,8 @@ from .forecast import BaseRateForecaster, R0Forecaster
 from .table import Table, reveals_for_issue, write_reveals
 
 DAY = 86400
+QUEUE_COLS = ["p", "pub_n", "merit_n", "arch_n", "madri", "ap"]
 BEACON_SLACK = 120          # seconds after the beacon round before asking drand for it
-
-
-@contextlib.contextmanager
-def work_slot(data: str):
-    """One seal or reveal pass at a time per data directory. Miners that share an archive on one machine
-    (the reference R0 and R1) see a new issue at the same poll; fitting at once, with R1 alone peaking near
-    9.5 GB, exhausted a 16 GB machine on 22 Dec 2026. The second miner now waits for the first."""
-    os.makedirs(data, exist_ok=True)
-    with open(os.path.join(data, ".work.lock"), "w") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(fh, fcntl.LOCK_UN)
 
 
 def plain(x):
@@ -68,6 +52,42 @@ def make_forecaster(name: str):
         from .forecast_r1 import R1Forecaster
         return R1Forecaster()
     raise SystemExit(f"unknown forecaster {name!r}")
+
+
+def in_child(fn, *args):
+    """fn(*args) in a fresh process. Fitting needs 7 to 10 GB, and a long-running process would keep several
+    of them between weeks; a child gives everything back when it exits, and nothing it caches goes stale."""
+    with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as ex:
+        return ex.submit(fn, *args).result()
+
+
+def build_table(data: str, forecaster: str, w: int, path: str, mirror_url: str) -> tuple:
+    """Fit on the archive as of w, write the full table to `path`; (commitment, facts for the log)."""
+    tables = os.path.join(data, "tables")
+    q = QueueIndex(load_items(tables, QUEUE_COLS)).queue(w)
+    f = make_forecaster(forecaster)
+    f.fit(tables, w)
+    default_p, overrides = f.forecast(q)
+    table = Table.build_fast(w, q, default_p, overrides)
+    table.save(path)
+    return table.commitment(mirror_url), {"default_p": default_p, "overrides": len(overrides), "forecaster": f.name,
+                                          "fit": getattr(f, "fit_stats", None) or getattr(f, "stats", None)}
+
+
+def build_reveals(data: str, tdir: str, n: int, rnd: str, genesis: int, path: str) -> dict:
+    """Write the reveal file of issue n from the sealed tables kept in tdir."""
+    items = load_items(os.path.join(data, "tables"), ["p", "pub_n", "merit_n"])
+    dec = items[items.merit_n == n]
+    decided = list(zip(dec.pid.astype(int).tolist(), dec.pub_n.astype(int).tolist()))
+    del items
+    tables = {}
+    for w in range(max(genesis, n - H_WEEKS), n):
+        p = os.path.join(tdir, f"{w}.jsonl.gz")
+        if os.path.exists(p):
+            tables[w] = Table.load(p)
+    recs = reveals_for_issue(n, decided, rnd, tables, genesis=genesis)
+    write_reveals(path, recs)
+    return {"decided": len(decided), "revealed": len(recs), "weeks_held": sorted(tables)}
 
 
 class Miner:
@@ -95,20 +115,16 @@ class Miner:
         print(json.dumps(kw, default=str), flush=True)
 
     # ------------------------------------------------------------------ seal
-    def seal(self, w: int, items: pd.DataFrame) -> dict:
+    def seal(self, w: int) -> dict:
         t0 = time.time()
-        q = QueueIndex(items).queue(w)
-        f = make_forecaster(self.a.forecaster)
-        f.fit(os.path.join(self.D, "tables"), w)
-        default_p, overrides = f.forecast(q)
-        table = Table.build_fast(w, q, default_p, overrides)
-        table.save(os.path.join(self.tdir, f"{w}.jsonl.gz"))
-        c = table.commitment(self.a.mirror_url)
+        # the archive lock is held while fitting: no rebuild under the fit, and miners sharing the archive
+        # on one machine take turns instead of both needing their peak memory at once
+        with archive.consistent(self.D):
+            c, facts = in_child(build_table, self.D, self.a.forecaster, w,
+                                os.path.join(self.tdir, f"{w}.jsonl.gz"), self.a.mirror_url)
         tx = self.chain.commit_table(self.wallet, c, max_burn_tao=self.a.max_burn_tao)
         ok = bool(getattr(tx, "success", False)) or (isinstance(tx, dict) and tx.get("dry_run"))
-        rec = {"root": c.root.hex(), "n": c.n, "queue_hash": c.queue_hash.hex(), "default_p": default_p,
-               "overrides": len(overrides), "forecaster": f.name,
-               "fit": getattr(f, "fit_stats", None) or getattr(f, "stats", None),
+        rec = {"root": c.root.hex(), "n": c.n, "queue_hash": c.queue_hash.hex(), **facts,
                "seconds": round(time.time() - t0, 1), "committed": ok, "tx": repr(tx)[:300],
                "dry_run": not self.a.apply}
         if ok and self.a.apply:
@@ -118,26 +134,17 @@ class Miner:
         return rec
 
     # ------------------------------------------------------------------ reveal
-    def reveal(self, n: int, items: pd.DataFrame) -> dict:
+    def reveal(self, n: int) -> dict:
         rnd_round = quicknet_round_at(beacon_time_for_issue(self.dates[n]))
         rnd = drand_randomness(rnd_round)
-        dec = items[items.merit_n == n]
-        decided = list(zip(dec.pid.astype(int).tolist(), dec.pub_n.astype(int).tolist()))
-        lo = max(self.a.genesis_week, n - H_WEEKS)
-        tables = {}
-        for w in range(lo, n):
-            p = os.path.join(self.tdir, f"{w}.jsonl.gz")
-            if os.path.exists(p):
-                tables[w] = Table.load(p)
-        recs = reveals_for_issue(n, decided, rnd, tables, genesis=self.a.genesis_week)
         path = os.path.join(self.a.mirror_dir, "reveals", f"{n}.jsonl.gz")
-        write_reveals(path, recs)
+        with archive.consistent(self.D):
+            facts = in_child(build_reveals, self.D, self.tdir, n, rnd, self.a.genesis_week, path)
         pub = None
         if self.a.publish_cmd:
             pub = subprocess.run(self.a.publish_cmd, shell=True, capture_output=True, text=True, timeout=600)
             pub = {"code": pub.returncode, "out": (pub.stdout + pub.stderr)[-400:]}
-        rec = {"drand_round": rnd_round, "decided": len(decided), "revealed": len(recs),
-               "weeks_held": sorted(tables), "file": path, "publish": pub}
+        rec = {"drand_round": rnd_round, **facts, "file": path, "publish": pub}
         if pub is None or pub["code"] == 0:      # a failed publish is retried at the next poll
             self.st["revealed"][str(n)] = rec
             self.save()
@@ -154,34 +161,32 @@ class Miner:
             self.log(event="archive_update_failed", error=f"{type(e).__name__}: {e}"[:400])
         if new:
             self.log(event="archive", new_issues=new)
-        with archive.locked(self.D):
-            self.dates = archive.issue_dates(self.D)
-            now = time.time()
-            latest = int(self.dates.index.max())
-            need_seal = (latest >= a.genesis_week and str(latest) not in self.st["sealed"]
-                         and now < self.deadline(self.dates[latest]))
-            need_reveal = [n for n in self.dates.index if n > a.genesis_week and str(n) not in self.st["revealed"]
-                           and now >= beacon_time_for_issue(self.dates[n]) + BEACON_SLACK]
-        if not need_seal and latest >= a.genesis_week and str(latest) not in self.st["sealed"]:
-            self.log(event="missed", week=latest, deadline=self.deadline(self.dates[latest]))
-        if not (need_seal or need_reveal):
+        try:
+            with archive.consistent(self.D):
+                self.dates = archive.issue_dates(self.D)
+        except archive.ArchiveIncomplete as e:      # an interrupted rebuild: the next poll finishes it
+            self.log(event="archive_incomplete", error=str(e))
             return
+        now = time.time()
+        latest = int(self.dates.index.max())
+        need_seal = (latest >= a.genesis_week and str(latest) not in self.st["sealed"]
+                     and now < self.deadline(self.dates[latest]))
+        need_reveal = [n for n in self.dates.index if n > a.genesis_week and str(n) not in self.st["revealed"]
+                       and now >= beacon_time_for_issue(self.dates[n]) + BEACON_SLACK]
         # seal first (the deadline-critical step); a failure in one step does not stop the others,
-        # and anything not recorded as done is retried at the next poll. The items are loaded only once
-        # this miner holds the work slot, so a waiting miner holds no large data.
-        with work_slot(self.D):
-            with archive.locked(self.D):
-                items = load_items(os.path.join(self.D, "tables"))
-            if need_seal:
-                try:
-                    self.seal(latest, items)
-                except Exception as e:
-                    self.log(event="seal_failed", week=latest, error=f"{type(e).__name__}: {e}"[:400])
-            for n in sorted(need_reveal):
-                try:
-                    self.reveal(int(n), items)
-                except Exception as e:
-                    self.log(event="reveal_failed", issue=int(n), error=f"{type(e).__name__}: {e}"[:400])
+        # and anything not recorded as done is retried at the next poll
+        if need_seal:
+            try:
+                self.seal(latest)
+            except Exception as e:
+                self.log(event="seal_failed", week=latest, error=f"{type(e).__name__}: {e}"[:400])
+        elif latest >= a.genesis_week and str(latest) not in self.st["sealed"]:
+            self.log(event="missed", week=latest, deadline=self.deadline(self.dates[latest]))
+        for n in sorted(need_reveal):
+            try:
+                self.reveal(int(n))
+            except Exception as e:
+                self.log(event="reveal_failed", issue=int(n), error=f"{type(e).__name__}: {e}"[:400])
 
 
 def main():

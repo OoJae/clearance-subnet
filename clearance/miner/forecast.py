@@ -71,19 +71,24 @@ class R0Forecaster:
     """Exact compact-name match within a shared class (audit/replay.py r0_list, as of the sealing week)."""
     name = "r0-exact-match"
 
-    _reg_cache: dict[str, pd.DataFrame] = {}
+    _reg_cache: dict[tuple, pd.DataFrame] = {}     # one register, for backtests over many weeks
 
     def __init__(self):
         self.week = None
         self.p_match, self.p_none = 600, 200
 
     def _register(self, tables_dir: str) -> pd.DataFrame:
-        reg = self._reg_cache.get(tables_dir)
+        # keyed by the files' state: each new gazette issue rewrites them and must give a new register
+        key = (tables_dir,)
+        for f in ("marks.parquet", "events.parquet"):
+            st = os.stat(os.path.join(tables_dir, f))
+            key += (st.st_size, st.st_mtime_ns)
+        reg = self._reg_cache.get(key)
         if reg is None:
             reg, _ = R.build_register(tables_dir)
             reg = reg[["p", "name_n", "cls_n", "cls", "compact"]]
             self._reg_cache.clear()
-            self._reg_cache[tables_dir] = reg
+            self._reg_cache[key] = reg
         return reg
 
     def fit(self, tables_dir: str, week: int) -> None:

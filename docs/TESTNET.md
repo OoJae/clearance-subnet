@@ -124,6 +124,12 @@ Both poll every 15 minutes, keep their state under `DATA/live/miner/<hotkey>/` a
 `DATA/live/validator/`, and can be stopped and restarted at any time. Without `--apply` they print what
 they would sign.
 
+**Memory.** All three can share one 16 GB machine. Adding a gazette issue peaks near 5 GB, an R0 seal near
+7 GB and an R1 seal near 10 GB. The archive lock is held through each of these, so they run one after the
+other, and every fit runs in a child process that returns its memory when it ends. An update interrupted at
+any point leaves `rebuild_pending.json` in the data directory: nothing is sealed or scored until a later poll
+has finished the rebuild.
+
 ## 7. Check the validator
 
 Anyone with the gazette archive can recompute every score and weight from the validator's archive:

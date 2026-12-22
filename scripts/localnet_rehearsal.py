@@ -200,7 +200,7 @@ def main():
                 if str(w) in m.st["sealed"]:     # resumed run: sealed and committed earlier (read back below)
                     emit(step=f"seal_{role}_week{w}", ok=True, skipped="already sealed")
                     continue
-                rec = step(f"seal_{role}_week{w}", lambda m=m, w=w: m.seal(w, items))
+                rec = step(f"seal_{role}_week{w}", lambda m=m, w=w: m.seal(w))
                 if not rec["committed"]:
                     emit(step=f"seal_{role}_week{w}", ok=False, error="commitment not included")
                     raise SystemExit(1)
@@ -224,7 +224,7 @@ def main():
         v.wallet = keyed(alice, hk["validator"])
         for n in range(a.genesis + 1, a.last + 1):
             for role, m in miners.items():
-                step(f"reveal_{role}_issue{n}", lambda m=m, n=n: m.reveal(n, items))
+                step(f"reveal_{role}_issue{n}", lambda m=m, n=n: m.reveal(n))
             summ = step(f"score_issue{n}", lambda n=n: v.score(n, dates))
             emit(issue=n, head=next(r for r, k in hk.items() if k.ss58_address == summ["head"]),
                  weights=dict(zip(summ["uids"], summ["weights"])),

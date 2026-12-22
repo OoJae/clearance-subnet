@@ -6,6 +6,7 @@ Layout of a data directory:
     parsed_txt/     text-era parser output (bootstrap only: audit/rpi_parse_txt.py); never changes
     tables/         issues, events, marks and items parquet files rebuilt from parsed/ + parsed_txt/
     manifest.json   {issue: zip sha256}
+    rebuild_pending.json   only while new issues are being added: the tables must not be used
 
 Miners and validators must derive the same canonical queue Q_w, so both rebuild from the same inputs
 with the same pinned code. update() holds a file lock, so a miner and a validator sharing one data
@@ -87,7 +88,10 @@ def fetch_issue(n: int, data: str, manifest: dict) -> str | None:
     """Download RM<n>.zip if it is published, test it, pin its SHA-256 on first fetch."""
     zipdir = os.path.join(data, "zip")
     path = os.path.join(zipdir, f"RM{n}.zip")
-    if os.path.exists(path):
+    if os.path.exists(path):          # fetched by an update that stopped before saving the manifest
+        if str(n) not in manifest:
+            with open(path, "rb") as f:
+                manifest[str(n)] = hashlib.sha256(f.read()).hexdigest()
         return path
     raw = http_get(RPI_URL.format(n=n), MAX_ZIP)
     if not raw:
@@ -135,27 +139,69 @@ def last_issue(data: str) -> int | None:
     return max((int(k) for k in man), default=None)
 
 
+class ArchiveIncomplete(RuntimeError):
+    """A new issue was fetched but the tables do not hold it yet; nothing may be sealed or scored from them."""
+
+
+def _pending_path(data: str) -> str:
+    return os.path.join(data, "rebuild_pending.json")
+
+
+def pending(data: str) -> list[int]:
+    """Issues whose parse and table rebuild has started and not finished ([] when the tables are current)."""
+    p = _pending_path(data)
+    return json.load(open(p)) if os.path.exists(p) else []
+
+
+def _set_pending(data: str, issues: list[int]) -> None:
+    p = _pending_path(data)
+    with open(p + ".tmp", "w") as f:
+        json.dump(sorted(issues), f)
+    os.replace(p + ".tmp", p)
+
+
+@contextlib.contextmanager
+def consistent(data: str):
+    """The archive lock, for reading tables that are known to be complete."""
+    with locked(data):
+        todo = pending(data)
+        if todo:
+            raise ArchiveIncomplete(f"tables not rebuilt yet for issues {todo}")
+        yield
+
+
 def update(data: str, start_issue: int | None = None) -> list[int]:
     """Fetch, parse and add every newly published issue; rebuild the tables once if any arrived.
-    Returns the new issue numbers (empty when nothing new is out yet)."""
+    Returns the new issue numbers (empty when nothing new is out yet).
+
+    Crash-safe: an issue is marked pending before the manifest names it, and stays pending until the rebuild
+    has finished, so an update killed at any point is completed by the next one (see consistent())."""
     from .rpi.parse import parse_zip
     with locked(data):
         manifest = load_manifest(data)
         n = (max(int(k) for k in manifest) + 1) if manifest else start_issue
         if n is None:
             raise SystemExit("new archive: bootstrap it (see scripts/bootstrap_archive.py) or pass a start issue")
-        new = []
+        todo = pending(data)
         while True:
             z = fetch_issue(n, data, manifest)
             if z is None:
                 break
+            if n not in todo:
+                todo.append(n)
+                _set_pending(data, todo)
             save_manifest(data, manifest)
-            parse_zip((z, os.path.join(data, "parsed"), False))
-            new.append(n)
             n += 1
-        if new:
+        todo = [k for k in todo if str(k) in manifest]
+        for k in todo:
+            _, status, _ = parse_zip((os.path.join(data, "zip", f"RM{k}.zip"), os.path.join(data, "parsed"), False))
+            if status not in ("ok", "skip", "txt"):
+                raise RuntimeError(f"RM{k}: {status}")
+        if todo:
             rebuild(data)
-        return new
+        if os.path.exists(_pending_path(data)):
+            os.remove(_pending_path(data))
+        return todo
 
 
 def issue_dates(data: str) -> pd.Series:

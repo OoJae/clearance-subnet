@@ -138,7 +138,7 @@ class Validator:
 
     def score(self, n: int, dates) -> dict:
         a = self.a
-        with archive.locked(self.D):
+        with archive.consistent(self.D):
             items = load_items(os.path.join(self.D, "tables"))
         qi = QueueIndex(items)
         scored = scored_items(items, n)
@@ -224,10 +224,14 @@ class Validator:
             print(json.dumps({"archive_update_failed": f"{type(e).__name__}: {e}"[:400]}), flush=True)
         if new:
             print(json.dumps({"archive": "updated", "new_issues": new}), flush=True)
-        with archive.locked(self.D):
-            dates = archive.issue_dates(self.D)
+        try:
+            with archive.consistent(self.D):
+                dates = archive.issue_dates(self.D)
+        except archive.ArchiveIncomplete as e:      # an interrupted rebuild: the next poll finishes it
+            print(json.dumps({"archive": "incomplete", "error": str(e)}), flush=True)
+            dates = None
         done = []
-        while self.due(dates):
+        while dates is not None and self.due(dates):
             try:
                 done.append(self.score(self.next_issue, dates))
             except ValidatorOffline as e:

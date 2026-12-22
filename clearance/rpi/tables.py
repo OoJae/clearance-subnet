@@ -116,10 +116,18 @@ MK_SCHEMA = pa.schema([
 ])
 
 
+def issue_tables(path):
+    """one_issue as Arrow tables, converted in the worker: the parent only writes, so finished issues do not
+    pile up in its memory as Python objects."""
+    issue, ev, mk = one_issue(path)
+    return (issue, pa.Table.from_pylist(ev, schema=EV_SCHEMA) if ev else None,
+            pa.Table.from_pylist(mk, schema=MK_SCHEMA) if mk else None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", nargs="+", help="PARSED_DIR [PARSED_TXT_DIR] OUTDIR")
-    ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     *indirs, outdir = a.dirs
     os.makedirs(outdir, exist_ok=True)
@@ -134,16 +142,16 @@ def main():
     mkw = pq.ParquetWriter(os.path.join(outdir, "marks.parquet.tmp"), MK_SCHEMA)
     seen = {}
     with Pool(a.jobs) as pool:
-        for issue, ev, mk in pool.imap_unordered(one_issue, paths, chunksize=1):
-            if not ev and not mk:
+        for issue, ev, mk in pool.imap(issue_tables, paths, chunksize=1):
+            if ev is None and mk is None:
                 if issue["n"] not in seen:
                     seen[issue["n"]] = issue
                 continue
             seen[issue["n"]] = issue
-            if ev:
-                evw.write_table(pa.Table.from_pylist(ev, schema=EV_SCHEMA))
-            if mk:
-                mkw.write_table(pa.Table.from_pylist(mk, schema=MK_SCHEMA))
+            if ev is not None:
+                evw.write_table(ev)
+            if mk is not None:
+                mkw.write_table(mk)
     evw.close()
     mkw.close()
     issues = sorted(seen.values(), key=lambda x: x["n"])
