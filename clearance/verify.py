@@ -1,6 +1,12 @@
 """Check a validator: recompute every scored issue and the weights from public inputs only.
 
-    python -I -m clearance.verify --data DIR --archive VALIDATOR_ARCHIVE_DIR [--network test --netuid N]
+    python -m clearance.verify --url PUBLISHED_URL                              [--network test --netuid N]
+    python -I -m clearance.verify --data DIR --archive VALIDATOR_ARCHIVE_DIR    [--network test --netuid N]
+
+The first form downloads what a validator published with clearance.bundle (a few megabytes: the validator's
+archive and a small gazette archive without names) and checks that. It needs only numpy, pandas and pyarrow,
+and trusts the publisher for the gazette labels. The second form uses your own archive, built from INPI's
+files; `clearance.bundle` on that archive prints the content hash the published one must have.
 
 A validator writes <data>/validator/archive/issue<N>.json for every issue it scores: the drand round and
 randomness, every miner's commitments (week, root, size, queue hash, mirror, block) and the weights it
@@ -22,7 +28,10 @@ import json
 import os
 import re
 import sys
+import tempfile
 from collections import Counter
+
+import pandas as pd
 
 from . import archive
 from .chain import Chain, TableCommitment, drand_randomness
@@ -39,13 +48,56 @@ def load_archive(path: str) -> list[dict]:
     return [json.load(open(p)) for p in files]
 
 
+MAX_FILE = 64 << 20
+
+
+def fetch_published(url: str, dest: str) -> dict:
+    """Download a directory written by clearance.bundle --archive into dest; its bundle.json."""
+    url = url.rstrip("/")
+
+    def get(name: str) -> bytes:
+        st, raw = archive.http_fetch(f"{url}/{name}", MAX_FILE)
+        if st != "ok":
+            raise SystemExit(f"cannot fetch {url}/{name}: {st}")
+        path = os.path.join(dest, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(raw)
+        return raw
+    meta = json.loads(get("bundle.json"))
+    for name in ("tables/items.parquet", "tables/issues.parquet"):
+        get(name)
+    for n in meta["archived_issues"]:
+        get(f"archive/issue{int(n)}.json")
+    return meta
+
+
+def bundle_matches(data: str, meta: dict) -> bool:
+    """The downloaded tables are the ones bundle.json describes."""
+    from .bundle import content_hash
+    t = os.path.join(data, "tables")
+    return content_hash(pd.read_parquet(os.path.join(t, "items.parquet")),
+                        pd.read_parquet(os.path.join(t, "issues.parquet"))) == meta["content_sha256"]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", required=True, help="a gazette archive dir (clearance.archive layout)")
-    ap.add_argument("--archive", required=True, help="the validator's archive dir of issue<N>.json files")
+    ap.add_argument("--url", default=None, help="a directory published by clearance.bundle --archive (http, https or file)")
+    ap.add_argument("--data", default=None, help="a gazette archive dir (clearance.archive layout)")
+    ap.add_argument("--archive", default=None, help="the validator's archive dir of issue<N>.json files")
     ap.add_argument("--network", default="test")
     ap.add_argument("--netuid", type=int, default=None, help="also check commitments against the chain")
     a = ap.parse_args()
+    if bool(a.url) == bool(a.data and a.archive):
+        ap.error("pass either --url, or both --data and --archive")
+    mirrors, tmp, whole = {}, None, None
+    if a.url:
+        tmp = tempfile.TemporaryDirectory(prefix="clearance-verify-")
+        pub = fetch_published(a.url, tmp.name)
+        a.data, a.archive = tmp.name, os.path.join(tmp.name, "archive")
+        # a rehearsal's mirrors were on localhost: read its copies instead. A wrong copy fails its Merkle proof.
+        mirrors = {k: f"{a.url.rstrip('/')}/{v}" for k, v in pub.get("mirror_copies", {}).items()}
+        whole = bundle_matches(a.data, pub)
 
     recs = load_archive(a.archive)
     if not recs:
@@ -63,6 +115,8 @@ def main():
         print(json.dumps({"issue": issue, "check": what, "ok": bool(good), **({"detail": detail} if detail else {})},
                          default=str), flush=True)
 
+    if whole is not None:
+        check(None, "bundle_content", whole, {"content_sha256": pub["content_sha256"]})
     for r in recs:
         n, genesis = int(r["issue"]), int(r["genesis_week"])
         if state is None:
@@ -94,7 +148,8 @@ def main():
             for m in sorted({c.mirror for c in commits.values()}):
                 if archived_status.get(m) in ("absent", "unreachable"):
                     continue                # the validator scored this mirror's items as missing
-                st, got = fetch_reveals_status(m, n)
+                src = next((v + m[len(k):] for k, v in mirrors.items() if m.startswith(k)), m)
+                st, got = fetch_reveals_status(src, n)
                 if st != "ok":
                     check(n, f"mirror {hk[:8]} available", False,
                           {"mirror": m, "status": st, "archived": archived_status.get(m),
