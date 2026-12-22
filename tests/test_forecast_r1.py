@@ -327,3 +327,32 @@ def test_slim_open_register_keeps_build_register_output(archive, tmp_path):
     assert f.stats["open_register"] == op and ov
     for lf in ov.values():
         lf.validate()
+
+
+_ROOT_SCRIPT = """
+import sys
+sys.path.insert(0, sys.argv[1])
+from clearance.miner.forecast_r1 import R1Forecaster
+from clearance.miner.table import Table
+from clearance.rpi.queue import QueueIndex, load_items
+f = R1Forecaster(open_register=None, train_weeks=40, per_week=60, topk=4, head="all")
+f.fit(sys.argv[2], int(sys.argv[3]))
+q = QueueIndex(load_items(sys.argv[2])).queue(int(sys.argv[3]))
+print("ROOT", Table.build_fast(int(sys.argv[3]), q, *f.forecast(q)).root.hex())
+"""
+
+
+def test_same_root_whatever_the_string_hash_seed(archive):
+    """A sealed week can be recomputed: text sets iterate in a different order in every Python process, and
+    with a small top-k many candidates tie at the cut."""
+    import subprocess
+    import sys
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    d = archive[1] if isinstance(archive, tuple) else archive
+    roots = set()
+    for seed in ("1", "2", "3"):
+        r = subprocess.run([sys.executable, "-c", _ROOT_SCRIPT, repo, str(d), str(W)], capture_output=True, text=True,
+                           env={**os.environ, "PYTHONHASHSEED": seed})
+        assert r.returncode == 0, r.stderr[-2000:]
+        roots.add(r.stdout.split("ROOT ")[1].split()[0])
+    assert len(roots) == 1

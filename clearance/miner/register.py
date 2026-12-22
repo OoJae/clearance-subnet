@@ -1,7 +1,8 @@
 """The register of earlier marks and the name keys used to find citation candidates.
 
 Copied unchanged from audit/replay.py (the code the audit's R0/R1 numbers came from), so a live miner
-computes exactly what the audit measured. Only the import of the phonetic module differs.
+computes exactly what the audit measured. Two things differ: the import of the phonetic module, and the order in
+which ClassTrigramIndex numbers trigrams, which is fixed here so that a sealed week can be recomputed.
 
     reg, cited_hist = build_register(tables_dir)       # every named process with its first-visible issue
     reg_asof = reg[reg.name_n <= week]                 # what a miner may use for the table of `week`
@@ -10,6 +11,7 @@ import os
 import re
 import time
 import unicodedata
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -160,8 +162,13 @@ class ClassTrigramIndex:
         vocab = {}
         indptr, indices = array("q", [0]), array("i")
         for nm in names:
-            for g in set(trigrams(nm)):
-                indices.append(vocab.setdefault(g, len(vocab)))
+            # Trigram numbers decide which of many equally similar names survive a top-k cut. A set iterates in
+            # a different order in every Python process, so new trigrams are numbered in a fixed scrambled
+            # order: one draw of the arbitrary order used before, favouring neither old nor new marks.
+            tg = set(trigrams(nm))
+            for g in sorted((g for g in tg if g not in vocab), key=lambda g: (zlib.crc32(g.encode()), g)):
+                vocab[g] = len(vocab)
+            indices.extend(sorted(vocab[g] for g in tg))
             indptr.append(len(indices))
         self.vocab = vocab
         X = sp.csr_matrix((np.ones(len(indices), dtype=np.float32), np.frombuffer(indices, dtype=np.int32),
@@ -189,11 +196,9 @@ class ClassTrigramIndex:
         for i, nm in enumerate(names):
             tg = set(trigrams(nm))
             sizes.append(len(tg))
-            for g in tg:
-                j = self.vocab.get(g)
-                if j is not None:
-                    rows.append(i)
-                    cols.append(j)
+            for j in sorted(self.vocab[g] for g in tg if g in self.vocab):
+                rows.append(i)
+                cols.append(j)
         Q = sp.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=(len(names), len(self.vocab)))
         return Q, np.array(sizes, dtype=np.float32)
 
