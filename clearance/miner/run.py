@@ -18,6 +18,8 @@ Without --apply the commitment is printed, not signed.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
 import os
 import subprocess
@@ -35,6 +37,20 @@ from .table import Table, reveals_for_issue, write_reveals
 
 DAY = 86400
 BEACON_SLACK = 120          # seconds after the beacon round before asking drand for it
+
+
+@contextlib.contextmanager
+def work_slot(data: str):
+    """One seal or reveal pass at a time per data directory. Miners that share an archive on one machine
+    (the reference R0 and R1) see a new issue at the same poll; fitting at once, with R1 alone peaking near
+    9.5 GB, exhausted a 16 GB machine on 22 Dec 2026. The second miner now waits for the first."""
+    os.makedirs(data, exist_ok=True)
+    with open(os.path.join(data, ".work.lock"), "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
 
 
 def plain(x):
@@ -140,29 +156,32 @@ class Miner:
             self.log(event="archive", new_issues=new)
         with archive.locked(self.D):
             self.dates = archive.issue_dates(self.D)
-            items = None
             now = time.time()
             latest = int(self.dates.index.max())
             need_seal = (latest >= a.genesis_week and str(latest) not in self.st["sealed"]
                          and now < self.deadline(self.dates[latest]))
             need_reveal = [n for n in self.dates.index if n > a.genesis_week and str(n) not in self.st["revealed"]
                            and now >= beacon_time_for_issue(self.dates[n]) + BEACON_SLACK]
-            if need_seal or need_reveal:
-                items = load_items(os.path.join(self.D, "tables"))
-        # seal first (the deadline-critical step); a failure in one step does not stop the others,
-        # and anything not recorded as done is retried at the next poll
-        if need_seal:
-            try:
-                self.seal(latest, items)
-            except Exception as e:
-                self.log(event="seal_failed", week=latest, error=f"{type(e).__name__}: {e}"[:400])
-        elif latest >= a.genesis_week and str(latest) not in self.st["sealed"]:
+        if not need_seal and latest >= a.genesis_week and str(latest) not in self.st["sealed"]:
             self.log(event="missed", week=latest, deadline=self.deadline(self.dates[latest]))
-        for n in sorted(need_reveal):
-            try:
-                self.reveal(int(n), items)
-            except Exception as e:
-                self.log(event="reveal_failed", issue=int(n), error=f"{type(e).__name__}: {e}"[:400])
+        if not (need_seal or need_reveal):
+            return
+        # seal first (the deadline-critical step); a failure in one step does not stop the others,
+        # and anything not recorded as done is retried at the next poll. The items are loaded only once
+        # this miner holds the work slot, so a waiting miner holds no large data.
+        with work_slot(self.D):
+            with archive.locked(self.D):
+                items = load_items(os.path.join(self.D, "tables"))
+            if need_seal:
+                try:
+                    self.seal(latest, items)
+                except Exception as e:
+                    self.log(event="seal_failed", week=latest, error=f"{type(e).__name__}: {e}"[:400])
+            for n in sorted(need_reveal):
+                try:
+                    self.reveal(int(n), items)
+                except Exception as e:
+                    self.log(event="reveal_failed", issue=int(n), error=f"{type(e).__name__}: {e}"[:400])
 
 
 def main():
