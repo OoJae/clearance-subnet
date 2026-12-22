@@ -87,7 +87,8 @@ def sha256(path: str) -> str:
 
 def fetch(url: str, data: str) -> list[int]:
     """Bring DIR/tables up to the pack at `url`. Returns the issues it added ([] when DIR is current). Files are
-    checked against pack.json and swapped in together, so a broken download changes nothing."""
+    checked against pack.json and swapped in together, so a broken download changes nothing; files already
+    downloaded are kept for the next try."""
     url = url.rstrip("/")
     tables = os.path.join(data, "tables")
     here = os.path.join(data, "pack.json")
@@ -100,10 +101,14 @@ def fetch(url: str, data: str) -> list[int]:
             return []
         os.makedirs(tables, exist_ok=True)
         for f in FILES:
+            part = os.path.join(tables, f + ".new")
+            if os.path.exists(part) and sha256(part) == new["files"][f]["sha256"]:
+                continue                                         # finished by an earlier, interrupted fetch
+            print(json.dumps({"downloading": f, "mb": round(new["files"][f]["bytes"] / 1e6, 1)}), flush=True)
             st, body = archive.http_fetch(f"{url}/{f}", MAX_FILE, timeout=600)
             if st != "ok" or hashlib.sha256(body).hexdigest() != new["files"][f]["sha256"]:
                 raise RuntimeError(f"{f}: {st if st != 'ok' else 'does not match pack.json'}")
-            with open(os.path.join(tables, f + ".new"), "wb") as fh:
+            with open(part, "wb") as fh:
                 fh.write(body)
             del body
         archive._set_pending(data, [new["last_issue"]])          # a stop during the swap blocks sealing until redone

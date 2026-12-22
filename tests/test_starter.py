@@ -84,6 +84,22 @@ def test_fetch_swaps_in_only_a_whole_newer_pack(full):
     assert before == {f: starter.sha256(os.path.join(d, "tables", f)) for f in starter.FILES} and archive.pending(d) == []
 
 
+def test_fetch_resumes_after_an_interruption(full, monkeypatch):
+    starter.build(str(full / "full"), str(full / "pack"), weeks=20)
+    url, d, real, asked = (full / "pack").as_uri(), str(full / "mine"), archive.http_fetch, []
+
+    def flaky(u, *a, **k):
+        asked.append(u.rsplit("/", 1)[1])
+        return ("unreachable", None) if asked.count("events.parquet") == 1 and asked[-1] == "events.parquet" else real(u, *a, **k)
+    monkeypatch.setattr(archive, "http_fetch", flaky)
+    with pytest.raises(RuntimeError, match="unreachable"):
+        starter.fetch(url, d)
+    assert not os.path.exists(os.path.join(d, "tables", "items.parquet")) and archive.pending(d) == []
+    assert starter.fetch(url, d) == [200]
+    assert asked.count("items.parquet") == asked.count("marks.parquet") == 1 and asked.count("events.parquet") == 2
+    assert sorted(os.listdir(os.path.join(d, "tables"))) == sorted(starter.FILES)
+
+
 def test_custom_forecaster_by_path(full):
     f = make_forecaster(os.path.join(os.path.dirname(__file__), "..", "examples", "my_forecaster.py") + ":MyForecaster")
     t = str(full / "full" / "tables")
