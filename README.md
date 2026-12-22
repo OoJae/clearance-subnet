@@ -6,7 +6,7 @@ Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions a
 
 Clearance turns this into an exam that nobody in the subnet can see in advance:
 
-1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. Only the table's Merkle root goes on chain.
+1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. Only a hash of the table's Merkle root and the miner's own hotkey goes on chain, so a copied seal is worthless to anyone else.
 2. **Draw.** When INPI decides an application, a public random beacon (drand) picks which of the last 12 weekly tables is scored for it. A miner can't keep only its latest table good.
 3. **Reveal.** The miner reveals that one row with its Merkle proof. Rows for undecided applications are never revealed, so there is nothing to copy.
 4. **Score.** e = (p − y)² + y × (1 − AP@10), in exact integers. Both parts are proper scoring rules, so honest forecasting is the best strategy.
@@ -55,6 +55,15 @@ Everything below comes from INPI's public files. The full audit is in [docs/AUDI
 
 The replay takes 14 minutes on a laptop. Full results: [`docs/audit_results/protocol_replay_ledger.md`](docs/audit_results/protocol_replay_ledger.md).
 
+## Mine or check
+
+- **Mine:** [docs/MINER.md](docs/MINER.md) goes from a 112 MB download to a backtested forecaster in about half an hour.
+- **Check the validator:** one command downloads a few megabytes and recomputes every score, the crown and the weights. It needs only numpy, pandas and pyarrow:
+
+```bash
+python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/rehearsal-2919
+```
+
 ## Quickstart
 
 ```bash
@@ -88,8 +97,13 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`) |
 | [`clearance/verify.py`](clearance/verify.py) | Recompute every archived score, crown and weight from the gazette, drand, the mirrors and the chain |
 | [`clearance/chain.py`](clearance/chain.py) | bittensor 11.3 adapter: channel commitments (16 rotating channels), weights, drand; dry-run by default |
+| [`clearance/bundle.py`](clearance/bundle.py) | A 1.5 MB archive without names, enough to check a validator on any machine |
+| [`clearance/starter.py`](clearance/starter.py), [`examples/`](examples/) | Starter pack and an example forecaster for new miners ([guide](docs/MINER.md)) |
+| [`clearance/attacks.py`](clearance/attacks.py) | Live attack miners: copy the leader, seal late, always "no conflict" |
+| [`clearance/report.py`](clearance/report.py) | Results page in Portuguese and English, and the attack ledger |
 | [`clearance/sim.py`](clearance/sim.py) | Historical replay of the full protocol with reference and attack miners |
 | [`scripts/localnet_rehearsal.py`](scripts/localnet_rehearsal.py) | Full weekly cycle on a private subtensor chain (runtime 600) with dev keys |
+| [`scripts/attack_rehearsal.py`](scripts/attack_rehearsal.py) | The three attack miners against the reference miners on a private chain |
 | [`docs/TESTNET.md`](docs/TESTNET.md) | Testnet runbook: wallet, subnet, archive, mirror, the three processes, verification |
 
 ## Design decisions
@@ -129,10 +143,20 @@ Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.p
 
 Sealing starts with gazette issue 2920 (22 December 2026). The first scored issue is 2921 (29 December). Its reveals are due on 2 January 2027, and the first live weights follow.
 
-**Next:**
-- three live gazette weeks scored on chain, with `clearance.verify` run against the testnet archive;
-- a Portuguese results page.
+**Attack rehearsal.** On a private chain, three attack miners ran against the reference miners for gazette issue 2919, with real tables and a real deadline:
+
+| Miner | Error | What happened | Weight |
+|---|---|---|---|
+| **R1** | **0.330** | Crowned | 100% |
+| R0 (owner) | 0.373 | Baseline, never paid | 0% |
+| Always "no conflict" | 0.458 | Valid, but never beats the leader | 0% |
+| Copier (repeats R1's seal) | 1.229 | Proofs fail under its own hotkey | 0% |
+| Late sealer (knows every answer) | 1.229 | Sealed after the deadline | 0% |
+
+Building the copier exposed a real hole. In the first version a seal was the bare Merkle root, so a copier could repeat the leader's seal and let the leader's own reveals answer for it. Seals are now bound to the hotkey. Week 2920 was sealed before that change; for that one week, only the earliest commitment of a root counts.
+
+**Next:** gazette issues 2921 (scored 2 January 2027) and 2922 (scored 9 January), each checked with `clearance.verify` against the testnet archive.
 
 ## Data and licence
 
-INPI publishes the gazette (RPI) and its open-data files free of charge. The subnet stores and publishes hashes, process numbers and scores, not gazette text. Code licence: MIT, see [LICENSE](LICENSE).
+INPI publishes the gazette (RPI) and its open-data files free of charge. The subnet publishes hashes, process numbers, scores and, in the starter pack, mark names and goods classes. It does not publish applicants, agents or goods descriptions. Code licence: MIT, see [LICENSE](LICENSE).

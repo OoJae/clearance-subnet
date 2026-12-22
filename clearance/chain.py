@@ -101,17 +101,19 @@ def decode_payload(s: str, block: int | None = None) -> TableCommitment | None:
 
 
 def keychain_wallet(spec: str, path: str | None = None):
-    """A 'coldkey/hotkey' wallet whose coldkey unlocks from the macOS Keychain (stored once with
-    `btcli wallet keychain`), so a miner can sign its weekly commitment unattended. The password never
-    passes through this code. Other wallet shapes are returned unchanged."""
+    """A 'coldkey/hotkey' wallet whose coldkey unlocks without a prompt, so a miner can sign its weekly
+    commitment unattended: from the file named by BT_WALLET_PASSWORD_FILE on any system, or on macOS from the
+    Keychain (stored once with `btcli wallet keychain save`). The password never passes through this code.
+    Other wallet shapes are returned unchanged."""
     if not isinstance(spec, str):
         return spec
+    import sys
     from types import SimpleNamespace
 
     import bittensor as bt
     from bittensor.signing import WalletSigner
     w = bt.Wallet(spec, path=path) if path else bt.Wallet(spec)
-    return SimpleNamespace(coldkey=WalletSigner(w, "coldkey", keychain=True), coldkeypub=w.coldkeypub,
+    return SimpleNamespace(coldkey=WalletSigner(w, "coldkey", keychain=sys.platform == "darwin"), coldkeypub=w.coldkeypub,
                            hotkey=w.hotkey)
 
 

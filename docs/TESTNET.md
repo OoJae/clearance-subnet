@@ -132,7 +132,15 @@ has finished the rebuild.
 
 ## 7. Check the validator
 
-Anyone with the gazette archive can recompute every score and weight from the validator's archive:
+Anyone can recompute every score and weight. With nothing but numpy, pandas and pyarrow, from the published
+bundle (section 9):
+
+```bash
+python -m clearance.verify --url $M/verify
+```
+
+Add `--network test --netuid 756` (and bittensor) to check the commitments and their times on chain as well. With
+your own gazette archive, nothing has to be taken from the publisher:
 
 ```bash
 .venv/bin/python -I -m clearance.verify --data DATA/live --archive DATA/live/validator/archive \
@@ -144,6 +152,40 @@ block time it reads (`validator/block_times.json`): its first read comes about a
 inside a public node's state window (the testnet endpoint served state 300,000 blocks back, about 41
 days, when checked on 19 Dec 2026). A fresh validator or `clearance.verify` replaying older weeks needs
 an archive endpoint.
+
+## 8. Attack miners
+
+Three miners attack the subnet in public, so that the results page can show what the rules stop. Each needs its
+own registered hotkey and its own mirror folder; none needs a model. They take the reference miner's options:
+
+```bash
+A=".venv/bin/python -I -m clearance.attacks"
+O="--data DATA/live --netuid 756 --network test --wallet clearance-test --genesis-week 2920 --apply"
+$A copy --target $MIN $O --hotkey copy --mirror-url $M/COPY_SS58 --mirror-dir $R/COPY_SS58
+$A late $O --hotkey late --mirror-url $M/LATE_SS58 --mirror-dir $R/LATE_SS58 --publish-cmd "$PUB"
+$A none $O --hotkey none --mirror-url $M/NONE_SS58 --mirror-dir $R/NONE_SS58 --publish-cmd "$PUB"
+```
+
+`copy` and `none` must seal before a week's deadline to be scored on it. `late` seals after it, on purpose.
+`scripts/attack_rehearsal.py` runs all three against the reference miners on a local chain.
+
+## 9. Publish the week
+
+After the validator has scored an issue, publish what others need to check it, mine and read the results:
+
+```bash
+.venv/bin/python -I -m clearance.bundle --data DATA/live --from-week 2920 \
+    --archive DATA/live/validator/archive --out $R/verify
+.venv/bin/python -I -m clearance.report --bundle $R/verify --miners miners.json --data DATA/live \
+    --out SITE_DIR --netuid 756 --verify-url $M/verify
+```
+
+The starter pack is needed earlier, as soon as Tuesday's issue is in the archive, so that other miners can seal
+by Saturday. Its files are the assets of a GitHub release in the mirror repository:
+
+```bash
+.venv/bin/python -I -m clearance.starter build --data DATA/live --out PACK_DIR
+```
 
 ## Rehearsal on a local chain
 

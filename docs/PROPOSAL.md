@@ -36,7 +36,7 @@ The forecasts are graded every week against real decisions. The output is a live
 1. **Seal.**
    - Each miner builds a table covering the whole canonical queue: every published, undecided, non-terminal application, about 650,000 rows.
    - Each row is a 10 to 50 byte leaf: the conflict probability in thousandths, plus up to 10 ranked earlier marks.
-   - The miner commits only the table's Merkle root (RFC 6962) on chain, before Saturday 03:00 UTC.
+   - The miner commits only a hash of the table's Merkle root (RFC 6962) and its own hotkey on chain, before Saturday 03:00 UTC.
 2. **Draw.**
    - When INPI decides an application, a public drand beacon picks which of the last 12 weekly tables is scored for it.
    - So a miner has to keep every week's table honest, not just the latest.
@@ -97,7 +97,7 @@ The class insider shows why the leave-one-group rule matters. It saw every outco
 
 | Role | What it does on chain |
 |---|---|
-| **Miner** | Registers a hotkey. Every week, writes `CLR1 | week | Merkle root | row count | queue hash | reveal mirror` as a channel commitment, using `SetChannelCommitment` across 16 rotating channels. Publishes reveals at the mirror address. |
+| **Miner** | Registers a hotkey. Every week, writes `CLR2 | week | bound root | row count | queue hash | reveal mirror` as a channel commitment, using `SetChannelCommitment` across 16 rotating channels. The bound root is a hash of the Merkle root and the miner's hotkey, so a copied commitment fails under any other key. Publishes reveals at the mirror address. |
 | **Validator** | Each Tuesday: downloads the hash-pinned RPI zip; rebuilds the queue and labels; reads commitments with block timestamps; draws the scored week from drand quicknet; fetches and verifies reveals; runs the crown test. Then calls `set_weights` with a u16 vector. |
 | **Subnet owner** | Runs the reference validator and the starting "head" miner, a simple exact-name baseline that is designed to be beaten. The owner's hotkey is excluded from credit. Unearned emission goes to a burn UID. |
 
@@ -111,7 +111,7 @@ The class insider shows why the leave-one-group rule matters. It saw every outco
 | Done (14–18 Dec 2026) | Data audit, leak tests, two-year replay and full-protocol replay. Protocol core, validator gates, crown state machine and sealed-table miner, all with tests. |
 | By 22 Dec | Public repository and first-draft demo (Checkpoint #2). |
 | By 26 Dec | Testnet subnet registered. Reference miner and validator live. First sealed tables before the 03:00 UTC Saturday deadline. |
-| 29 Dec, 5 Jan, 12 Jan | Three live gazette Tuesdays: real decisions scored, the first live crown, and a block-numbered timeline from seal to gazette to weights. |
+| 2 Jan and 9 Jan 2027 | Two live gazette issues (2921 and 2922) scored on chain, with a block-numbered timeline from seal to gazette to weights. A third (2923) follows on 16 January, after the submission deadline. |
 | By 12 Jan 2027 | One-command `verify` that reproduces on-chain weights on macOS ARM, Linux ARM and x86 CI. Live attack ledger. Miner starter kit. Portuguese results page. |
 | After the hackathon | Mainnet launch through a Bitstarter crowdloan. Clearance reports and an API for Brazilian trademark agents. Then the same design for US trademarks (USPTO office actions) and international Madrid filings. |
 
