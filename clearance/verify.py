@@ -76,17 +76,17 @@ def main():
         miners = []
         for hk, cm in r["commitments"].items():
             commits, on_time = {}, {}
-            for w_s, (week, root, size, qh, mirror, block) in cm.items():
+            for w_s, (week, root, size, qh, mirror, block, *bound) in cm.items():
                 w = int(w_s)
                 c = TableCommitment(int(week), bytes.fromhex(root), int(size), bytes.fromhex(qh), mirror,
-                                    int(block) if block is not None else None)
+                                    int(block) if block is not None else None, bool(bound and bound[0]))
                 commits[w] = c
                 on_time[w] = bool(r["on_time"][hk].get(w_s, r["on_time"][hk].get(w)))
                 if on_time[w]:
                     state.register_commit(hk, w)
                 if chain is not None and c.block is not None:
                     live = chain.read_table_commitment(hk, w, block=c.block)
-                    check(n, f"commitment {hk[:8]} week {w}", live is not None and live.root == c.root and live.n == c.n)
+                    check(n, f"commitment {hk[:8]} week {w}", live is not None and (live.root, live.n, live.bound) == (c.root, c.n, c.bound))
                     t_ok = chain.block_timestamp(c.block) < archive.deadline_ts(dates[w]) + shift
                     check(n, f"on_time {hk[:8]} week {w}", t_ok == on_time[w])
             reveals = {}

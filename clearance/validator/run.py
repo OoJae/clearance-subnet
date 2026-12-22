@@ -197,7 +197,7 @@ class Validator:
             json.dump({**summary, "randomness": rnd, "genesis_week": a.genesis_week,
                        "deadline_shift_days": a.deadline_shift_days, "uid_of": uid_of, "burn_uid": a.burn_uid,
                        "owner_hotkeys": sorted(self.owners),
-                       "commitments": {m.hotkey: {w: [c.week, c.root.hex(), c.n, c.queue_hash.hex(), c.mirror, c.block]
+                       "commitments": {m.hotkey: {w: [c.week, c.root.hex(), c.n, c.queue_hash.hex(), c.mirror, c.block, c.bound]
                                                   for w, c in m.commitments.items()} for m in miners},
                        "on_time": {m.hotkey: m.on_time for m in miners},
                        "mirror_status": mirror_status}, f, default=str)

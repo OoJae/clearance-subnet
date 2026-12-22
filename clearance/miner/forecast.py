@@ -67,6 +67,18 @@ class BaseRateForecaster:
         return self.p, {}
 
 
+class NoConflictForecaster:
+    """Always "no conflict": zero probability and no earlier marks. Right on the 77% of applications that are
+    not refused for an earlier mark, and useless. Run live as a lazy attacker (clearance.attacks)."""
+    name = "always-no-conflict"
+
+    def fit(self, tables_dir: str, week: int) -> None:
+        pass
+
+    def forecast(self, queue: np.ndarray) -> tuple[int, dict[int, Leaf]]:
+        return 0, {}
+
+
 class R0Forecaster:
     """Exact compact-name match within a shared class (audit/replay.py r0_list, as of the sealing week)."""
     name = "r0-exact-match"

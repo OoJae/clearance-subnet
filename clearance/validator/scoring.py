@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from ..chain import TableCommitment
+from ..chain import LEGACY_WEEKS, TableCommitment
 from ..protocol import merkle
 from ..protocol.horizon import scored_week
 from ..protocol.leaf import Leaf, LeafError
@@ -41,9 +41,22 @@ class ItemScore:
     gate_fail: dict[str, str]       # hotkey -> first failed gate
 
 
+def first_bare_roots(miners: list[MinerInputs]) -> dict[tuple[int, bytes], str]:
+    """(week, root) -> the hotkey that committed it first, for on-time commitments of a bare root (CLR1). A
+    bare root can be repeated by anyone, so only the earliest block counts. Bound roots need no such rule."""
+    seen: dict[tuple[int, bytes], tuple] = {}
+    for m in miners:
+        for w, c in m.commitments.items():
+            if not c.bound and m.on_time.get(w, False):
+                k, v = (w, c.root), (c.block if c.block is not None else 0, m.hotkey)
+                seen[k] = min(seen.get(k, v), v)
+    return {k: v[1] for k, v in seen.items()}
+
+
 def score_issue(issue: int, scored: pd.DataFrame, qi: QueueIndex, randomness_hex: str,
                 miners: list[MinerInputs], genesis: int = 0) -> list[ItemScore]:
     qmeta: dict[int, tuple[int, bytes]] = {}
+    first = first_bare_roots(miners)
     out = []
     for r in scored.itertuples():
         pid, y, cited = int(r.pid), int(r.y), set(r.cited)
@@ -67,13 +80,18 @@ def score_issue(issue: int, scored: pd.DataFrame, qi: QueueIndex, randomness_hex
                 fail = "G1_late"
             elif (c.n, c.queue_hash) != qmeta[w]:
                 fail = "G2_queue"
+            elif not c.bound and w not in LEGACY_WEEKS:
+                fail = "G3_unbound"
+            elif not c.bound and first[(w, c.root)] != m.hotkey:
+                fail = "G3_copy"
             elif rec is None:
                 fail = "missing_reveal"
             else:
                 try:
                     lb = bytes.fromhex(rec["leaf"])
                     path = [bytes.fromhex(h) for h in rec["path"]]
-                    if int(rec["i"]) != pos or not merkle.verify_leaf(lb, pos, c.n, path, c.root):
+                    if int(rec["i"]) != pos or not merkle.verify_leaf(
+                            lb, pos, c.n, path, c.root, m.hotkey if c.bound else None):
                         fail = "G3_proof"
                     else:
                         lf = Leaf.from_bytes(lb)

@@ -58,14 +58,22 @@ class Tree:
         return out
 
 
-def verify(leaf_h: bytes, index: int, size: int, path: list[bytes], root: bytes) -> bool:
-    """RFC 9162 section 2.1.3.2 inclusion-proof verification."""
+def bind_root(root: bytes, hotkey: str) -> bytes:
+    """What a miner commits instead of the bare root: the root sealed to its own hotkey. Commitments are
+    public the moment they are made, so with a bare root anyone could repeat a rival's commitment in the
+    same week, point at the rival's reveals and score the same. A repeated bound root opens only for the
+    hotkey it was made for, and the bare root stays unknown until that miner's first reveal."""
+    return hashlib.sha256(b"clearance/bind/v1" + root + hotkey.encode()).digest()
+
+
+def root_from_path(leaf_h: bytes, index: int, size: int, path: list[bytes]) -> bytes | None:
+    """The root an inclusion proof leads to (RFC 9162 section 2.1.3.2), None if the proof has a wrong shape."""
     if not (0 <= index < size):
-        return False
+        return None
     fn, sn, r = index, size - 1, leaf_h
     for p in path:
         if sn == 0:
-            return False
+            return None
         if fn & 1 or fn == sn:
             r = node_hash(p, r)
             if not fn & 1:
@@ -76,14 +84,21 @@ def verify(leaf_h: bytes, index: int, size: int, path: list[bytes], root: bytes)
             r = node_hash(r, p)
         fn >>= 1
         sn >>= 1
-    return sn == 0 and r == root
+    return r if sn == 0 else None
 
 
-def verify_leaf(leaf_bytes: bytes, index: int, committed_size: int, path: list[bytes], root: bytes) -> bool:
+def verify(leaf_h: bytes, index: int, size: int, path: list[bytes], root: bytes) -> bool:
+    return root_from_path(leaf_h, index, size, path) == root
+
+
+def verify_leaf(leaf_bytes: bytes, index: int, committed_size: int, path: list[bytes], root: bytes,
+                hotkey: str | None = None) -> bool:
     """What validators call: hash the revealed leaf bytes themselves and verify against the root AND the
     leaf count committed on chain with it. An RFC 9162 proof is bound to the tree size published with
-    the root; the committed size must also equal the canonical queue length |Q_w|."""
-    return verify(leaf_hash(leaf_bytes), index, committed_size, path, root)
+    the root; the committed size must also equal the canonical queue length |Q_w|. With `hotkey`, `root` is
+    a bound root (bind_root) and must have been made for that hotkey."""
+    r = root_from_path(leaf_hash(leaf_bytes), index, committed_size, path)
+    return r is not None and (r if hotkey is None else bind_root(r, hotkey)) == root
 
 
 def mth(leaf_hashes: list[bytes]) -> bytes:

@@ -29,6 +29,8 @@ def test_payload_roundtrip_and_limits():
     with pytest.raises(ValueError):
         encode_payload(TableCommitment(1, bytes(32), 1, bytes(32), "https://x/" + "a" * 600))
     assert decode_payload("CLR2|1|00|1|00|x") is None
+    b = TableCommitment(2921, bytes(range(32)), 5, bytes(32), "https://m", bound=True)
+    assert encode_payload(b).startswith("CLR2|2921|") and decode_payload(encode_payload(b)) == b
 
 
 def test_keychain_wallet_passes_objects_through():
@@ -47,7 +49,7 @@ def test_genesis_limits_reveals_and_scoring():
     recs = reveals_for_issue(130, zip(dec.pid.tolist(), dec.pub_n.tolist()), RND, tables, genesis=genesis)
     assert len(recs) == len(dec) and {r["w"] for r in recs} <= {127, 128, 129}
     scored = pd.DataFrame({"pid": dec.pid, "pub_n": dec.pub_n, "y": 0, "cited": [frozenset()] * len(dec)})
-    m = MinerInputs("hk", {w: t.commitment("https://m/") for w, t in tables.items()},
+    m = MinerInputs("hk", {w: t.commitment("https://m/", "hk") for w, t in tables.items()},
                     {w: True for w in tables}, {(int(r["p"]), int(r["w"])): r for r in recs})
     res = score_issue(130, scored, qi, RND, [m], genesis=genesis)
     assert len(res) == len(dec) and all(not s.gate_fail for s in res)

@@ -8,7 +8,10 @@ weeks of roots stay readable in live chain state. That covers the 12-week scorin
 also archive every commitment they observe, with its block, for the public verify command.
 
 Payload (UTF-8, at most 512 bytes):
-    CLR1|<week>|<root hex>|<leaf count>|<queue hash hex>|<reveal mirror URL>
+    CLR2|<week>|<bound root hex>|<leaf count>|<queue hash hex>|<reveal mirror URL>
+The bound root is the table's Merkle root sealed to the miner's hotkey (merkle.bind_root), so repeating
+someone else's payload scores nothing. CLR1, the first format, carried the bare root; it counts only for
+the weeks in LEGACY_WEEKS.
 
 All writes default to dry_run=True and return the intent instead of signing it.
 """
@@ -19,6 +22,7 @@ from dataclasses import dataclass
 CHANNELS = 16
 MECHID = 0
 MAX_PAYLOAD = 512
+LEGACY_WEEKS = frozenset({2920})      # testnet genesis week, sealed before roots were bound to hotkeys
 
 
 @dataclass(frozen=True)
@@ -29,6 +33,7 @@ class TableCommitment:
     queue_hash: bytes
     mirror: str
     block: int | None = None
+    bound: bool = False           # root is merkle.bind_root(table root, hotkey), payload tag CLR2
 
 
 def channel_for(week: int) -> int:
@@ -74,7 +79,7 @@ def _patch_sdk_commitment_decoder() -> None:
 
 
 def encode_payload(c: TableCommitment) -> str:
-    s = f"CLR1|{c.week}|{c.root.hex()}|{c.n}|{c.queue_hash.hex()}|{c.mirror}"
+    s = f"{'CLR2' if c.bound else 'CLR1'}|{c.week}|{c.root.hex()}|{c.n}|{c.queue_hash.hex()}|{c.mirror}"
     if len(s.encode()) > MAX_PAYLOAD:
         raise ValueError("payload over 512 bytes (shorten the mirror URL)")
     if "|" in c.mirror:
@@ -85,12 +90,12 @@ def encode_payload(c: TableCommitment) -> str:
 def decode_payload(s: str, block: int | None = None) -> TableCommitment | None:
     try:
         tag, week, root, n, qh, mirror = s.split("|", 5)
-        if tag != "CLR1":
+        if tag not in ("CLR1", "CLR2"):
             return None
         r, q = bytes.fromhex(root), bytes.fromhex(qh)
         if len(r) != 32 or len(q) != 32:
             return None
-        return TableCommitment(int(week), r, int(n), q, mirror, block)
+        return TableCommitment(int(week), r, int(n), q, mirror, block, tag == "CLR2")
     except (ValueError, AttributeError):
         return None
 

@@ -35,7 +35,7 @@ def _setup(miner_leaf):
 
 
 def _inputs(hk, tables, recs, on_time=True, mutate=None):
-    commits = {w: t.commitment("https://m/") for w, t in tables.items()}
+    commits = {w: t.commitment("https://m/", hk) for w, t in tables.items()}
     rv = {}
     for r in recs:
         r = dict(r)
@@ -77,7 +77,7 @@ def test_wrong_queue_and_foreign_leaf_fail():
     qi, scored, tables, recs = _setup(good)
     # a table over a queue missing its last item: committed n and queue hash disagree with Q_w
     short = {w: Table.build(w, t.queue[:-1], good) for w, t in tables.items()}
-    m_short = MinerInputs("short", {w: t.commitment("x") for w, t in short.items()}, {w: True for w in short},
+    m_short = MinerInputs("short", {w: t.commitment("x", "short") for w, t in short.items()}, {w: True for w in short},
                           {(int(r["p"]), int(r["w"])): r for r in recs})
     # a table whose leaf for an item names a different process
     evil = {w: Table(w, t.queue, [Leaf(int(p) + 1 if int(p) < 900_000_400 else int(p) - 1, 300).to_bytes()

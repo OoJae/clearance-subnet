@@ -1,7 +1,7 @@
 """Seal a weekly table, keep it private, and reveal only decided items with Merkle proofs.
 
     table = Table.build(week, queue, forecast)       # forecast(pid) -> Leaf, for every pid in Q_w
-    commitment = table.commitment(mirror_url)        # goes on chain (clearance.chain.commit_table)
+    commitment = table.commitment(mirror_url, hotkey)        # goes on chain (clearance.chain.commit_table)
     table.save(path)                                 # keep it: needed for reveals for 16 weeks
 
 After issue N is published and its drand beacon is out, the miner reveals, for each item first decided
@@ -64,8 +64,10 @@ class Table:
     def root(self) -> bytes:
         return self.tree.root
 
-    def commitment(self, mirror: str) -> TableCommitment:
-        return TableCommitment(self.week, self.root, len(self.queue), queue_hash(self.queue), mirror)
+    def commitment(self, mirror: str, hotkey: str) -> TableCommitment:
+        """The commitment of this table for one miner: its root bound to that miner's hotkey (ss58)."""
+        return TableCommitment(self.week, merkle.bind_root(self.root, hotkey), len(self.queue), queue_hash(self.queue),
+                               mirror, bound=True)
 
     def index(self, pid: int) -> int | None:
         i = int(np.searchsorted(self.queue, pid))

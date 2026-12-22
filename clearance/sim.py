@@ -31,7 +31,7 @@ from collections import Counter, defaultdict
 import numpy as np
 import pandas as pd
 
-from .chain import TableCommitment, drand_randomness
+from .chain import drand_randomness
 from .miner.table import Table
 from .protocol.horizon import H_WEEKS, beacon_time_for_issue, quicknet_round_at, scored_week
 from .protocol.leaf import Leaf
@@ -149,8 +149,7 @@ def main():
             else:
                 qq = q
             tab = Table.build_fast(w, qq, spec["p"], {pid: spec["fc"](pid) for pid in in_q})
-            c = TableCommitment(w, tab.root, len(qq), queue_hash(qq), f"https://mirror.example/{hk}")
-            inputs[hk].commitments[w] = c
+            inputs[hk].commitments[w] = tab.commitment(f"https://mirror.example/{hk}", hk)
             inputs[hk].on_time[w] = not spec.get("late", False)
             for pid in requests.get(w, ()):
                 rec = tab.reveal(pid)
