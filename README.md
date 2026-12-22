@@ -2,7 +2,7 @@
 
 **A Bittensor subnet where miners seal forecasts of what Brazil's trademark examiners will decide, and the examiners grade them weeks later.**
 
-Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions as free XML: about 5,100 approvals, 1,340 refusals for conflict with an earlier mark, and 230 suspensions in a typical week. Each conflict refusal names the earlier marks the examiner cited. Applications wait about 18 months for that decision.
+Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions as free XML: about 5,100 approvals, 1,340 refusals for conflict with an earlier mark, and 230 suspensions in a typical week (two-year average, leaving out applications that a third party opposed). Each conflict refusal names the earlier marks the examiner cited. Applications wait about 18 months for that decision.
 
 Clearance turns this into an exam that nobody in the subnet can see in advance:
 

@@ -14,7 +14,7 @@ Clearance is a subnet where miners seal weekly forecasts of what Brazil's tradem
 
 ### The answer key already exists, for free
 
-Every Tuesday, INPI publishes all of its trademark decisions as free XML in the *Revista da Propriedade Industrial* (RPI). A typical week has:
+Every Tuesday, INPI publishes all of its trademark decisions as free XML in the *Revista da Propriedade Industrial* (RPI). A typical week, leaving out applications that a third party opposed, has:
 - about 5,100 approvals;
 - about 1,340 refusals for conflict with an earlier mark (Art. 124 XIX), each naming the earlier marks the examiner cited;
 - about 230 suspensions waiting on an earlier mark.
