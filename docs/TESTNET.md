@@ -45,9 +45,12 @@ validator permit exists) and `miner`:
 
 ## 2. Test TAO
 
-Testnet TAO comes from the community faucet channels (the hackathon Telegram). Subnet registration cost
-τ1 on 19 December 2026 (`btcli subnet create-cost --network test`); registering the miner and paying
-fees needs a little more. Send it to the coldkey address shown by:
+Testnet TAO came from the [Taoswap testnet faucet](https://taoswap.org/testnet-faucet) ("For anyone":
+τ1 per claim, with a verification challenge) on 22 December 2026; the Bittensor Discord and the hackathon
+Telegram are the other routes. Subnet registration cost τ1 (`btcli subnet create-cost --network test`)
+and registering the miner burned τ0.99, so about τ3 covers both plus fees. Commitments are free: the
+runtime sets no commitment deposit, and the per-channel commit burn stays off unless the owner sets it.
+Send it to the coldkey address shown by:
 
 ```bash
 .venv/bin/btcli wallet show --wallet clearance-test --network test
@@ -55,11 +58,16 @@ fees needs a little more. Send it to the coldkey address shown by:
 
 ## 3. Subnet (once)
 
+Clearance is **NetUID 756** on testnet: registered and started on 22 December 2026 (block 8,715,782).
+The owner/validator hotkey holds UID 0, which is also the burn UID; the miner hotkey holds UID 1. Each
+coldkey-signed step below asks for the coldkey password; `--macos-password` asks for it in a native
+macOS dialog.
+
 ```bash
 .venv/bin/btcli subnet create --wallet clearance-test --wallet-hotkey validator --network test
-.venv/bin/btcli sudo check-start --netuid <N> --network test     # when start_call is allowed
-.venv/bin/btcli sudo start --netuid <N> --wallet clearance-test --network test
-.venv/bin/btcli subnet register --netuid <N> --wallet clearance-test --wallet-hotkey miner --network test
+.venv/bin/btcli hparams check-start --netuid 756 --network test     # when start_call is allowed
+.venv/bin/btcli hparams start --netuid 756 --wallet clearance-test --network test
+.venv/bin/btcli subnet register --netuid 756 --wallet clearance-test --wallet-hotkey miner --network test
 ```
 
 Commit-reveal weights stay on (the default): testnet has the drand feed, and `bt.SetWeights` picks the
@@ -96,18 +104,18 @@ VAL=5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc    # validator = owner hotk
 MIN=5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r    # miner hotkey
 
 # owner head: R0, seals every week, reveals every issue
-.venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid <N> --network test \
+.venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey validator --genesis-week 2920 --forecaster r0 \
     --mirror-url $M/$VAL --mirror-dir $R/$VAL --publish-cmd "$PUB" --apply
 
 # challenger
-.venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid <N> --network test \
+.venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey miner --genesis-week 2920 --forecaster r1 \
     --mirror-url $M/$MIN --mirror-dir $R/$MIN --publish-cmd "$PUB" --apply
 
 # validator: score every issue after its deadline, set weights, re-send hourly; uid 0 (the owner
 # hotkey) is the burn uid
-.venv/bin/python -I -m clearance.validator.run --data DATA/live --netuid <N> --network test \
+.venv/bin/python -I -m clearance.validator.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey validator --owner-hotkeys $VAL --burn-uid 0 \
     --genesis-week 2920 --start-issue 2921 --apply
 ```
@@ -122,7 +130,7 @@ Anyone with the gazette archive can recompute every score and weight from the va
 
 ```bash
 .venv/bin/python -I -m clearance.verify --data DATA/live --archive DATA/live/validator/archive \
-    --network test --netuid <N>
+    --network test --netuid 756
 ```
 
 The on-time check reads each commitment block's timestamp from chain state. The validator caches every

@@ -14,6 +14,8 @@ Clearance turns this into an exam that nobody in the subnet can see in advance:
 
 No miner code runs on the validator. No one in the subnet writes or holds the answer key: government examiners write it after the forecasts are sealed. Every weight can be recomputed from public files and the chain.
 
+**Live on Bittensor testnet as NetUID 756** (registered 22 December 2026). The reveals are published at [OoJae/clearance-reveals](https://github.com/OoJae/clearance-reveals).
+
 ## Evidence
 
 Everything below comes from INPI's public files. The full audit is in [docs/AUDIT.md](docs/AUDIT.md), with the scripts in [audit/](audit/) and result files in [docs/audit_results/](docs/audit_results/).
@@ -120,8 +122,15 @@ In the last rehearsal the owner's R0 baseline started as head and two miners cha
 
 Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.py) then recomputed the commitments, timing, scores, crown and weights from the gazette, drand, the reveals and the chain, with no mismatch. The deadlines were shifted, because the commitments were made after those issues had been published; each table was still fitted only on data up to its own week.
 
+**Live on testnet: NetUID 756**, registered and started on 22 December 2026 at block 8,715,782 ([runbook](docs/TESTNET.md)). Three processes run the weekly cycle:
+- UID 0: the owner's R0 baseline, the starting head. It is scored but never paid, and UID 0 is the burn UID.
+- UID 1: the R1 challenger.
+- The validator, signing with the owner hotkey.
+
+Sealing starts with gazette issue 2920 (22 December 2026). The first scored issue is 2921 (29 December). Its reveals are due on 2 January 2027, and the first live weights follow.
+
 **Next:**
-- testnet registration, with live tables sealed before each decision issue ([runbook](docs/TESTNET.md));
+- three live gazette weeks scored on chain, with `clearance.verify` run against the testnet archive;
 - a Portuguese results page.
 
 ## Data and licence
