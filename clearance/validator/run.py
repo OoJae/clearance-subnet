@@ -200,6 +200,8 @@ class Validator:
                        "commitments": {m.hotkey: {w: [c.week, c.root.hex(), c.n, c.queue_hash.hex(), c.mirror, c.block, c.bound]
                                                   for w, c in m.commitments.items()} for m in miners},
                        "on_time": {m.hotkey: m.on_time for m in miners},
+                       "block_times": {c.block: self.block_times[c.block] for m in miners
+                                       for c in m.commitments.values() if c.block in self.block_times},
                        "mirror_status": mirror_status}, f, default=str)
         return summary
 

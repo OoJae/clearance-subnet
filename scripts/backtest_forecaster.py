@@ -6,7 +6,7 @@ horizon) with clearance.protocol.score.e_micro. Each forecaster runs in its own 
 and peak memory are measured alone and nothing leaks between forecasters.
 
     python -I scripts/backtest_forecaster.py --tables DATA/tables_full --week 2900 [--week 2890]
-           [--forecasters base,r0,r1] [--out DIR] [--r1-train-asof draw|prev] [--r1-no-open-register]
+           [--forecasters base,r0,r1,my_file.py:MyClass] [--out DIR] [--r1-train-asof draw|prev] [--r1-no-open-register]
     python -I scripts/backtest_forecaster.py --tables DATA/tables_full --head-coverage 2830:2906:3
 
 --head-coverage only measures the R1 head rule (share of the eligible items decided in w+1..w+12 that fall in
@@ -21,6 +21,7 @@ import argparse
 import json
 import multiprocessing as mp
 import os
+import re
 import resource
 import sys
 import time
@@ -47,7 +48,8 @@ def make(name: str, opts: dict):
         return R1Forecaster(open_register=None if opts.get("no_open") else "auto",
                             train_asof=opts.get("train_asof", "draw"), cache_dir=opts.get("cache_dir"),
                             verbose=True)
-    raise ValueError(name)
+    from clearance.miner.run import make_forecaster          # "path/to/file.py:ClassName"
+    return make_forecaster(name)
 
 
 def _peak_rss_bytes() -> int:
@@ -198,7 +200,7 @@ def main():
             print(json.dumps({"week": w, "forecaster": name, **{k: v for k, v in s.items() if k != "stats"}}), flush=True)
             if a.out:
                 os.makedirs(a.out, exist_ok=True)
-                S.to_parquet(os.path.join(a.out, f"scores_{w}_{name}.parquet"), index=False)
+                S.to_parquet(os.path.join(a.out, f"scores_{w}_{re.sub(r'[^A-Za-z0-9_-]+', '-', name)}.parquet"), index=False)
         if "r1" in per:
             for other in [n for n in per if n != "r1"]:
                 summary[str(w)][f"r1_minus_{other}"] = paired_diff(per["r1"], per[other])

@@ -44,6 +44,14 @@ def plain(x):
 
 
 def make_forecaster(name: str):
+    """A built-in forecaster by name, or your own as "path/to/file.py:ClassName" (docs/MINER.md)."""
+    if ".py:" in name:
+        import importlib.util
+        path, cls = name.rsplit(":", 1)
+        spec = importlib.util.spec_from_file_location("custom_forecaster", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return getattr(mod, cls)()
     if name == "base":
         return BaseRateForecaster()
     if name == "r0":
@@ -168,10 +176,16 @@ class Miner:
         return rec
 
     # ------------------------------------------------------------------ loop
+    @staticmethod
+    def fetch_pack(url: str, data: str) -> list[int]:
+        from ..starter import fetch
+        return fetch(url, data)
+
     def refresh(self) -> bool:
         """Fetch new gazette issues and load the issue dates; False while the archive is incomplete."""
         try:
-            new = archive.update(self.D)
+            pack = getattr(self.a, "pack_url", "")
+            new = self.fetch_pack(pack, self.D) if pack else archive.update(self.D)
         except Exception as e:             # INPI unreachable: keep working from the archive we have
             new = []
             self.log(event="archive_update_failed", error=f"{type(e).__name__}: {e}"[:400])
@@ -224,7 +238,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--wallet", default="default")
     ap.add_argument("--hotkey", default="default")
     ap.add_argument("--genesis-week", type=int, required=True)
-    ap.add_argument("--forecaster", default="r0", choices=["base", "none", "r0", "r1"])
+    ap.add_argument("--forecaster", default="r0", help='base, none, r0, r1, or "path/to/file.py:ClassName"')
+    ap.add_argument("--pack-url", default="", help="follow a published starter pack instead of building the archive")
     ap.add_argument("--mirror-url", required=True, help="public base URL validators fetch reveals from")
     ap.add_argument("--mirror-dir", required=True, help="local directory published at --mirror-url")
     ap.add_argument("--publish-cmd", default="", help="shell command run after each reveal file is written")
