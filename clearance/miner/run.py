@@ -102,12 +102,12 @@ def make_forecaster(name: str):
     raise SystemExit(f"unknown forecaster {name!r}")
 
 
-def hotkey_address(wallet: str, required: bool) -> str:
+def hotkey_address(wallet: str, required: bool, path: str | None = None) -> str:
     """ss58 address of a "coldkey/hotkey" wallet's hotkey: table roots are bound to it. A dry run may name a
     wallet that does not exist, and binds to the name instead."""
     try:
         import bittensor as bt
-        return bt.Wallet(wallet).hotkey.ss58_address
+        return (bt.Wallet(wallet, path=path) if path else bt.Wallet(wallet)).hotkey.ss58_address
     except Exception:
         if required:
             raise
@@ -194,7 +194,9 @@ class Miner:
         os.makedirs(self.tdir, exist_ok=True)
         self.chain = Chain(a.network, a.netuid, dry_run=not a.apply)
         self.wallet = f"{a.wallet}/{a.hotkey}"
-        self.hotkey_ss58 = hotkey_address(self.wallet, a.apply)
+        path = getattr(a, "wallet_path", None)
+        self.chain.wallet_path = os.path.expanduser(path) if path else None
+        self.hotkey_ss58 = hotkey_address(self.wallet, a.apply, self.chain.wallet_path)
         self.sp = os.path.join(self.mdir, "state.json")
         self.st = json.load(open(self.sp)) if os.path.exists(self.sp) else {"sealed": {}, "revealed": {}}
         self.shift = int(a.deadline_shift_days * DAY)
@@ -518,6 +520,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--network", default="test")
     ap.add_argument("--wallet", default="default")
     ap.add_argument("--hotkey", default="default")
+    ap.add_argument("--wallet-path", help="folder that holds the wallets (default: ~/.bittensor/wallets)")
     ap.add_argument("--genesis-week", type=int, required=True)
     ap.add_argument("--forecaster", default="r0", help='base, none, r0, r1 (full archive only), or "path/to/file.py:ClassName"')
     ap.add_argument("--pack-url", default="", help="follow a published starter pack instead of building the archive")

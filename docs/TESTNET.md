@@ -67,7 +67,7 @@ The first miner paid τ0.97, just after the subnet was created. The three regist
 
 Clearance is **NetUID 756** on testnet: registered on 22 December 2026 (block 8,715,782) and started five blocks later.
 The owner/validator hotkey holds UID 0, which is also the burn UID; the miner hotkey holds UID 1, and the
-attack miners hold UIDs 2 to 4 (section 8). All five belong to the subnet's owner so far. Each
+attack miners hold UIDs 2 to 4 (section 8). All five belong to the subnet's owner. Outside miners start at UID 5. Each
 coldkey-signed step below asks for the coldkey password; `--macos-password` asks for it in a native
 macOS dialog. `check-start` shows when the start call is allowed.
 

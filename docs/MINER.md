@@ -106,7 +106,9 @@ Where the room is:
 .venv/bin/btcli wallet show --wallet mine --wallet-hotkey miner --network test
 ```
 
-Give the coldkey a password, and write down the words each command shows: they are the only way to recover a key. Your miner signs with this coldkey every week, so use a new one that holds only what mining needs.
+Give the coldkey a password, and write down the words each command shows: they are the only way to recover a key. Your miner signs with this coldkey every week, so use a new one that holds only what mining needs. `new-coldkey` asks for the password in the terminal, twice, also on a server: it does not read the password file of step 7.
+
+To keep the wallet in another folder, add `--wallet-path FOLDER` to every `btcli` command here, and to the miner's command in step 8.
 
 The last command prints your address as `coldkey_ss58`. Ask the [testnet faucet](https://taoswap.org/testnet-faucet) to send TAO to it. One claim, 1 TAO, is plenty: registering costs from 0.0005 TAO plus a fee of about 0.0012, and sealing a week costs about 0.0004.
 
@@ -187,7 +189,7 @@ bash mydata/mine.sh --once --apply
 
 This folder seals a week only once, so another run here does no harm once the first has ended. Use one folder on one computer: a run from a second one replaces your seal, and the first can then prove nothing for that week. To move, stop the miner and copy the whole `mydata/` first.
 
-When all went well, the last line says what is still to do, and when. In your first week, a reveal line with `"revealed": 0` is normal. If you sealed tables that are not in this folder, the run says which ones are missing and where to put them. A miner that you leave running names the weeks as `"sealed_elsewhere"` in its reveal line: copy their tables into `mydata/miner/miner/tables/`.
+When all went well, the last line says what is still to do, and when. In your first week, a reveal line with `"revealed": 0` is normal, and your reveals repository still holds only its README. Your first reveals appear there with the next issue. If you sealed tables that are not in this folder, the run says which ones are missing and where to put them. A miner that you leave running names the weeks as `"sealed_elsewhere"` in its reveal line: copy their tables into `mydata/miner/miner/tables/`.
 
 ## 9. Every week
 

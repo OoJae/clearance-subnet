@@ -38,6 +38,27 @@ def test_keychain_wallet_passes_objects_through():
     assert keychain_wallet(w) is w
 
 
+def test_a_wallet_in_another_folder_is_found_and_signs(tmp_path, monkeypatch):
+    import bittensor as bt
+
+    from clearance import chain
+    from clearance.miner import run
+    w = bt.Wallet("test-only", "miner", path=str(tmp_path / "keys"))
+    w.create_new_hotkey(use_password=False, overwrite=True, suppress=True)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    args = ["--data", str(tmp_path / "d"), "--netuid", "756", "--wallet", "test-only", "--hotkey", "miner", "--genesis-week", "2920",
+            "--mirror-url", "https://m", "--mirror-dir", str(tmp_path / "m"), "--wallet-path", "~/keys"]
+    m = run.Miner(run.parser().parse_args(args))
+    assert m.hotkey_ss58 == w.hotkey.ss58_address
+    assert run.Miner(run.parser().parse_args(args[:-2])).hotkey_ss58 == "test-only/miner"     # not in the usual folder
+
+    used = []
+    monkeypatch.setattr(chain, "keychain_wallet", lambda spec, path=None: used.append((spec, path)))
+    m.chain.dry_run, m.chain._sub = False, type("Sub", (), {"execute": lambda self, intent, wallet: None})()
+    m.chain.commit_table(m.wallet, TableCommitment(2921, bytes(32), 5, bytes(32), "https://m", bound=True))
+    assert used == [("test-only/miner", str(tmp_path / "keys"))]
+
+
 def test_genesis_limits_reveals_and_scoring():
     pids = np.arange(900_000_001, 900_000_201, dtype=np.int64)
     it = pd.DataFrame({"pid": pids, "pub_n": 100, "merit_n": np.where(pids % 2 == 0, 130, np.nan),

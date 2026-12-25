@@ -149,11 +149,12 @@ In the rehearsal of 19 December 2026, the owner's R0 baseline started as head an
 
 Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.py) then recomputed the commitments, timing, scores, crown and weights from the gazette, drand, the reveals and the chain, with no mismatch. The deadlines were shifted, because the commitments were made after those issues had been published; each table was still fitted only on data up to its own week.
 
-**Live on testnet: NetUID 756**, registered on 22 December 2026 at block 8,715,782 and started five blocks later ([runbook](docs/TESTNET.md)). Five miners are registered. So far all five belong to the subnet's owner:
+**Live on testnet: NetUID 756**, registered on 22 December 2026 at block 8,715,782 and started five blocks later ([runbook](docs/TESTNET.md)). Six miners are registered. The first five belong to the subnet's owner:
 
 - UID 0: the owner's R0 baseline, the starting head. The validator signs with the same hotkey.
 - UID 1: the R1 challenger.
 - UIDs 2 to 4, since 23 December 2026: three attack miners. One copies another miner's seal, one seals after the deadline, and one always says "no conflict".
+- UID 5, since 25 December 2026: the first outside miner, run by Mohammed / Temp3st ([KINGots7](https://github.com/KINGots7)), who builds [GlassBox](https://github.com/KINGots7/glassbox-subnet) for the same hackathon. It is a swap: the owner ran a round on GlassBox in return.
 
 R0 is scored but never earns crown credit. From the first scored issue on, while no miner has earned any, all weight goes to UID 0, the burn UID. The owner's account does earn the owner's and the validator's share of emissions, which on testnet has no money value.
 

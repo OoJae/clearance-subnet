@@ -122,6 +122,8 @@ def keychain_wallet(spec: str, path: str | None = None):
 
 
 class Chain:
+    wallet_path = None        # folder that holds the wallets, None for bittensor's own (~/.bittensor/wallets)
+
     def __init__(self, network: str = "test", netuid: int | None = None, dry_run: bool = True):
         self.network, self.netuid, self.dry_run = network, netuid, dry_run
         self._sub = None
@@ -141,7 +143,7 @@ class Chain:
                                          data=encode_payload(c), max_burn_tao=bt.tao(max_burn_tao))
         if self.dry_run:
             return {"dry_run": True, "intent": repr(intent)}
-        return self.sub.execute(intent, keychain_wallet(wallet))
+        return self.sub.execute(intent, keychain_wallet(wallet, self.wallet_path))
 
     # ---------------------------------------------------------------- validator side
     def read_table_commitment(self, hotkey: str, week: int, block: int | None = None) -> TableCommitment | None:

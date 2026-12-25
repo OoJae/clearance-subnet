@@ -92,7 +92,7 @@ class Lab:
             def block_timestamp(self, block):
                 return lab.times[block]
         monkeypatch.setattr(run, "Chain", PretendChain)
-        monkeypatch.setattr(run, "hotkey_address", lambda wallet, required: f"ss58 of {wallet}")
+        monkeypatch.setattr(run, "hotkey_address", lambda wallet, required, path=None: f"ss58 of {wallet}")
         monkeypatch.setattr(run, "drand_randomness", lambda r: "ab" * 32)
         monkeypatch.setattr(run, "in_child", lambda fn, *a: fn(*a))
         monkeypatch.setattr(run, "time", SimpleNamespace(time=lambda: self.now))
