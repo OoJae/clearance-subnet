@@ -1,7 +1,6 @@
 """Rehearse a full Clearance cycle on a private local subtensor built from the testnet branch.
 
-    # subtensor checkout (testnet branch, the runtime testnet runs), fast blocks, //Alice funded and sudo:
-    ./scripts/localnet.sh True
+    # a dev node with fast blocks, //Alice funded and sudo: docs/TESTNET.md, "Rehearsal on a local chain"
     python -I scripts/localnet_rehearsal.py --data DATA_DIR --work WORK_DIR [--genesis 2915 --last 2919]
 
 Throwaway dev keys only (//Alice and hotkeys derived from //Clearance/...). Nothing touches testnet or
@@ -183,16 +182,16 @@ def main():
         items = step("load_items", lambda: load_items(os.path.join(D, "tables")))
 
         miners = {}
-        # the owner's validator hotkey runs the R0 baseline as the starting head (scored, never paid)
+        # the owner's validator hotkey runs the R0 baseline as the starting head (scored, gets no miner weight)
         for role, fc in (("validator", "r0"), ("miner1", a.challenger), ("miner2", "base")):
             ns = argparse.Namespace(data=D, netuid=netuid, network=a.network, wallet="dev", hotkey=role,
                                     genesis_week=a.genesis, forecaster=fc,
                                     mirror_url=f"http://127.0.0.1:{a.port}/{role}",
                                     mirror_dir=os.path.join(mirror, role), publish_cmd="", max_burn_tao=0.0,
-                                    apply=True, once=True, poll_seconds=0, deadline_shift_days=shift)
-            m = Miner(ns)
-            m.wallet = keyed(alice, hk[role])
-            m.dates = dates
+                                    apply=False, once=True, poll_seconds=0, deadline_shift_days=shift)
+            m = Miner(ns)                # apply=False: with it, the miner would look for a wallet on disk
+            m.chain = Chain(a.network, netuid, dry_run=False)
+            m.wallet, m.hotkey_ss58, m.dates = keyed(alice, hk[role]), hk[role].ss58_address, dates
             miners[role] = m
 
         for w in range(a.genesis, a.last):
@@ -238,7 +237,7 @@ def main():
 
         # the last scoring may have hit the weights rate limit: send the final weights until accepted
         for _ in range(40):
-            if v.set_weights(*v.last_weights):
+            if v.send():
                 break
             time.sleep(3)
         onchain = step("read_weights", lambda: sub.read("weights", netuid=netuid))

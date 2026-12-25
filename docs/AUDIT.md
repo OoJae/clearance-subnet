@@ -168,32 +168,75 @@ An opposing owner could be the source of the examiner's citation, which would ma
 6. **Hashes are pinned on first fetch.** INPI sometimes re-uploads a zip after publication. The validator records the zip and content hashes the first time it sees an issue, and scores only against those.
 7. **The queue has no age cap.** With a 104-issue look-back, two weeks dropped to 94% and 97% coverage when INPI cleared a batch of old cases in October 2026. Defining the queue as every published, undecided, non-terminal national application gives 99.97%.
 8. **Rectifications and annulments.** Rectification notices (IPAS654, 658 and 775) can add earlier marks after the fact, and annulments (IPAS402 and 403) can reverse a decision. Scoring uses the first merit decision only, and later corrections are logged, not re-scored.
-9. **Starter kit for miners.** The open-data register goes into the starter kit, so an outside miner starts with the same 5.8M-name register R1 uses.
+9. **Starter pack for miners.** An outside miner starts from a 112 MB pack: the waiting applications with their names and goods classes, the last 92 issues of decisions, every refusal and suspension since 2013 with the marks it cites, and 5.5M earlier marks from the gazette. The open-data register is not in the pack. R1 also reads that register, the agent and the filing date, so R1 needs the full archive. (Corrected on 24 December 2026: this point used to say that the pack held the register.)
 
 ## Risks found
 
 - **ia-Marcas.** INPI's AI filing form with conflict alerts went live around 9 December 2026 (Portaria 106/2026). If applicants clear conflicts before filing, refusal rates may fall. The subnet's answer is to publish the only forward-sealed accuracy number, and to score ia-Marcas itself if it can be queried.
 - **Outsourced search.** INPI's 2026 action plan adds an outside trademark-search contractor. A change in examiners' search tools could shift citation habits, so the model has to keep learning week by week, which suits a live subnet.
-- **Licence.** Resolução INPI 22/2013 allows reproduction of the RPI only for non-profit purposes. Whether it is still in force has not been confirmed. Until it is, the subnet should publish hashes, scores and process numbers, not republish gazette text.
+- **Licence.** Resolução INPI 22/2013 allows reproduction of the RPI only for non-profit purposes. Whether it is still in force has not been confirmed. Until it is, the subnet should publish hashes, scores and process numbers, not republish gazette text. (Note of 24 December 2026: the starter pack and the results page also show mark names, goods classes and dates, because miners need them. They show no applicants, agents or goods descriptions.)
 - **Internal workflow statuses in open data.** The dump exposes internal statuses. Today they carry no outcome signal, but INPI could add one. The leak test is cheap and should run every week.
 
 ## Reproduce
 
-From a working directory holding `audit/` (these scripts) and a `data/` folder for downloads, with Python 3.12, numpy, scipy, scikit-learn, pandas, pyarrow and lxml:
+Run everything from the repository folder, on a Mac or a Linux computer, in the environment that the README's Quickstart makes (`.venv`). Git ignores `data/`.
 
-```
-audit/fetch_rpi.sh 2919 1700 1 0 data/rpi/zip
-audit/.venv/bin/python -I audit/rpi_parse.py data/rpi/zip data/rpi/parsed
-audit/.venv/bin/python -I audit/rpi_parse_txt.py data/rpi/zip data/rpi/parsed_txt
-audit/.venv/bin/python -I audit/build_tables.py data/rpi/parsed data/rpi/parsed_txt data/rpi/tables_full
-audit/.venv/bin/python -I audit/build_items.py data/rpi/tables_full
-audit/.venv/bin/python -I audit/build_open_register.py data/inpi_open/marcas_2026-12-12.zip data/rpi/tables_full/open_register.parquet
-audit/.venv/bin/python -I audit/audit_metrics.py data/rpi/tables_full research/audit/metrics.json --from-issue 2815
-audit/.venv/bin/python -I audit/leak_open_data.py data/rpi/tables_full data/rpi/tables_full/open_register.parquet 2026-12-12 2919 research/audit/leak_open_data.json
-audit/.venv/bin/python -I audit/pepi_score.py data/rpi/tables_full 2919 research/audit/pepi_leak_2919.json data/pepi/snap1_mon14 data/pepi/snap3_fri18
-audit/.venv/bin/python -I audit/replay.py data/rpi/tables_full research/audit/replay --open-register data/rpi/tables_full/open_register.parquet
-audit/.venv/bin/python -I audit/crown_sim.py research/audit/replay/predictions.parquet research/audit/crown_sim_two_part.json --score two_part
-audit/.venv/bin/python -I audit/crown_sim.py research/audit/replay/predictions.parquet research/audit/crown_sim_ap10.json --score ap10
+### Build the archive
+
+Start here too if you mine or validate and do not want to trust the starter pack. The archive takes about 14 GB of disk. The open-data file takes 2.5 GB more, and only R1 reads what is built from it. Without R1, leave out step 2 and the line with `build_open_register` in step 3.
+
+**1. Download the gazette:** 1,049 issues, 3.5 GB. Each file is checked against the hash in [rpi_manifest.csv](audit_results/rpi_manifest.csv). Run this again until it prints nothing. If one number never succeeds, open an [issue](https://github.com/OoJae/clearance-subnet/issues): the queue is only right with all of them.
+
+```bash
+.venv/bin/python - <<'EOF'
+import csv, os, time
+from clearance import archive
+pins = {r["n"]: r["zip_sha256"] for r in csv.DictReader(open("docs/audit_results/rpi_manifest.csv"))}
+for n in pins:
+    if not os.path.exists(f"data/rpi/zip/RM{n}.zip"):
+        if archive.fetch_issue(int(n), "data/rpi", pins) is None:
+            print("not fetched:", n, flush=True)
+        time.sleep(1)
+EOF
 ```
 
-The pePI snapshots (`audit/pepi_sample.py`, `audit/pepi_snapshot.py`) query a live service, so they can be repeated only for future issues.
+**2. For R1 only: download the open-data file** (2.5 GB, from [INPI's open-data page](https://dadosabertos.inpi.gov.br/index/marcas)). If it stops, run it again and it continues:
+
+```bash
+curl -fL -C - --create-dirs -A "Mozilla/5.0 (research-client)" -o data/inpi_open/marcas.zip \
+    https://dadosabertos.inpi.gov.br/download/marcas/marcas.zip
+```
+
+**3. Build the tables:**
+
+```bash
+.venv/bin/python -I audit/rpi_parse.py data/rpi/zip data/rpi/parsed
+.venv/bin/python -I audit/rpi_parse_txt.py data/rpi/zip data/rpi/parsed_txt
+.venv/bin/python -I -m clearance.rpi.tables data/rpi/parsed data/rpi/parsed_txt data/rpi/tables_full
+.venv/bin/python -I -m clearance.rpi.items data/rpi/tables_full
+.venv/bin/python -I audit/build_open_register.py data/inpi_open/marcas.zip data/rpi/tables_full/open_register.parquet
+.venv/bin/python -I scripts/bootstrap_archive.py data/rpi data/live
+```
+
+The two `clearance.rpi` steps need about 5 GB of memory. The open register needs the most: about 14 GB, estimated from a smaller run. The last step makes `data/live`, which links to `data/rpi`, so keep both.
+
+**4. Use it.** Run your miner with `--data data/live` and no `--pack-url`. It fetches every later issue itself. If you have mined with the starter pack, first run `cp -R mydata/miner data/live/`: it holds your sealed tables. In a dry run, the `queue_hash` it prints must equal the one in the current [pack.json](https://github.com/OoJae/clearance-reveals/releases/latest/download/pack.json).
+
+### Repeat the audit
+
+```bash
+mkdir -p data/audit
+.venv/bin/python -I audit/audit_metrics.py data/rpi/tables_full data/audit/metrics.json --from-issue 2815
+.venv/bin/python -I audit/leak_open_data.py data/rpi/tables_full data/rpi/tables_full/open_register.parquet 2026-12-12 2919 data/audit/leak_open_data.json
+.venv/bin/python -I audit/pepi_score.py data/rpi/tables_full 2919 data/audit/pepi_leak_2919.json data/pepi/snap1_mon14 data/pepi/snap3_fri18
+.venv/bin/python -I audit/replay.py data/rpi/tables_full data/audit/replay --open-register data/rpi/tables_full/open_register.parquet
+.venv/bin/python -I audit/crown_sim.py data/audit/replay/predictions.parquet data/audit/crown_sim_two_part.json --score two_part
+.venv/bin/python -I audit/crown_sim.py data/audit/replay/predictions.parquet data/audit/crown_sim_ap10.json --score ap10
+```
+
+Two inputs cannot be downloaded again:
+
+- **The open-data file of 12 December 2026.** INPI's page offers only the latest one. With a later file, R1's figures may differ a little, and the leak test needs that file's date and the first issue published after it.
+- **The pePI snapshots.** `audit/pepi_sample.py` and `audit/pepi_snapshot.py` query a live service, so they can be repeated only for future issues.
+
+The audit itself downloaded the issues with `audit/fetch_rpi.sh`, and built the tables with `audit/build_tables.py` and `audit/build_items.py`. The last of these needs over 25 GB of memory.

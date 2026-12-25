@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from clearance import archive
-from clearance.chain import TableCommitment, decode_payload, encode_payload, keychain_wallet
+from clearance.chain import Chain, TableCommitment, decode_payload, encode_payload, keychain_wallet
 from clearance.miner.table import Table, reveals_for_issue
 from clearance.protocol.leaf import Leaf
 from clearance.rpi.queue import QueueIndex
@@ -165,6 +165,7 @@ def test_miner_state_saves_numpy_forecaster_stats(tmp_path):
     import numpy as np
     from clearance.miner.run import Miner
     m = Miner.__new__(Miner)
+    m.chain = Chain(dry_run=False)
     m.sp = str(tmp_path / "state.json")
     m.st = {"sealed": {"2920": {"fit": {"n": np.int64(7), "rate": np.float32(0.5), "by_class": np.array([1, 2]),
                                         "seen": {3}}}}, "revealed": {}}

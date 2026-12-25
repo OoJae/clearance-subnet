@@ -117,7 +117,7 @@ def main():
         v.next_issue = n + 1
         v.save()
         for _ in range(40):
-            if v.set_weights(*v.last_weights):
+            if v.send():
                 break
             time.sleep(3)
         weight = {r: dict(zip(summ["uids"], summ["weights"])).get(uid_of[hk[r].ss58_address], 0) for r in ROLES}

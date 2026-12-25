@@ -112,6 +112,12 @@ def test_bootstrap_is_deterministic():
     assert hashlib.sha256(W1.tobytes()).hexdigest() == hashlib.sha256(W2.tobytes()).hexdigest()
 
 
+def test_the_crown_test_does_not_depend_on_how_many_rows_are_in_memory(monkeypatch):
+    its = _items(400, lambda r: r.randrange(0, 400_000), lambda r: r.randrange(0, 250_000), seed=6)
+    res = [(monkeypatch.setattr(crown, "ROWS", rows), crown.look(its, 12, 12, "ab" * 32, "t/0"))[1] for rows in (2000, 100, 77)]
+    assert res[0] == res[1] == res[2] and res[0].passed and res[0].d_lcb is not None
+
+
 def _items(n, eh, ec, seed=0, agents=60):
     rng = random.Random(seed)
     return [crown.Item(940000000 + i, f"AG{rng.randrange(agents)}", f"AP{rng.randrange(400)}",

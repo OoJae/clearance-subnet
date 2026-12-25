@@ -42,17 +42,20 @@ The forecasts are graded every week against real decisions. The output is a live
    - So a miner has to keep every week's table honest, not just the latest.
 3. **Reveal.**
    - The miner reveals only that one row, with an RFC 9162 inclusion proof bound to the committed tree size.
-   - Rows for undecided applications are never revealed, so there is nothing to copy.
+   - Rows for undecided applications are not revealed, so a copier learns almost nothing it can use.
 4. **Score.**
    - Each decided application scores e = (p − y)² + y · (1 − AP@10), in exact integers.
    - y = 1 for a conflict refusal or suspension.
-   - Both parts are proper scoring rules, so honest forecasting is the best strategy.
+   - An honest probability and the best ranking give the lowest expected error.
 5. **Crown.**
    - A challenger takes the crown only if its error beats the current leader's by at least 3%.
-   - The margin must still hold after removing any single trademark agent, any single applicant, or any goods class. The test is a cluster bootstrap with O'Brien–Fleming sequential looks.
+   - The margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, or any one goods class. The test is a cluster bootstrap with O'Brien–Fleming sequential looks.
+   - The two are compared only on the weeks since both had joined. For the leader, a missed week counts as the worst case. A challenger that misses a week starts again at its next seal.
+   - If several challengers pass in the same week, the crown goes to the one that sealed first, unless a later one passes the same test against that one too.
+   - A challenger that is no longer registered leaves the test. When the leader is no longer registered, the owner's baseline takes its place.
    - Credit decays with a 2-week half-life.
 
-### Gates that zero an item
+### Gates that give an item the worst error
 
 - A commitment after the deadline.
 - A table built on the wrong queue.
@@ -62,7 +65,7 @@ The forecasts are graded every week against real decisions. The output is a live
 
 ### Determinism
 
-All arithmetic is integer or fixed-precision decimal. The bootstrap is seeded from SHA-256 of the drand randomness. Any validator reproduces any other validator's weights bit for bit from public files and the chain.
+All arithmetic is integer or fixed-precision decimal. The bootstrap is seeded from SHA-256 of the drand randomness. Any validator reproduces any other validator's weights bit for bit from the same public files and the chain.
 
 ### Footprint
 
@@ -78,7 +81,7 @@ From a two-year audit of INPI's public files; the full report is in `docs/AUDIT.
 | Hand audit of parsed labels | 175 of 175 correct |
 | Rebuilt pending queue covers later decisions | 99.97% |
 | INPI's case database shows decisions before the gazette | 0 of 148, with a positive control |
-| Labels caused by public oppositions | 10.2%, excluded |
+| Conflict refusals with an opposition filed before them | 10.2%, excluded |
 | CPU model vs exact-name baseline, two-year replay | 21.2% vs 2.6% of error removed |
 | False crowns in 960 simulated null trials | 0 |
 
@@ -98,10 +101,10 @@ The class insider shows why the leave-one-group rule matters. It saw every outco
 | Role | What it does on chain |
 |---|---|
 | **Miner** | Registers a hotkey. Every week, writes `CLR2 | week | bound root | row count | queue hash | reveal mirror` as a channel commitment, using `SetChannelCommitment` across 16 rotating channels. The bound root is a hash of the Merkle root and the miner's hotkey, so a copied commitment fails under any other key. Publishes reveals at the mirror address. |
-| **Validator** | Each Tuesday: downloads the hash-pinned RPI zip; rebuilds the queue and labels; reads commitments with block timestamps; draws the scored week from drand quicknet; fetches and verifies reveals; runs the crown test. Then calls `set_weights` with a u16 vector. |
+| **Validator** | Each Tuesday: downloads the hash-pinned RPI zip; rebuilds the queue and labels. After Saturday 03:00 UTC: reads commitments with block timestamps; draws the scored week from drand quicknet; fetches and verifies reveals; runs the crown test. Then calls `set_weights` with a u16 vector. |
 | **Subnet owner** | Runs the reference validator and the starting "head" miner, a simple exact-name baseline that is designed to be beaten. The owner's hotkey is excluded from credit. Unearned emission goes to a burn UID. |
 
-- **Consensus:** every honest validator computes identical weights, so Yuma consensus converges without a trusted coordinator.
+- **Consensus:** every honest validator that reads the same files computes identical weights, so Yuma consensus converges without a trusted coordinator.
 - **SDK:** the build targets bittensor SDK 11.3, using channel commitments, chain reads and `set_weights`. It needs no axon or dendrite: everything a validator needs is public.
 
 ## 4. Initial roadmap
@@ -111,12 +114,12 @@ The class insider shows why the leave-one-group rule matters. It saw every outco
 | Done (14–18 Dec 2026) | Data audit, leak tests, two-year replay and full-protocol replay. Protocol core, validator gates, crown state machine and sealed-table miner, all with tests. |
 | By 22 Dec | Public repository and first-draft demo (Checkpoint #2). |
 | By 26 Dec | Testnet subnet registered. Reference miner and validator live. First sealed tables before the 03:00 UTC Saturday deadline. |
-| 2 Jan and 9 Jan 2027 | Two live gazette issues (2921 and 2922) scored on chain, with a block-numbered timeline from seal to gazette to weights. A third (2923) follows on 16 January, after the submission deadline. |
-| By 12 Jan 2027 | One-command `verify` that reproduces on-chain weights on macOS ARM, Linux ARM and x86 CI. Live attack ledger. Miner starter kit. Portuguese results page. |
+| 2, 9 and 16 Jan 2027 | Three live gazette issues (2921, 2922 and 2923) scored on chain, with a block-numbered timeline from seal to gazette to weights. |
+| By 19 Jan 2027 | One-command `verify` that recomputes the validator's weights on Linux x86 and ARM in CI, and on macOS ARM. Live attack ledger. Miner starter kit. Portuguese results page. |
 | After the hackathon | Mainnet launch through a Bitstarter crowdloan. Clearance reports and an API for Brazilian trademark agents. Then the same design for US trademarks (USPTO office actions) and international Madrid filings. |
 
 ## Limits we state up front
 
-- **Weekly labels:** a crown needs several gazette weeks of evidence.
+- **Weekly labels:** a small lead needs several gazette weeks of evidence to win a crown.
 - **One office:** the first version covers Brazil only, because it is the only office we checked that publishes examiner citations openly and for free.
 - **Early revenue is modest:** sustainability in year one rests on emissions and the crowdloan.

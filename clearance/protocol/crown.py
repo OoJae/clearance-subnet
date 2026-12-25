@@ -25,13 +25,14 @@ Everything is exact and platform-independent:
   * weighted sums use int64 matrix products (no floating point, no BLAS);
   * the comparison with THETA uses a pinned rational and Python integers;
   * the boundary counts ALLOWED_BELOW are pinned integers (tests check them against math.erfc).
-Simulated on two years of replay data (research/audit): 0 false crowns in 960 null trials.
+Simulated on two years of replay data (audit/crown_sim.py): 0 false crowns in 960 null trials.
 """
 from __future__ import annotations
 
 import hashlib
 import math
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
 
@@ -42,6 +43,7 @@ C_OBF = 2.05                   # boundary constant
 THETA_NUM, THETA_DEN = 1_030_454_534, 1_000_000_000   # e^0.03 = 1.0304545339..., rounded up
 TOP_AGENTS = 20
 TOP_APPLICANTS = 20
+ROWS = 100                     # replicates in memory at a time: all 2000 of a long test would take gigabytes
 
 
 def allowed_below(K: int, k: int, b: int = B, c: float = C_OBF) -> int:
@@ -69,14 +71,21 @@ def seed_from(drand_randomness_hex: str, look_id: str) -> int:
     return int.from_bytes(h, "big")
 
 
+def weight_rows(n_clusters: int, seed: int, b: int = B) -> Iterator[np.ndarray]:
+    """The rows of bootstrap_weights, ROWS at a time."""
+    bg = np.random.PCG64(seed)
+    for done in range(0, b, ROWS):
+        rows = min(ROWS, b - done)
+        raw = bg.random_raw(rows * n_clusters).astype(np.uint64)
+        idx = (raw % np.uint64(n_clusters)).astype(np.int64)
+        flat = idx + np.repeat(np.arange(rows, dtype=np.int64) * n_clusters, n_clusters)
+        yield np.bincount(flat, minlength=rows * n_clusters).astype(np.int64).reshape(rows, n_clusters)
+
+
 def bootstrap_weights(n_clusters: int, seed: int, b: int = B) -> np.ndarray:
     """(b, n_clusters) int64 multinomial counts: each replicate draws n_clusters clusters with
     replacement. Deterministic: PCG64 raw stream, modulo mapping."""
-    bg = np.random.PCG64(seed)
-    raw = bg.random_raw(b * n_clusters).astype(np.uint64)
-    idx = (raw % np.uint64(n_clusters)).astype(np.int64)
-    flat = idx + np.repeat(np.arange(b, dtype=np.int64) * n_clusters, n_clusters)
-    return np.bincount(flat, minlength=b * n_clusters).astype(np.int64).reshape(b, n_clusters)
+    return np.concatenate(list(weight_rows(n_clusters, seed, b)))
 
 
 def groups(items: list[Item]) -> list[tuple[str, str]]:
@@ -120,22 +129,24 @@ def look(items: list[Item], K: int, k: int, drand_randomness_hex: str, look_id: 
     if not items:
         return LookResult(False, ("all", ""), B, allowed, None)
     clus, n_c = _cluster_keys(items)
-    W = bootstrap_weights(n_c, seed_from(drand_randomness_hex, look_id))
     eH = np.array([i.e_head for i in items], dtype=np.int64)
     eC = np.array([i.e_chal for i in items], dtype=np.int64)
-    passed, worst, kept = True, None, []
-    for kind, val in (groups(items) if robust else [("all", "")]):
+    G = groups(items) if robust else [("all", "")]
+    sums = []                      # per group: each cluster's error for the head, and for the challenger
+    for kind, val in G:
         keep = _keep_mask(items, kind, val)
-        sH = np.bincount(clus[keep], weights=eH[keep], minlength=n_c)
-        sC = np.bincount(clus[keep], weights=eC[keep], minlength=n_c)
         # cluster sums are integers far below 2^53, so the float64 bincount is exact; convert back
-        sH, sC = sH.astype(np.int64), sC.astype(np.int64)
-        pairs = list(zip((W @ sH).tolist(), (W @ sC).tolist()))
+        sums.append([np.bincount(clus[keep], weights=e[keep], minlength=n_c).astype(np.int64) for e in (eH, eC)])
+    kept = [[] for _ in G]         # per group: the two totals of every replicate
+    for W in weight_rows(n_c, seed_from(drand_randomness_hex, look_id)):
+        for (sH, sC), pairs in zip(sums, kept):
+            pairs.extend(zip((W @ sH).tolist(), (W @ sC).tolist()))
+    passed, worst = True, None
+    for group, pairs in zip(G, kept):
         below = sum(1 for h, c in pairs if (h == 0 and c == 0) or h * THETA_DEN < c * THETA_NUM)
         passed = passed and below <= allowed
         if worst is None or below > worst[1]:
-            worst = ((kind, val), below)
-        kept.append(pairs)
+            worst = (group, below)
     d_min = None
     if passed:
         for pairs in kept:

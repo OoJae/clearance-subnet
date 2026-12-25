@@ -6,13 +6,13 @@ Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions a
 
 Clearance turns this into an exam that nobody in the subnet can see in advance:
 
-1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. Only a hash of the table's Merkle root and the miner's own hotkey goes on chain, so a copied seal is worthless to anyone else.
-2. **Draw.** When INPI decides an application, a public random beacon (drand) picks which of the last 12 weekly tables is scored for it. A miner can't keep only its latest table good.
-3. **Reveal.** The miner reveals that one row with its Merkle proof. Rows for undecided applications are never revealed, so there is nothing to copy.
-4. **Score.** e = (p − y)² + y × (1 − AP@10), in exact integers. Both parts are proper scoring rules, so honest forecasting is the best strategy.
-5. **Crown.** A challenger takes the crown only if its total error beats the current head's by at least 3%. That margin must still hold after removing any single trademark agent, any single applicant or any goods class. Credit decays with a 2-week half-life.
+1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. The forecasts stay off the chain: it gets a hash of the table's Merkle root and the miner's own hotkey, so a copied seal is worthless to anyone else.
+2. **Draw.** When INPI decides an application, a public random beacon (drand) picks which of the last 12 weekly tables is scored for it. So a miner must keep every weekly table good, not only the latest one.
+3. **Reveal.** The miner reveals that one row with its Merkle proof. Rows for undecided applications are not revealed, so a copier learns almost nothing it can use.
+4. **Score.** e = (p − y)² + y × (1 − AP@10), in exact integers. Here p is the forecast probability, and y is 1 for a conflict and 0 otherwise. AP@10 is 1 when the cited marks head the list, and 0 when none of them is on it. An honest probability and the best ranking give the lowest expected error.
+5. **Crown.** A challenger takes the crown only if its total error is at least 3% lower than that of the current leader, called the head. That margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, or any one goods class. The credit for a crown halves every two weeks.
 
-No miner code runs on the validator. No one in the subnet writes or holds the answer key: government examiners write it after the forecasts are sealed. Every weight can be recomputed from public files and the chain.
+No miner code runs on the validator. No one in the subnet writes or holds the answer key: government examiners make the decisions, and the gazette publishes them only after the forecasts are sealed. Every weight can be recomputed from public files and the chain ([what that proves, and what it does not](docs/TESTNET.md#7-check-the-validator)).
 
 **Live on Bittensor testnet as NetUID 756** (registered 22 December 2026). The reveals are published at [OoJae/clearance-reveals](https://github.com/OoJae/clearance-reveals).
 
@@ -24,11 +24,11 @@ Everything below comes from INPI's public files. The full audit is in [docs/AUDI
 |---|---|
 | Conflict refusals parsed with their cited marks (105 weeks) | 99.996% |
 | Hand audit of parsed labels | 175 of 175 correct |
-| Pending queue rebuilt from the gazette covers later decisions | 99.97% |
-| INPI's case database shows a decision before the gazette | never: 0 of 148, with a positive control |
-| Labels caused by a public opposition | 10.2%, flagged and excluded |
+| Later decisions that were on our rebuilt list of waiting applications | 99.97% |
+| INPI's case database shows a decision before the gazette | never: 0 of 148 the day before, all 148 after publication |
+| Conflict refusals with an opposition filed before them | 10.2%, flagged and excluded |
 | Two-year replay: CPU model vs exact-name baseline | 21.2% vs 2.6% of error removed |
-| False crowns in 960 simulated null trials | 0 |
+| Crowns won by luck in 960 simulated tests between equally good miners | 0 |
 
 ### Full-protocol replay
 
@@ -39,6 +39,8 @@ Everything below comes from INPI's public files. The full audit is in [docs/AUDI
 - beacon-drawn weeks;
 - reveals, proof checks and gates;
 - the crown test and the u16 weights.
+
+Each week scores a random sample of 250 decisions, 26,000 in all.
 
 | Miner | What it does | Result |
 |---|---|---|
@@ -51,24 +53,32 @@ Everything below comes from INPI's public files. The full audit is in [docs/AUDI
 | Withholder | R1, but hides the reveals it got wrong | 4,994 hidden reveals scored as worst case; never crowned |
 | Late sealer | R1's tables, committed after the deadline | Every item fails the precedence gate |
 | Wrong queue | R1's tables over a queue missing 1% | Every item fails the queue gate |
-| Always "no conflict" / climatology | Trivial answers | Never crowned |
+| Always "no conflict" / the average rate | The same answer for every application | Never crowned |
 
-The replay takes 14 minutes on a laptop. Full results: [`docs/audit_results/protocol_replay_ledger.md`](docs/audit_results/protocol_replay_ledger.md).
+A look is one weekly crown test. D is the lead that the test accepts as proven: it must be at least 0.03, about 3%. The replay takes 14 minutes on a laptop. Full results: [`docs/audit_results/protocol_replay_ledger.md`](docs/audit_results/protocol_replay_ledger.md).
 
 ## Mine or check
 
 - **Mine:** [docs/MINER.md](docs/MINER.md) goes from a 112 MB download to a backtested forecaster in about half an hour.
-- **Check the validator:** one command downloads a few megabytes and recomputes every score, the crown and the weights. It needs only numpy, pandas and pyarrow:
+- **Check the validator:** one command downloads about 8 MB of results and recomputes every score, the crown and the weights. The first run also fetches Python and three packages, about 100 MB. Run it from a copy of this repository, on a Mac or a Linux computer with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
-python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/rehearsal-2919
+git clone https://github.com/OoJae/clearance-subnet && cd clearance-subnet
+uv run --isolated --no-project --python 3.12 --with numpy --with pandas --with pyarrow \
+    python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/rehearsal-2919
 ```
+
+uv brings its own Python. Without uv, any Python 3.12 with numpy, pandas and pyarrow runs the same `python -m clearance.verify` line. The last line printed must say `"problems": 0`. If it says `"stopped"`, there is no result yet, and it gives the reason. Until the first live issue is scored on 2 January 2027, this checks our last rehearsal, on a private chain. After that, put `verify` in place of `rehearsal-2919` to check the live validator.
+
+A way to trick the scoring is as welcome as a better forecast: see [how to report one](docs/MINER.md#found-a-way-to-trick-the-scoring).
 
 ## Quickstart
 
+In the same folder. The first line installs everything, with bittensor, and the second runs the tests:
+
 ```bash
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev,miner]"
-.venv/bin/python -m pytest -q          # protocol and validator tests
+.venv/bin/python -m pytest -q
 ```
 
 The replay needs the parsed gazette tables and the audit predictions (see [docs/AUDIT.md](docs/AUDIT.md), "Reproduce"):
@@ -90,35 +100,38 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/protocol/weights.py`](clearance/protocol/weights.py) | Crown credit to a u16 weight vector |
 | [`clearance/rpi/`](clearance/rpi/) | Hash-pinned gazette parser (the audited one), labels, canonical queue Q_w |
 | [`clearance/archive.py`](clearance/archive.py) | Live gazette archive: fetch each new weekly issue, pin its SHA-256, rebuild the tables |
+| [`clearance/download.py`](clearance/download.py) | One download with a time limit and a size limit, safe for the addresses that miners choose |
 | [`clearance/miner/table.py`](clearance/miner/table.py) | Seal, store and reveal a weekly table |
-| [`clearance/miner/run.py`](clearance/miner/run.py) | Reference miner: seal every Tuesday, reveal after every decision issue, publish |
+| [`clearance/miner/run.py`](clearance/miner/run.py) | Reference miner: seal every week, reveal after every decision issue, publish |
 | [`clearance/miner/forecast.py`](clearance/miner/forecast.py), [`forecast_r1.py`](clearance/miner/forecast_r1.py) | Base rate, R0 (exact name match, the owner's starting head) and R1 (retrieval plus a learned ranker) |
 | [`clearance/miner/publish.py`](clearance/miner/publish.py) | Commit and push reveals to a git mirror ([clearance-reveals](https://github.com/OoJae/clearance-reveals)) |
 | [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`) |
 | [`clearance/verify.py`](clearance/verify.py) | Recompute every archived score, crown and weight from the gazette, drand, the mirrors and the chain |
 | [`clearance/chain.py`](clearance/chain.py) | bittensor 11.3 adapter: channel commitments (16 rotating channels), weights, drand; dry-run by default |
-| [`clearance/bundle.py`](clearance/bundle.py) | A 1.5 MB archive without names, enough to check a validator on any machine |
+| [`clearance/bundle.py`](clearance/bundle.py) | A small archive without names, enough to check a validator on any machine: 1.5 MB, plus the leaders' proven forecasts |
 | [`clearance/starter.py`](clearance/starter.py), [`examples/`](examples/) | Starter pack and an example forecaster for new miners ([guide](docs/MINER.md)) |
 | [`clearance/attacks.py`](clearance/attacks.py) | Live attack miners: copy the leader, seal late, always "no conflict" |
 | [`clearance/report.py`](clearance/report.py) | Results page in Portuguese and English, and the attack ledger |
 | [`clearance/sim.py`](clearance/sim.py) | Historical replay of the full protocol with reference and attack miners |
 | [`scripts/localnet_rehearsal.py`](scripts/localnet_rehearsal.py) | Full weekly cycle on a private subtensor chain (runtime 600) with dev keys |
 | [`scripts/attack_rehearsal.py`](scripts/attack_rehearsal.py) | The three attack miners against the reference miners on a private chain |
-| [`docs/TESTNET.md`](docs/TESTNET.md) | Testnet runbook: wallet, subnet, archive, mirror, the three processes, verification |
+| [`docs/TESTNET.md`](docs/TESTNET.md) | Testnet runbook: wallet, subnet, archive, mirror, the processes, verification |
 
 ## Design decisions
 
 - **The rules for writing a table:**
-  - The table must cover the canonical queue: every published, undecided, non-terminal national word or mixed mark application. A table built on any other list fails the queue gate.
-  - Positions are fixed, so a miner cannot grind several answers for one application.
-- **Sealing deadline:** Saturday 03:00 UTC, before INPI's weekly open-data dump. The audit found that dump leaks no outcomes, but it hints at timing for 0.3% of decisions.
+  - The table must cover the canonical queue, the common list of waiting applications: every published word mark, or mixed mark (words and an image), filed directly in Brazil and not yet decided or closed. A table built on any other list fails the queue gate.
+  - Each application has one fixed place in the table, so a miner cannot enter several answers for it and use the best one.
+- **Sealing deadline:** Saturday 03:00 UTC, before INPI's weekly open-data dump. The audit found that this file does not show any outcome early. For 0.3% of decisions it shows that one is near.
 - **Withholding:** a missing, late or unverifiable row scores the worst possible error for its outcome, so withholding never helps.
+- **Joining, pausing and leaving:** the leader and a challenger are compared only on the weeks since both had joined. For the leader, a missed week counts as the worst case. So does, for everybody, a week that the validator has already counted as sealed in time and that is then sealed again. For a challenger, a missed week counts as the worst case until its next seal is scored. From that seal on it starts again, as if it were new. A challenger that is no longer registered leaves the test. When the leader is no longer registered, the owner's baseline takes its place.
+- **Several winners in one week:** the crown goes to the one that sealed first, unless a later one passes the same test against that one too. All other tests go on, now against the new leader. A leader that hands the crown to a second hotkey of its own gains little: in our simulations that held up a miner at least 4% better by one week at most when the second hotkey had sealed for as long as the first, and by up to three weeks when it had started late. **Known limit:** a second hotkey that started late did keep out a miner only 3.5% better, for all 26 simulated weeks.
 - **Determinism:**
   - All arithmetic is integer, or 40-digit decimal through libmpdec.
   - The bootstrap uses PCG64's raw stream, seeded from SHA-256 of the drand randomness.
   - The look thresholds are pinned integers.
 
-  Any validator can reproduce any other's weights bit for bit.
+  Any validator can reproduce any other's weights bit for bit from the same files.
 - **Why not plain AP@10 with a "no conflict" token**, as first designed: in the replay, the best forecaster placed "no conflict" first on 100% of applications, so that rule never paid for predicting refusals.
 
 ## Status
@@ -127,7 +140,7 @@ The project proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
 
 **Working end to end on a private chain** (a local subtensor built from the testnet branch, runtime 600, with past gazette issues 2915 to 2919): miners seal full tables and commit them on chain, publish reveals after the drand beacon, and the validator checks every proof, scores, runs the crown test and sets weights.
 
-In the last rehearsal the owner's R0 baseline started as head and two miners challenged it:
+In the rehearsal of 19 December 2026, the owner's R0 baseline started as head and two miners challenged it:
 
 | Issue | Scored items | R0 (owner) | R1 | Base rate | Result |
 |---|---|---|---|---|---|
@@ -136,27 +149,30 @@ In the last rehearsal the owner's R0 baseline started as head and two miners cha
 
 Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.py) then recomputed the commitments, timing, scores, crown and weights from the gazette, drand, the reveals and the chain, with no mismatch. The deadlines were shifted, because the commitments were made after those issues had been published; each table was still fitted only on data up to its own week.
 
-**Live on testnet: NetUID 756**, registered and started on 22 December 2026 at block 8,715,782 ([runbook](docs/TESTNET.md)). Three processes run the weekly cycle:
-- UID 0: the owner's R0 baseline, the starting head. It is scored but never paid, and UID 0 is the burn UID.
+**Live on testnet: NetUID 756**, registered on 22 December 2026 at block 8,715,782 and started five blocks later ([runbook](docs/TESTNET.md)). Five miners are registered. So far all five belong to the subnet's owner:
+
+- UID 0: the owner's R0 baseline, the starting head. The validator signs with the same hotkey.
 - UID 1: the R1 challenger.
-- The validator, signing with the owner hotkey.
+- UIDs 2 to 4, since 23 December 2026: three attack miners. One copies another miner's seal, one seals after the deadline, and one always says "no conflict".
 
-Sealing starts with gazette issue 2920 (22 December 2026). The first scored issue is 2921 (29 December). Its reveals are due on 2 January 2027, and the first live weights follow.
+R0 is scored but never earns crown credit. From the first scored issue on, while no miner has earned any, all weight goes to UID 0, the burn UID. The owner's account does earn the owner's and the validator's share of emissions, which on testnet has no money value.
 
-**Attack rehearsal.** On a private chain, three attack miners ran against the reference miners for gazette issue 2919, with real tables and a real deadline:
+Sealing started with gazette issue 2920 (22 December 2026). The first scored issue is 2921 (29 December). Its reveals are due on 2 January 2027, and the first live weights follow.
+
+**Attack rehearsal.** On a private chain, three attack miners ran against the reference miners for gazette issue 2919, with real tables and a deadline moved to the day of the rehearsal:
 
 | Miner | Error | What happened | Weight |
 |---|---|---|---|
 | **R1** | **0.330** | Crowned | 100% |
-| R0 (owner) | 0.373 | Baseline, never paid | 0% |
+| R0 (owner) | 0.373 | Baseline, never earns crown credit | 0% |
 | Always "no conflict" | 0.458 | Valid, but never beats the leader | 0% |
 | Copier (repeats R1's seal) | 1.229 | Proofs fail under its own hotkey | 0% |
 | Late sealer (knows every answer) | 1.229 | Sealed after the deadline | 0% |
 
-Building the copier exposed a real hole. In the first version a seal was the bare Merkle root, so a copier could repeat the leader's seal and let the leader's own reveals answer for it. Seals are now bound to the hotkey. Week 2920 was sealed before that change; for that one week, only the earliest commitment of a root counts.
+Building the copier exposed a real hole. In the first version a seal was the bare Merkle root, so a copier could repeat the leader's seal and let the leader's own reveals answer for it. Seals are now bound to the hotkey. Two tables of week 2920 were sealed before that change, by UIDs 0 and 1. The code names both, each with its hotkey. Under any other hotkey a copy of them is void, in the old format or the new one.
 
-**Next:** gazette issues 2921 (scored 2 January 2027) and 2922 (scored 9 January), each checked with `clearance.verify` against the testnet archive.
+**Next:** three gazette issues are scored live before the hackathon closes on 19 January 2027 at 15:59 UTC: 2921 (scored 2 January), 2922 (9 January) and 2923 (16 January). Each will be checked with `clearance.verify` against the testnet archive.
 
 ## Data and licence
 
-INPI publishes the gazette (RPI) and its open-data files free of charge. The subnet publishes hashes, process numbers, scores and, in the starter pack, mark names and goods classes. It does not publish applicants, agents or goods descriptions. Code licence: MIT, see [LICENSE](LICENSE).
+INPI publishes the gazette (RPI) and its open-data files free of charge. The subnet publishes hashes, process numbers, revealed forecasts and scores. The starter pack and the results page also show mark names and goods classes, and the audit's hand-checked sample shows mark names. The files for checking the validator hold each outcome with the marks that were cited, one goods class, and codes in place of the agent and the applicant: they show which applications share one, but not its name. The subnet does not publish applicants, agents or goods descriptions. Code licence: MIT, see [LICENSE](LICENSE).

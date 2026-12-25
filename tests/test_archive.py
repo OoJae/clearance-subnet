@@ -1,7 +1,10 @@
 """Adding a gazette issue: crash safety of archive.update, and nothing sealed from half-built tables."""
+import importlib.util
 import io
 import json
 import os
+import subprocess
+import sys
 import types
 import zipfile
 
@@ -13,6 +16,8 @@ from clearance import archive
 from clearance.miner import run as miner_run
 from clearance.miner.forecast import R0Forecaster
 from clearance.rpi import items as items_mod
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 
 def _zip_bytes(n):
@@ -73,6 +78,35 @@ def test_miner_does_not_seal_while_a_rebuild_is_pending(arch, monkeypatch):
     m.seal = lambda w: pytest.fail("sealed from incomplete tables")
     m.poll()
     assert log == ["archive_update_failed", "archive_incomplete"]
+
+
+def test_the_open_register_is_optional_in_a_new_archive(tmp_path, monkeypatch, capsys):
+    spec = importlib.util.spec_from_file_location("bootstrap", os.path.join(ROOT, "scripts", "bootstrap_archive.py"))
+    boot = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(boot)
+    src, dest = tmp_path / "rpi", tmp_path / "live"
+    for d in ("zip", "parsed", "tables_full"):
+        (src / d).mkdir(parents=True)
+    pd.DataFrame({"n": [100, 101], "zip_sha256": ["a" * 64, "b" * 64]}).to_parquet(src / "tables_full" / "issues.parquet")
+    for f in ("events", "marks", "items"):
+        (src / "tables_full" / f"{f}.parquet").write_text(f)
+    monkeypatch.setattr(sys, "argv", ["bootstrap", str(src), str(dest)])
+    boot.main()
+    assert json.loads(capsys.readouterr().out)["last_issue"] == 101
+    assert sorted(os.listdir(dest / "tables")) == ["events.parquet", "issues.parquet", "items.parquet", "marks.parquet"]
+    (src / "tables_full" / "open_register.parquet").write_text("open")
+    boot.main()                                               # it is linked in once it is there
+    assert (dest / "tables" / "open_register.parquet").read_text() == "open"
+    os.remove(src / "tables_full" / "marks.parquet")
+    os.remove(dest / "tables" / "marks.parquet")
+    with pytest.raises(FileNotFoundError):                    # the others are needed
+        boot.main()
+
+
+def test_checking_a_validator_needs_no_file_locks():
+    """Windows has no fcntl, and clearance.verify writes to nobody's archive."""
+    code = "import sys; sys.modules['fcntl'] = None; import clearance.report, clearance.verify"
+    subprocess.run([sys.executable, "-c", code], cwd=ROOT, check=True)
 
 
 def test_r0_register_follows_the_archive_files(tmp_path, monkeypatch):

@@ -9,6 +9,9 @@ and peak memory are measured alone and nothing leaks between forecasters.
            [--forecasters base,r0,r1,my_file.py:MyClass] [--out DIR] [--r1-train-asof draw|prev] [--r1-no-open-register]
     python -I scripts/backtest_forecaster.py --tables DATA/tables_full --head-coverage 2830:2906:3
 
+The tables of a starter pack do as well (docs/MINER.md), except for r1: it reads two columns that a pack leaves out,
+the agent and the filing date. The default is base,r0.
+
 --head-coverage only measures the R1 head rule (share of the eligible items decided in w+1..w+12 that fall in
 the head) over a range of weeks, without fitting anything.
 
@@ -19,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import multiprocessing as mp
 import os
 import re
 import resource
@@ -28,7 +30,10 @@ import time
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
+from clearance.miner.run import R1_NEEDS, fit_facts, in_child, make_forecaster
+from clearance.miner.table import fast_leaves
 from clearance.protocol.leaf import Leaf
 from clearance.protocol.score import MICRO, ap_micro, e_micro
 from clearance.rpi.queue import QueueIndex, load_items
@@ -48,8 +53,7 @@ def make(name: str, opts: dict):
         return R1Forecaster(open_register=None if opts.get("no_open") else "auto",
                             train_asof=opts.get("train_asof", "draw"), cache_dir=opts.get("cache_dir"),
                             verbose=True)
-    from clearance.miner.run import make_forecaster          # "path/to/file.py:ClassName"
-    return make_forecaster(name)
+    return make_forecaster(name)          # "path/to/file.py:ClassName"
 
 
 def _peak_rss_bytes() -> int:
@@ -82,12 +86,12 @@ def run_one(args):
     t0 = time.time()
     default_p, ov = f.forecast(queue)
     t_fc = time.time() - t0
+    fast_leaves(queue, default_p, ov)                 # stops here, with the reason, if the miner could not seal this
     leaves = {int(pid): (ov[pid].p_conflict, ov[pid].earlier) for pid in scored if pid in ov}
     return {"name": getattr(f, "name", name), "default_p": int(default_p), "n_overrides": len(ov),
             "leaves": leaves, "fit_s": round(t_fit, 1), "forecast_s": round(t_fc, 1),
             "peak_rss_gb": round(_peak_rss_bytes() / 1e9, 2),
-            "peak_footprint_gb": round((_peak_footprint_bytes() or 0) / 1e9, 2), "stats": getattr(f, "stats", None)
-            or getattr(f, "fit_stats", None)}
+            "peak_footprint_gb": round((_peak_footprint_bytes() or 0) / 1e9, 2), "stats": fit_facts(f)}
 
 
 def scored_set(items: pd.DataFrame, q: np.ndarray, week: int) -> pd.DataFrame:
@@ -163,7 +167,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", required=True)
     ap.add_argument("--week", type=int, action="append")
-    ap.add_argument("--forecasters", default="base,r0,r1")
+    ap.add_argument("--forecasters", default="base,r0", help='any of base, r0, none, r1 (full archive only) and '
+                    '"path/to/file.py:ClassName", separated by commas')
     ap.add_argument("--out", default=None, help="write summary.json and per-item scores here")
     ap.add_argument("--r1-train-asof", default="draw", choices=["draw", "prev"])
     ap.add_argument("--r1-no-open-register", action="store_true")
@@ -175,21 +180,26 @@ def main():
         return
     if not a.week:
         ap.error("--week is required")
+    names = [x.strip() for x in a.forecasters.split(",") if x.strip()]
+    if "r1" in names:
+        from clearance.miner.forecast_r1 import _ITEM_COLS
+        if not set(_ITEM_COLS) <= set(pq.read_schema(os.path.join(a.tables, "items.parquet")).names):
+            sys.exit(f"{R1_NEEDS}. Take r1 out of --forecasters to run the others.")
     opts = {"no_open": a.r1_no_open_register, "train_asof": a.r1_train_asof, "cache_dir": a.cache_dir}
     items = load_items(a.tables, ["p", "pub_n", "merit_n", "arch_n", "madri", "ap", "label_kind", "label", "eligible"])
     qi = QueueIndex(items)
-    names = [x.strip() for x in a.forecasters.split(",") if x.strip()]
-    ctx = mp.get_context("spawn")
     summary = {}
     for w in a.week:
         q = qi.queue(w)
         d = scored_set(items, q, w)
         print(f"week {w}: |Q_w| = {len(q):,}; eligible items decided in {w+1}..{w+H} and in Q_w: {len(d):,} "
               f"(conflict rate {d.y.mean():.3f})", flush=True)
+        if d.empty:
+            print(f"these tables hold no decision after week {w}: choose an earlier week", flush=True)
+            continue
         per = {}
         for name in names:
-            with ctx.Pool(1, maxtasksperchild=1) as pool:
-                res = pool.apply(run_one, ((name, a.tables, w, q, d.pid.tolist(), opts),))
+            res = in_child(run_one, (name, a.tables, w, q, d.pid.tolist(), opts))
             S = score(d, res)
             per[name] = S
             s = summarise(S)
@@ -208,6 +218,9 @@ def main():
         cols = [c for c in ["name", "n", "e_mean", "brier", "ap10_on_conflicts", "auc_p", "coverage", "default_p",
                             "n_overrides", "fit_s", "forecast_s", "peak_rss_gb", "peak_footprint_gb"] if c in tab]
         print(tab[cols].to_string(), flush=True)
+        by = pd.DataFrame({n: per[n].groupby("merit_n").e.mean() for n in per}).rename_axis("issue")
+        by.insert(0, "n", S.groupby("merit_n").size())
+        print("e_mean by issue of the decision:\n" + by.round(4).to_string(), flush=True)
         for k, v in summary[str(w)].items():
             if k.startswith("r1_minus_"):
                 print(f"{k}: {v}", flush=True)

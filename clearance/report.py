@@ -9,6 +9,12 @@ A name may differ by language: {"name": {"pt": "Copiador", "en": "Copier"}, "kin
 Every number is recomputed from the archive, the gazette labels and the head's published reveals; nothing is
 typed in by hand. The ten riskiest forecasts are always shown, right or wrong. --data adds the marks' names to
 them. A rehearsal (shifted deadlines) labels itself as one.
+
+The head's forecasts come from the bundle's copy, or from its mirror if that still serves the very file that was
+scored. Otherwise the page leaves them out and says so: a head could choose what we show by thinning its file.
+
+A miner's error is its average from its first on-time week on. Archives without that number show the average over
+every decision, which counts the weeks before a miner joined as the worst case.
 """
 from __future__ import annotations
 
@@ -18,15 +24,16 @@ import json
 import os
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
 
 from .archive import deadline_ts
-from .protocol.horizon import beacon_time_for_issue, scored_week
-from .protocol.leaf import Leaf
-from .rpi.queue import load_items, scored_items
-from .validator.run import fetch_reveals_status
-from .verify import load_archive
+from .protocol.horizon import beacon_time_for_issue
+from .rpi.queue import QueueIndex, load_items, scored_items
+from .validator.run import read_miner
+from .validator.scoring import miner_result, score_issue
+from .verify import archived_miner, changed, kept_copy, load_archive, missed, rehearsal_shift
 
 BANDS = [(0, 100), (100, 200), (200, 300), (300, 400), (400, 1001)]
 ATTACKS = ("copy", "late", "none")
@@ -40,15 +47,17 @@ T = {
         "sub0": "{conf} desses pedidos foram recusados ou suspensos por marca anterior.",
         "cal": "O risco previsto se confirma?", "cal_p": "Pedidos agrupados pelo risco que o melhor modelo selou para cada um. Se o modelo é honesto, as duas porcentagens ficam próximas.",
         "cal_h": ["Risco selado", "Pedidos", "Previsão média", "Recusados ou suspensos"], "to": "{a} a {b}%", "over": "{a}% ou mais",
+        "gone": "O arquivo com as previsões do líder não está mais disponível como foi avaliado. Por isso esta página não mostra essas previsões.",
         "top": "Os dez pedidos de maior risco", "top_p": "Sempre os dez maiores riscos da semana, acertando ou errando.",
         "top_h": ["Pedido", "Risco selado", "Decisão", "Marca citada estava na lista?"],
         "dec": {"xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "other": "Sem conflito apontado"},
         "rank": "Sim, em {r}º lugar", "norank": "Não", "na": "Não se aplica", "class": "classe",
         "min": "Quem participou", "min_p": "Erro médio por decisão: quanto menor, melhor. Previsão inválida recebe o pior erro possível.",
-        "min_h": ["Participante", "Erro médio", "Situação", "Peso"],
+        "min_h": ["Participante", "Erro médio", "Situação", "Peso"], "since": "{n} decisões, desde a semana {w}",
+        "since_p": "As semanas antes do primeiro selo no prazo não contam. Quem perde uma semana recomeça no selo seguinte, exceto o líder.",
         "att": "Tentativas de fraude", "att_p": "Estes participantes são nossos. Eles atacam de propósito, para mostrar em público o que as regras barram.",
         "att_h": ["Ataque", "O que barrou", "Peso recebido"],
-        "kind": {"owner": "Referência do dono: nome idêntico na mesma classe. Nunca é paga.", "r1": "Modelo de referência: busca por semelhança e classificação treinada.",
+        "kind": {"owner": "Referência do dono: nome idêntico na mesma classe. Não recebe peso de mineração.", "r1": "Modelo de referência: busca por semelhança e classificação treinada.",
                  "copy": "Copia o selo do líder minutos depois de ele aparecer.", "late": "Espera a RPI e só então sela a resposta perfeita.",
                  "none": "Diz sempre “sem conflito”.", "idle": "Registrado, mas não selou nada.", "miner": "Participante independente."},
         "gate": {"ok": "Previsões válidas", "G1_late": "Selado depois do prazo", "G2_queue": "Lista de pedidos errada", "G3_proof": "A prova não confere para esta chave",
@@ -58,7 +67,7 @@ T = {
         "when": "Linha do tempo", "when_h": ["Etapa", "Quando (UTC)"], "seal": "Previsões da semana {w} seladas pelo líder, no bloco {b}", "dl": "Prazo final para selar a semana {w}",
         "pub": "RPI {n} publicada com as decisões", "beacon": "Sorteio público (drand, rodada {r}) escolhe a semana avaliada", "score": "Fim do prazo para revelar; cálculo das notas",
         "shifted": "prazo deslocado no ensaio", "hist": "Semana a semana", "hist_h": ["RPI", "Decisões", "Melhor modelo", "Nome idêntico"],
-        "check": "Confira você mesmo", "check_p": "O comando abaixo baixa os arquivos públicos, refaz todas as notas e compara com o que foi registrado na rede.",
+        "check": "Confira você mesmo", "check_p": "O comando abaixo baixa os arquivos públicos, refaz todas as notas e os pesos e compara com os resultados que o validador publicou.",
         "foot": "Feito somente com dados públicos do INPI, sem vínculo com o INPI. As previsões são estatísticas e não substituem a análise de um profissional.",
         "num": lambda x, k=0: f"{x:,.{k}f}".replace(",", "\0").replace(".", ",").replace("\0", "."), "date": lambda d: d.strftime("%d/%m/%Y"),
     },
@@ -71,15 +80,17 @@ T = {
         "sub0": "{conf} of these applications were refused or suspended over an earlier mark.",
         "cal": "Does the forecast risk come true?", "cal_p": "Applications grouped by the risk the best model sealed for each. If the model is honest, the two percentages stay close.",
         "cal_h": ["Sealed risk", "Applications", "Average forecast", "Refused or suspended"], "to": "{a} to {b}%", "over": "{a}% or more",
+        "gone": "The file with the leader's forecasts is no longer available as it was scored, so this page does not show those forecasts.",
         "top": "The ten riskiest applications", "top_p": "Always the ten highest risks of the week, right or wrong.",
         "top_h": ["Application", "Sealed risk", "Decision", "Was the cited mark on the list?"],
         "dec": {"xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "other": "No conflict found"},
         "rank": "Yes, ranked {r}", "norank": "No", "na": "Does not apply", "class": "class",
         "min": "Who took part", "min_p": "Average error per decision: lower is better. An invalid forecast gets the worst possible error.",
-        "min_h": ["Miner", "Average error", "Status", "Weight"],
+        "min_h": ["Miner", "Average error", "Status", "Weight"], "since": "{n} decisions, since week {w}",
+        "since_p": "Weeks before a miner's first on-time seal do not count. A miner that misses a week starts again at its next seal, except the leader.",
         "att": "Attacks", "att_p": "These miners are ours. They attack on purpose, to show in public what the rules stop.",
         "att_h": ["Attack", "What stopped it", "Weight received"],
-        "kind": {"owner": "The owner's baseline: exact name in the same class. Never paid.", "r1": "Reference model: similarity search and a trained ranker.",
+        "kind": {"owner": "The owner's baseline: exact name in the same class. It gets no miner weight.", "r1": "Reference model: similarity search and a trained ranker.",
                  "copy": "Copies the leader's seal minutes after it appears.", "late": "Waits for the gazette, then seals the perfect answer.",
                  "none": "Always says “no conflict”.", "idle": "Registered, but sealed nothing.", "miner": "Independent miner."},
         "gate": {"ok": "Valid forecasts", "G1_late": "Sealed after the deadline", "G2_queue": "Wrong list of applications", "G3_proof": "The proof does not match this key",
@@ -89,7 +100,7 @@ T = {
         "when": "Timeline", "when_h": ["Step", "When (UTC)"], "seal": "Week {w} forecasts sealed by the leader, in block {b}", "dl": "Deadline for sealing week {w}",
         "pub": "RPI {n} published with the decisions", "beacon": "Public draw (drand, round {r}) picks the week that is scored", "score": "Reveals due; scores computed",
         "shifted": "deadline shifted in the rehearsal", "hist": "Week by week", "hist_h": ["RPI", "Decisions", "Best model", "Exact name"],
-        "check": "Check it yourself", "check_p": "This command downloads the public files, recomputes every score and compares it with what was recorded on chain.",
+        "check": "Check it yourself", "check_p": "This command downloads the public files, recomputes every score and weight, and compares them with the results that the validator published.",
         "foot": "Built only from INPI's public data, with no link to INPI. Forecasts are statistical and do not replace professional advice.",
         "num": lambda x, k=0: f"{x:,.{k}f}", "date": lambda d: d.strftime("%-d %B %Y"),
     },
@@ -118,22 +129,38 @@ def when(ts: float) -> str:
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
-def facts(rec: dict, dates, items: pd.DataFrame, miners: dict, copies: dict[str, str], names: dict[str, str]) -> dict:
-    """Everything one issue's page says, language-free."""
-    n, head = int(rec["issue"]), rec["head"]
+def facts(rec: dict, dates, items: pd.DataFrame, qi: QueueIndex, miners: dict, copies: dict[str, str], names: dict[str, str],
+          url: str | None = None) -> dict:
+    """Everything one issue's page says, language-free. `url` is the bundle's address, for the reveals kept in it."""
+    n, head, of = int(rec["issue"]), rec["head"], rec["miners"].get(rec["head"], {})
     s = scored_items(items, n)
-    reveals = {}
-    for c in rec["commitments"].get(head, {}).values():
-        m = c[4]
-        src = next((v + m[len(k):] for k, v in copies.items() if m.startswith(k)), m)
-        reveals.update(fetch_reveals_status(src, n)[1])
+    base = next((hk for hk in rec["miners"] if miners.get(hk, {}).get("kind") == "owner"), None)
+    # The head and the baseline are compared on the same decisions. When the head joined late, that takes both files.
+    first = of.get("first_week") if of.get("items_since_first_week") != of.get("items") else None
+    read = {head, base} if first is not None else {head}
+    leaves = {}
+
+    def fetch(m, wanted: set) -> dict:
+        if m.hotkey not in read:
+            return {}
+        if records := kept_copy(url, m.hotkey, n, wanted)[1] if url else {}:
+            return records
+        shift = rehearsal_shift(rec)
+        records, now = read_miner(m, n, wanted, missed(rec, m.hotkey), public=not shift, copies=copies if shift else None, attempts=2)
+        return {} if changed(rec, m.hotkey, now) else records
+    res = score_issue(n, s, qi, rec["randomness"], [archived_miner(rec, hk) for hk in rec["commitments"]], genesis=int(rec["genesis_week"]),
+                      fetch=fetch, leaves=leaves)
+
+    def error(hk: str | None) -> float | None:
+        if hk is None or first is None:
+            return rec["miners"].get(hk, {}).get("mean_error")
+        r = miner_result(res, hk, first)          # only if its file is still the one that was scored
+        return r["mean_error_since_first_week"] if r["mean_error"] == rec["miners"][hk]["mean_error"] else None
     rows = []
     for r in s.itertuples():
-        w = scored_week(int(r.pid), n, int(r.pub_n), rec["randomness"], genesis=int(rec["genesis_week"]))
-        x = reveals.get((int(r.pid), w))
-        if x is None:
+        lf = leaves.get((head, int(r.pid)))
+        if lf is None:
             continue
-        lf = Leaf.from_bytes(bytes.fromhex(x["leaf"]))
         ranks = [i + 1 for i, e in enumerate(lf.earlier) if e in r.cited]
         rows.append({"pid": int(r.pid), "p": lf.p_conflict, "y": int(r.y), "kind": r.label_kind if r.y else "other",
                      "rank": ranks[0] if ranks else None, "nice": r.nice1, "name": names.get(r.p)})
@@ -150,18 +177,19 @@ def facts(rec: dict, dates, items: pd.DataFrame, miners: dict, copies: dict[str,
             weight[uid[int(u)]] = w / max(1, sum(rec["weights"]))
     ms = []
     for hk, m in rec["miners"].items():
-        who = miners.get(hk, {})
-        gates = Counter({k: v for k, v in m["gates"].items() if k != "no_week"})
-        ms.append({"hotkey": hk, "name": who.get("name", hk[:8]), "kind": who.get("kind", "miner"), "error": m["mean_error"],
+        who, joined = miners.get(hk, {}), m.get("mean_error_since_first_week") is not None
+        gates = Counter({k: v for k, v in m["gates_since_first_week" if joined else "gates"].items() if k != "no_week"})
+        ms.append({"hotkey": hk, "name": who.get("name", hk[:8]), "kind": who.get("kind", "miner"),
+                   "error": m["mean_error_since_first_week" if joined else "mean_error"],
+                   "since": (m["items_since_first_week"], m["first_week"]) if joined and m["items_since_first_week"] != m["items"] else None,
                    "gate": gates.most_common(1)[0][0] if gates else "no_week", "weight": weight[hk], "head": hk == head})
     ms.sort(key=lambda m: (m["error"] is None, m["error"], m["hotkey"]))
-    err = {m["hotkey"]: m["error"] for m in ms}
-    base = next((err[m["hotkey"]] for m in ms if m["kind"] == "owner"), None)
-    w = max((int(k) for k in rec["commitments"].get(head, {})), default=None)
-    block = rec["commitments"][head][str(w)][5] if w is not None else None
-    return {"n": n, "date": datetime.strptime(dates[n], "%Y-%m-%d"), "items": int(sum(v for k, v in rec["miners"][head]["gates"].items() if k != "no_week")),
-            "conflicts": float(s.y.mean()), "bands": bands, "top": d.sort_values(["p", "pid"], ascending=[False, True]).head(10).to_dict("records"),
-            "miners": ms, "head_error": err.get(head), "base_error": base, "rehearsal": bool(float(rec.get("deadline_shift_days", 0))),
+    m = archived_miner(rec, head)
+    w = max((w for w in m.commitments if m.on_time.get(w)), default=None)
+    block = m.commitments[w].block if w is not None else None
+    return {"n": n, "date": datetime.strptime(dates[n], "%Y-%m-%d"), "items": sum(x.gate_fail.get(head) != "no_week" for x in res),
+            "conflicts": float(s.y.mean()), "bands": bands, "gone": not bands and (of.get("gates") or {}).get("ok", 0) > 0, "top": d.sort_values(["p", "pid"], ascending=[False, True]).head(10).to_dict("records"),
+            "miners": ms, "head_error": error(head), "base_error": error(base), "rehearsal": bool(rehearsal_shift(rec)),
             "week": w, "block": block, "block_time": (rec.get("block_times") or {}).get(str(block)), "drand_round": rec["drand_round"],
             "deadline_w": deadline_ts(dates[w]) if w is not None else None, "beacon": beacon_time_for_issue(dates[n]), "due": deadline_ts(dates[n])}
 
@@ -180,6 +208,16 @@ def called(m: dict, lang: str) -> str:
     return m["name"][lang] if isinstance(m["name"], dict) else m["name"]
 
 
+def since(m: dict, t: dict) -> str:
+    """How many decisions a late starter's error covers, and from which week."""
+    return t["since"].format(n=t["num"](m["since"][0]), w=m["since"][1])
+
+
+def md(text: str) -> str:
+    """Any text as one Markdown table cell: whatever could be markup becomes a character reference."""
+    return "".join(c if c.isalnum() or c in " .,()-" or c > "\x7f" and c.isprintable() else f"&#{ord(c)};" for c in text)
+
+
 def status(m: dict, t: dict) -> str:
     if m["gate"] == "ok" and m["kind"] in ATTACKS and not m["weight"]:
         return t["beaten"]
@@ -195,6 +233,8 @@ def page(lang: str, F: list[dict], verify_url: str, netuid: int | None) -> str:
     gain = 1 - f["head_error"] / f["base_error"] if f["base_error"] and f["head_error"] is not None else 0
     out.append(f'<p class=big>{e(t["head"].format(n=f["n"], d=t["date"](f["date"]), items=num(f["items"])))}</p>'
                f'<p>{e(t["sub" if gain > 0 else "sub0"].format(gain=pct(gain), conf=pct(f["conflicts"], 1)))}</p>')
+    if f["gone"]:
+        out.append(f'<p class=note>{e(t["gone"])}</p>')
     if f["bands"]:
         out.append(f'<h2>{e(t["cal"])}</h2><p class=soft>{e(t["cal_p"])}</p>' + table(t["cal_h"], [
             [t["over"].format(a=b["a"]) if b["b"] >= 100 else t["to"].format(a=b["a"], b=b["b"]), num(b["n"]), pct(b["p"]),
@@ -204,16 +244,18 @@ def page(lang: str, F: list[dict], verify_url: str, netuid: int | None) -> str:
              pct(r["p"] / 1000), e(t["dec"][r["kind"]]),
              e(t["na"] if not r["y"] else t["norank"] if not r["rank"] or r["rank"] != r["rank"] else t["rank"].format(r=int(r["rank"])))] for r in f["top"]]))
     worst = max((m["error"] or 0 for m in f["miners"]), default=1) or 1
-    out.append(f'<h2>{e(t["min"])}</h2><p class=soft>{e(t["min_p"])}</p>' + table(t["min_h"], [
+    about = t["min_p"] + (" " + t["since_p"] if any(m["since"] for m in f["miners"]) else "")
+    out.append(f'<h2>{e(t["min"])}</h2><p class=soft>{e(about)}</p>' + table(t["min_h"], [
         [f'<strong>{e(called(m, lang))}</strong>{" (" + t["head_tag"] + ")" if m["head"] else ""}<small>{e(t["kind"].get(m["kind"], ""))}</small>',
-         bar((m["error"] or 0) / worst, num(m["error"], 3) if m["error"] is not None else ""), e(status(m, t)), pct(m["weight"])] for m in f["miners"]]))
+         bar((m["error"] or 0) / worst, num(m["error"], 3) if m["error"] is not None else "")
+         + (f'<small>{e(since(m, t))}</small>' if m["since"] else ""), e(status(m, t)), pct(m["weight"])] for m in f["miners"]]))
     att = [m for m in f["miners"] if m["kind"] in ATTACKS]
     if att:
         out.append(f'<h2>{e(t["att"])}</h2><p class=soft>{e(t["att_p"])}</p>' + table(t["att_h"], [
             [f'<strong>{e(called(m, lang))}</strong><small>{e(t["kind"][m["kind"]])}</small>', e(t["won"] if m["weight"] else status(m, t)), pct(m["weight"])] for m in att]))
     if len(F) > 1:
         out.append(f'<h2>{e(t["hist"])}</h2>' + table(t["hist_h"], [
-            [Num(x["n"]), num(x["items"]), num(x["head_error"], 3), num(x["base_error"], 3) if x["base_error"] is not None else ""] for x in reversed(F)]))
+            [Num(x["n"]), num(x["items"]), *(num(x[k], 3) if x[k] is not None else "" for k in ("head_error", "base_error"))] for x in reversed(F)]))
     if f["week"] is not None:
         sh = f' <small>{e(t["shifted"])}</small>' if f["rehearsal"] else ""
         steps = [(t["seal"].format(w=f["week"], b=f["block"]), when(f["block_time"]) if f["block_time"] else ""),
@@ -235,8 +277,8 @@ def ledger(F: list[dict]) -> str:
         out += [f"## RPI {f['n']}, {f['date']:%Y-%m-%d}{' (rehearsal on a private chain, shifted deadlines)' if f['rehearsal'] else ''}", "",
                 f"{f['items']:,} decisions scored. Error is the mean per decision; lower is better.", "",
                 "| Miner | What it does | Error | Outcome | Weight |", "|---|---|---|---|---|"]
-        out += [f"| {called(m, 'en')}{' (leader)' if m['head'] else ''} | {t['kind'].get(m['kind'], '')} | {m['error']:.3f} | {status(m, t)} (`{m['gate']}`) | {100 * m['weight']:.0f}% |"
-                for m in f["miners"] if m["error"] is not None] + [""]
+        out += [f"| {md(called(m, 'en'))}{' (leader)' if m['head'] else ''} | {t['kind'].get(m['kind'], '')} | {m['error']:.3f}{f' ({since(m, t)})' if m['since'] else ''} "
+                f"| {status(m, t)} (`{m['gate']}`) | {100 * m['weight']:.0f}% |" for m in f["miners"] if m["error"] is not None] + [""]
     return "\n".join(out)
 
 
@@ -250,8 +292,8 @@ def main():
     ap.add_argument("--netuid", type=int, default=None)
     a = ap.parse_args()
     meta = json.load(open(os.path.join(a.bundle, "bundle.json")))
-    root = "file://" + os.path.abspath(a.bundle)
-    copies = {k: f"{root}/{v}" for k, v in meta.get("mirror_copies", {}).items()}
+    url = Path(os.path.abspath(a.bundle)).as_uri()
+    copies = {k: f"{url}/{v}" for k, v in meta.get("mirror_copies", {}).items()}
     tables = os.path.join(a.bundle, "tables")
     dates = pd.read_parquet(os.path.join(tables, "issues.parquet")).set_index("n").date.astype(str).str[:10]
     recs, items, miners = load_archive(os.path.join(a.bundle, "archive")), load_items(tables), json.load(open(a.miners))
@@ -262,7 +304,8 @@ def main():
         last = int(recs[-1]["issue"])
         nm = pd.read_parquet(os.path.join(a.data, "tables", "items.parquet"), columns=["p", "name", "merit_n"], filters=[("merit_n", "==", last)])
         names = dict(zip(nm.p, nm.name))
-    F = [facts(r, dates, items, miners, copies, names if r is recs[-1] else {}) for r in recs]
+    qi = QueueIndex(items)
+    F = [facts(r, dates, items, qi, miners, copies, names if r is recs[-1] else {}, url) for r in recs]
     os.makedirs(a.out, exist_ok=True)
     for fn, body in (("index.html", page("pt", F, a.verify_url, a.netuid)), ("en.html", page("en", F, a.verify_url, a.netuid)), ("LEDGER.md", ledger(F))):
         with open(os.path.join(a.out, fn), "w", encoding="utf-8") as fh:

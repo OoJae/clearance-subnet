@@ -1,7 +1,7 @@
 """Which sealed table is scored for a decided item: one week drawn by a public random beacon.
 
 A miner seals one table per gazette week w, built on the RPI issue w and committed on chain before the
-Saturday after it (INPI's open-data dump comes out on Saturdays; see research/audit/AUDIT.md). When the
+Saturday after it (INPI's open-data dump comes out on Saturdays; see docs/AUDIT.md). When the
 item is decided in issue N, the week whose table is scored is drawn uniformly from
 
     [max(pub_issue, N - H_WEEKS), N - 1]

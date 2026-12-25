@@ -53,9 +53,12 @@ class Leaf:
         return self
 
     def to_bytes(self) -> bytes:
-        self.validate()
-        return _HEAD.pack(TAG, self.process, self.p_conflict, len(self.earlier)) + b"".join(
-            struct.pack(">I", e) for e in self.earlier)
+        try:
+            self.validate()
+            return _HEAD.pack(TAG, self.process, self.p_conflict, len(self.earlier)) + b"".join(
+                struct.pack(">I", e) for e in self.earlier)
+        except (TypeError, struct.error):
+            raise LeafError(f"process numbers and p_conflict must be whole numbers: {self}") from None
 
     @classmethod
     def from_bytes(cls, b: bytes) -> "Leaf":

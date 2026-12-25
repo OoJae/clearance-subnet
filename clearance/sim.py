@@ -6,7 +6,7 @@ draws each item's scored week from the beacon, collects the miners' reveals, and
 exactly as in production: queue and proof gates, exact integer errors, the crown test, the crown state
 machine and the u16 weight vector.
 
-Forecast content comes from the audit replay (research/audit/replay/predictions.parquet: 250 sampled
+Forecast content comes from the audit replay (docs/audit_results/predictions_public.parquet: 250 sampled
 decided items per week, R0 and R1 trained only on earlier years). Every other queue position gets the
 default leaf (training conflict rate, no earlier marks), and only the sampled items are scored.
 

@@ -10,19 +10,25 @@ also archive every commitment they observe, with its block, for the public verif
 Payload (UTF-8, at most 512 bytes):
     CLR2|<week>|<bound root hex>|<leaf count>|<queue hash hex>|<reveal mirror URL>
 The bound root is the table's Merkle root sealed to the miner's hotkey (merkle.bind_root), so repeating
-someone else's payload scores nothing. CLR1, the first format, carried the bare root; it counts only for
-the weeks in LEGACY_WEEKS.
+someone else's payload scores nothing. CLR1, the first format, carried the bare root. It counts only for
+the two tables in LEGACY_SEALS.
 
 All writes default to dry_run=True and return the intent instead of signing it.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 CHANNELS = 16
 MECHID = 0
 MAX_PAYLOAD = 512
-LEGACY_WEEKS = frozenset({2920})      # testnet genesis week, sealed before roots were bound to hotkeys
+# The two tables of the testnet's genesis week, which were sealed before roots were bound to hotkeys:
+# (week, root) -> the hotkey that sealed it first. No other bare seal counts.
+LEGACY_SEALS = {
+    (2920, bytes.fromhex("9c08b420d5fde3c62ea963c003077939cdd442bdda04d689d648b0d067742f83")): "5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc",
+    (2920, bytes.fromhex("26e1435480f13ad324b0e5399929d73b1e4cbff5c6830c02bab0cc904d7f91c3")): "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r"}
+PAYLOAD = re.compile(r"(CLR[12])\|([0-9]{1,10})\|([0-9a-fA-F]{64})\|([0-9]{1,10})\|([0-9a-fA-F]{64})\|(.*)", re.DOTALL)
 
 
 @dataclass(frozen=True)
@@ -88,16 +94,14 @@ def encode_payload(c: TableCommitment) -> str:
 
 
 def decode_payload(s: str, block: int | None = None) -> TableCommitment | None:
-    try:
-        tag, week, root, n, qh, mirror = s.split("|", 5)
-        if tag not in ("CLR1", "CLR2"):
-            return None
-        r, q = bytes.fromhex(root), bytes.fromhex(qh)
-        if len(r) != 32 or len(q) != 32:
-            return None
-        return TableCommitment(int(week), r, int(n), q, mirror, block, tag == "CLR2")
-    except (ValueError, AttributeError):
+    """The table a payload commits to, or None. A payload is whatever its miner put on chain, so anything but the
+    exact format is no commitment, and nothing in it can raise. Only the mirror is free text: clearance.download
+    copes with one that is no address."""
+    g = PAYLOAD.fullmatch(s) if isinstance(s, str) else None
+    if g is None:
         return None
+    tag, week, root, n, qh, mirror = g.groups()
+    return TableCommitment(int(week), bytes.fromhex(root), int(n), bytes.fromhex(qh), mirror, block, tag == "CLR2")
 
 
 def keychain_wallet(spec: str, path: str | None = None):
@@ -141,6 +145,9 @@ class Chain:
 
     # ---------------------------------------------------------------- validator side
     def read_table_commitment(self, hotkey: str, week: int, block: int | None = None) -> TableCommitment | None:
+        """None when the hotkey sealed nothing readable for that week. The SDK hands over any on-chain data, however
+        odd, as text, so an exception here is always about the chain or the connection to it: it must not be caught
+        and taken for a missing seal."""
         view = self.sub.at(block) if block is not None else self.sub
         cc = view.read("channel_commitment", netuid=self.netuid, mechid=MECHID, channel=channel_for(week),
                        hotkey_ss58=hotkey)
@@ -157,10 +164,17 @@ class Chain:
         ms = int(t)
         return ms // 1000 if ms > 10**11 else ms
 
+    def metagraph(self, block: int | None = None) -> dict:
+        """Who is registered, in uid order, and who owns the subnet: now, with the block that answers, or at a block."""
+        mg = (self.sub.at(block) if block is not None else self.sub).read("metagraph", netuid=self.netuid)
+        got = {k: mg.get(k) if isinstance(mg, dict) else getattr(mg, k, None)
+               for k in ("block", "hotkeys", "coldkeys", "owner_hotkey", "owner_coldkey")}
+        if not got["hotkeys"]:             # never true of a real subnet: its owner is always registered
+            raise RuntimeError(f"the chain lists no hotkey on subnet {self.netuid}")
+        return got
+
     def hotkeys(self) -> dict[str, int]:
-        mg = self.sub.read("metagraph", netuid=self.netuid)
-        hks = mg["hotkeys"] if isinstance(mg, dict) else mg.hotkeys
-        return {hk: uid for uid, hk in enumerate(hks)}
+        return {hk: uid for uid, hk in enumerate(self.metagraph()["hotkeys"])}
 
     def set_weights(self, wallet, uids: list[int], weights_u16: list[int]):
         """wallet: anything the SDK accepts (a Wallet, a "coldkey/hotkey" name, or a keyed dev wallet).

@@ -1,6 +1,6 @@
 """Per-item error, in exact integers (micro-units, 1e-6).
 
-Two-part rule (adopted after the data audit, research/audit/AUDIT.md):
+Two-part rule (adopted after the data audit, docs/AUDIT.md):
 
     e = (p - y)^2 + y * (1 - AP@10(earlier, L))
 

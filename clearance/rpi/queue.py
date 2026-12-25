@@ -4,7 +4,7 @@
 Q_w: ascending process numbers of every national (non-Madrid) word or mixed mark application that, as of
 gazette issue w, has been published for opposition (IPAS009) and has neither a first merit decision nor a
 terminal act (archiving, withdrawal). There is no age cap: the audit measured 99.97% coverage of later
-decisions this way (research/audit/AUDIT.md).
+decisions this way (docs/AUDIT.md).
 
 Every validator derives Q_w from the same public archive with the same pinned code, and miners must
 commit |Q_w| and the queue hash with their root. A table built on any other queue is invalid.

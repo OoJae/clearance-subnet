@@ -20,7 +20,7 @@ for ((n=last-offset; n>=first; n-=step)); do
     if [ "$code" = "302" ] || [ "$code" = "404" ]; then status="missing"; rm -f "$tmp" "$hdr"; break; fi
     if [ "$code" = "200" ]; then
       cl=$(grep -i '^content-length:' "$hdr" | tail -1 | tr -dc '0-9')
-      sz=$(stat -f %z "$tmp" 2>/dev/null || echo 0)
+      sz=$({ wc -c < "$tmp" || echo 0; } 2>/dev/null | tr -d ' ')
       if { [ -z "$cl" ] || [ "$cl" = "$sz" ]; } && unzip -tqq "$tmp" >/dev/null 2>&1; then
         mv "$tmp" "$f"; status="ok"; bytes=$sz
         lm=$(grep -i '^last-modified:' "$hdr" | tail -1 | cut -d' ' -f2- | tr -d '\r')

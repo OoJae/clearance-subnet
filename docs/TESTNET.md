@@ -1,12 +1,13 @@
 # Running Clearance on testnet
 
 This is the operator runbook for the hackathon testnet deployment: one subnet owner (who also runs the
-validator) and one reference miner, on one machine. Commands assume the repo's venv
-(`.venv/bin/btcli`, `.venv/bin/python`).
+validator), one reference miner and three attack miners, on one machine. To run your own miner, read
+[MINER.md](MINER.md) instead. Commands assume the repo's venv (`.venv/bin/btcli`, `.venv/bin/python`).
 
 ## The weekly clock
 
-INPI publishes one gazette issue every Tuesday, including holidays. For issue N, published Tuesday D:
+INPI publishes one gazette issue every Tuesday, or a day or two later when Tuesday is a holiday. The draw and
+the deadline then move with it. For issue N, published on day D, normally a Tuesday:
 
 | When (UTC) | What happens |
 |---|---|
@@ -47,10 +48,16 @@ validator permit exists) and `miner`:
 
 Testnet TAO came from the [Taoswap testnet faucet](https://taoswap.org/testnet-faucet) ("For anyone":
 τ1 per claim, with a verification challenge) on 22 December 2026; the Bittensor Discord and the hackathon
-Telegram are the other routes. Subnet registration cost τ1 (`btcli subnet create-cost --network test`)
-and registering the miner burned τ0.99, so about τ3 covers both plus fees. Commitments are free: the
-runtime sets no commitment deposit, and the per-channel commit burn stays off unless the owner sets it.
-Send it to the coldkey address shown by:
+Telegram are the other routes. What it paid for:
+
+| Step | Cost |
+|---|---|
+| Create the subnet | τ1 (`btcli subnet create-cost --network test` shows it now) |
+| Register a miner | The price never falls below τ0.0005. It rises about 26% with each registration and halves every 360 blocks (72 minutes). The fee is about τ0.0012 more. `btcli subnet burn-cost 756 --network test` shows it now |
+| Seal one week | A fee of about τ0.0004. The runtime sets no commitment deposit, and the per-channel commit burn stays off unless the owner sets it |
+
+The first miner paid τ0.97, just after the subnet was created. The three registrations of 23 December cost
+τ0.0005 to τ0.00066 each, plus the fee. Send the TAO to the coldkey address shown by:
 
 ```bash
 .venv/bin/btcli wallet show --wallet clearance-test --network test
@@ -58,14 +65,15 @@ Send it to the coldkey address shown by:
 
 ## 3. Subnet (once)
 
-Clearance is **NetUID 756** on testnet: registered and started on 22 December 2026 (block 8,715,782).
-The owner/validator hotkey holds UID 0, which is also the burn UID; the miner hotkey holds UID 1. Each
+Clearance is **NetUID 756** on testnet: registered on 22 December 2026 (block 8,715,782) and started five blocks later.
+The owner/validator hotkey holds UID 0, which is also the burn UID; the miner hotkey holds UID 1, and the
+attack miners hold UIDs 2 to 4 (section 8). All five belong to the subnet's owner so far. Each
 coldkey-signed step below asks for the coldkey password; `--macos-password` asks for it in a native
-macOS dialog.
+macOS dialog. `check-start` shows when the start call is allowed.
 
 ```bash
 .venv/bin/btcli subnet create --wallet clearance-test --wallet-hotkey validator --network test
-.venv/bin/btcli hparams check-start --netuid 756 --network test     # when start_call is allowed
+.venv/bin/btcli hparams check-start --netuid 756 --network test
 .venv/bin/btcli hparams start --netuid 756 --wallet clearance-test --network test
 .venv/bin/btcli subnet register --netuid 756 --wallet clearance-test --wallet-hotkey miner --network test
 ```
@@ -75,8 +83,8 @@ timelocked path by itself.
 
 ## 4. Archive (once)
 
-Both neurons read the same gazette archive. Build it once with the audit scripts (see
-[AUDIT.md](AUDIT.md), "Reproduce"), then link it into a live data directory:
+The miners and the validator read the same gazette archive. Build it once, as described in
+[AUDIT.md](AUDIT.md), "Reproduce". Its last command makes the live data directory:
 
 ```bash
 .venv/bin/python -I scripts/bootstrap_archive.py DATA/rpi DATA/live
@@ -84,45 +92,83 @@ Both neurons read the same gazette archive. Build it once with the audit scripts
 
 ## 5. Reveal mirror
 
-Validators fetch `<mirror-url>/reveals/<N>.jsonl.gz`. The reference miners publish to the public repo
+Validators fetch `<mirror-url>/reveals/<N>.jsonl.gz`. The rules:
+
+- The address must be public, begin with `http` or `https`, and contain no spaces or non-ASCII characters. It
+  is part of every on-chain commitment, so it must not change once sealing starts.
+- A file may be at most 32 MB (128 MB unpacked), with at most 500,000 lines. An honest file is 2 to 4 MB. Beyond
+  a limit, or if the file is not complete, it counts as not revealed. A line over 16 KB is skipped.
+- A file that is not there when the validator looks counts as not revealed, for good.
+- One download may take 10 minutes, and all downloads from one miner 15 minutes in one poll.
+
+The validator polls every 15 minutes. It first looks ten minutes after the deadline, because GitHub can take five
+minutes to show a new file. Who is registered, and what they have sealed, is taken from the chain as it is at that
+look. The validator then goes round all miners once, with at most two minutes for each, and is done with
+everybody whose address answers. An address that does not answer is asked again at every poll until six hours
+after the deadline, because many miners may share one host. The issue waits for it, so scoring can take until
+Saturday 09:00 UTC or a little later. After that its rows count as not revealed. If the validator's own line
+fails, the issue waits for a later poll and nobody loses anything.
+
+The reference miners publish to the public repo
 [OoJae/clearance-reveals](https://github.com/OoJae/clearance-reveals), cloned at
 `../clearance-reveals`, one folder per hotkey. Each miner writes to `--mirror-dir` and runs
-`--publish-cmd` after each reveal; `clearance.miner.publish` commits and pushes under a lock (two miners
+`--publish-cmd` after each reveal; `clearance.miner.publish` commits and pushes under a lock (the miners
 share the clone) and exits non-zero until the push lands, so the miner retries at its next poll.
-The mirror URL is part of every on-chain commitment, so it must not change once sealing starts.
 
 ## 6. Run
 
-Three processes: the owner's R0 baseline (the starting head, scored but never paid; it signs with the
-owner/validator hotkey), the challenger miner, and the validator.
+Three processes: the owner's R0 baseline (the starting head; it is scored but never earns crown credit, and
+it signs with the owner/validator hotkey), the challenger miner, and the validator. The owner's account does
+earn the owner's and the validator's share of emissions, which on testnet has no money value. The attack
+miners are in section 8.
+
+What the commands below share. `VAL` is the hotkey of the validator and the owner (UID 0), `MIN` the miner's:
 
 ```bash
 M=https://raw.githubusercontent.com/OoJae/clearance-reveals/main
 R=../clearance-reveals
 PUB=".venv/bin/python -I -m clearance.miner.publish $R"
-VAL=5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc    # validator = owner hotkey (uid 0)
-MIN=5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r    # miner hotkey
+VAL=5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc
+MIN=5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r
+```
 
-# owner head: R0, seals every week, reveals every issue
+The owner's head, R0. It seals every week and reveals every issue:
+
+```bash
 .venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey validator --genesis-week 2920 --forecaster r0 \
     --mirror-url $M/$VAL --mirror-dir $R/$VAL --publish-cmd "$PUB" --apply
+```
 
-# challenger
+The challenger:
+
+```bash
 .venv/bin/python -I -m clearance.miner.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey miner --genesis-week 2920 --forecaster r1 \
     --mirror-url $M/$MIN --mirror-dir $R/$MIN --publish-cmd "$PUB" --apply
+```
 
-# validator: score every issue after its deadline, set weights, re-send hourly; uid 0 (the owner
-# hotkey) is the burn uid
+The validator. It scores every issue after its deadline, sets the weights and sends them again every hour. The
+burn UID is 0, the owner's hotkey:
+
+```bash
 .venv/bin/python -I -m clearance.validator.run --data DATA/live --netuid 756 --network test \
     --wallet clearance-test --hotkey validator --owner-hotkeys $VAL --burn-uid 0 \
     --genesis-week 2920 --start-issue 2921 --apply
 ```
 
-Both poll every 15 minutes, keep their state under `DATA/live/miner/<hotkey>/` and
+The miners and the validator poll every 15 minutes, keep their state under `DATA/live/miner/<hotkey>/` and
 `DATA/live/validator/`, and can be stopped and restarted at any time. Without `--apply` they print what
-they would sign.
+they would sign, and a miner publishes and keeps nothing.
+
+**The validator's own line.** It must reach drand, and at least one of `speed.cloudflare.com` and
+`files.pythonhosted.org`. After a slow download that failed, it measures its own line with them. If it cannot,
+the issue waits. Every miner's server sees the address that the validator comes from. If you run one at home,
+use a firewall, or give the validator an exit address of its own.
+
+**What it keeps.** The forecasts that the miners revealed and proved are in `DATA/live/validator/kept/`. Those of
+the owner and of every leader stay for good. So do those of all miners who passed the test when more than two passed
+it on the same issue. Everybody else's stay for 12 issues.
 
 **Memory.** All three can share one 16 GB machine. Adding a gazette issue peaks near 5 GB, an R0 seal near
 7 GB and an R1 seal near 10 GB. The archive lock is held through each of these, so they run one after the
@@ -132,18 +178,42 @@ has finished the rebuild.
 
 ## 7. Check the validator
 
-Anyone can recompute every score and weight. With nothing but numpy, pandas and pyarrow, from the published
-bundle (section 9):
+Anyone can recompute every score and weight from the published bundle (section 9) and the miners' own files. The
+bundle appears after the first live issue, 2921, is scored on 2 January 2027:
 
 ```bash
-python -m clearance.verify --url $M/verify
+.venv/bin/python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/verify
 ```
 
-Add `--network test --netuid 756` (and bittensor) to check the commitments and their times on chain as well. With
-your own gazette archive, nothing has to be taken from the publisher:
+This needs only numpy, pandas and pyarrow. Until then, put `rehearsal-2919` in place of `verify` at the end of the
+address to check the last rehearsal. Each line printed is one check. The last one must say `"problems": 0` and not
+`"stopped"`. The exit status is then 0. It is 1 if something contradicts the validator. It is 2 if there is no result:
+your own connection, drand or the chain does not answer, or a new issue is being published at that moment. With
+`--data`, it is also 2 when your own gazette archive lacks an issue.
+
+- **The settings line** shows what the validator chose for itself. On this subnet it must say `genesis_week` 2920,
+  `deadline_shift_days` 0, `burn_uid` 0 and `5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc` (`VAL` in section 6)
+  as the only owner hotkey. The first issue listed must be 2921.
+- **`"ok": null`** marks what can no longer be checked. It is counted as `unchecked`, not as a problem. A miner
+  may take its reveals down, or change them, after they were scored. The published bundle holds the forecasts that
+  the owner and every leader proved, and those of all who passed when more than two passed at once. Each of these
+  must still open the miner's own seal. So the head and the weights can still be checked.
+- **`--minutes`** is the longest wait for the chain and the miners' addresses, 30 unless you say otherwise. What
+  does not fit in is `null`.
+
+Add `--network test --netuid 756` (and bittensor) to check against the chain who was registered, every commitment
+with its time, and that no seal was left out. This is not for the rehearsal, which ran on a private chain.
+
+**What this does not prove.** The validator may say that a forecast was missing when it was there on the day, or
+count one that came late. If a miner's address proves more now than was scored, its line says so. The validator also
+says itself at which block it looked at the chain, and any block after the deadline will do. The command compares the
+weights with the ones in the validator's own files, not with the chain. With `--url`, everything from the gazette
+comes from the publisher too: the decisions, the list of waiting applications, and the dates on which the deadlines
+rest. Each `drand_round` line shows the date as `gazette_date`: compare it with INPI's. With your own gazette archive
+(section 4) and a clone of the reveals repository beside this one, nothing of this comes from the publisher:
 
 ```bash
-.venv/bin/python -I -m clearance.verify --data DATA/live --archive DATA/live/validator/archive \
+.venv/bin/python -I -m clearance.verify --data DATA/live --archive ../clearance-reveals/verify/archive \
     --network test --netuid 756
 ```
 
@@ -151,19 +221,22 @@ The on-time check reads each commitment block's timestamp from chain state. The 
 block time it reads (`validator/block_times.json`): its first read comes about a week after a seal, well
 inside a public node's state window (the testnet endpoint served state 300,000 blocks back, about 41
 days, when checked on 19 Dec 2026). A fresh validator or `clearance.verify` replaying older weeks needs
-an archive endpoint.
+an archive endpoint. Without one, `clearance.verify` marks those lines `null`.
 
 ## 8. Attack miners
 
-Three miners attack the subnet in public, so that the results page can show what the rules stop. Each needs its
-own registered hotkey and its own mirror folder; none needs a model. They take the reference miner's options:
+Three miners attack the subnet in public, so that the results page can show what the rules stop. They have run
+on testnet since 23 December 2026, as UIDs 2 (`copy`), 3 (`late`) and 4 (`none`). Each needs its own registered
+hotkey and its own mirror folder; none needs a model. They take the reference miner's options:
 
 ```bash
-A=".venv/bin/python -I -m clearance.attacks"
-O="--data DATA/live --netuid 756 --network test --wallet clearance-test --genesis-week 2920 --apply"
-$A copy --target $MIN $O --hotkey copy --mirror-url $M/COPY_SS58 --mirror-dir $R/COPY_SS58
-$A late $O --hotkey late --mirror-url $M/LATE_SS58 --mirror-dir $R/LATE_SS58 --publish-cmd "$PUB"
-$A none $O --hotkey none --mirror-url $M/NONE_SS58 --mirror-dir $R/NONE_SS58 --publish-cmd "$PUB"
+attack() {
+    .venv/bin/python -I -m clearance.attacks "$@" --data DATA/live --netuid 756 --network test \
+        --wallet clearance-test --genesis-week 2920 --apply
+}
+attack copy --target $MIN --hotkey copy --mirror-url $M/COPY_SS58 --mirror-dir $R/COPY_SS58
+attack late --hotkey late --mirror-url $M/LATE_SS58 --mirror-dir $R/LATE_SS58 --publish-cmd "$PUB"
+attack none --hotkey none --mirror-url $M/NONE_SS58 --mirror-dir $R/NONE_SS58 --publish-cmd "$PUB"
 ```
 
 `copy` and `none` must seal before a week's deadline to be scored on it. `late` seals after it, on purpose.
@@ -180,6 +253,10 @@ After the validator has scored an issue, publish what others need to check it, m
     --out SITE_DIR --netuid 756 --verify-url $M/verify
 ```
 
+The bundle holds what the owner and the leaders proved, 2 to 4 MB for each of them and each issue, so that others
+can still check the weights if one of them takes its files down. The results page shows a leader's forecasts only
+as they were scored.
+
 The starter pack is needed earlier, as soon as Tuesday's issue is in the archive, so that other miners can seal
 by Saturday. Its files are the assets of a GitHub release in the mirror repository:
 
@@ -194,23 +271,32 @@ testnet branch, with throwaway dev keys: subnet registration, two miners sealing
 weeks, on-chain commitments read back with their block times, reveals over a local HTTP mirror, scoring,
 the crown test and weights read back from the chain.
 
-Building and running the chain on macOS (subtensor `testnet` branch, runtime 600):
+Building the chain on macOS (subtensor `testnet` branch, runtime 600):
 
 ```bash
-# only the node: the workspace also holds a Python SDK crate that links the risc0 prover
-# - Rust 1.89 is the repo's pin; 1.97 refuses the runtime's undefined host-function imports
-# - stripping off: the default `strip = "debuginfo"` corrupts the sqlx macro dylib on recent macOS
-#   ("mis-aligned LINKEDIT string pool")
-# - RISC0_SKIP_BUILD_KERNELS=1: no Metal compiler without full Xcode (the node only verifies)
 RUSTUP_TOOLCHAIN=1.89 RISC0_SKIP_BUILD_KERNELS=1 \
 CARGO_PROFILE_RELEASE_STRIP=none CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=none \
 CARGO_TARGET_DIR=target/fast-runtime \
 cargo build --locked -p node-subtensor --profile=release --features "pow-faucet metadata-hash fast-runtime"
+```
 
-# one dev node sealing every 250 ms; //Alice is funded and sudo
+- `-p node-subtensor` builds only the node: the workspace also holds a Python SDK crate that links the risc0 prover.
+- Rust 1.89 is the repo's pin; 1.97 refuses the runtime's undefined host-function imports.
+- Stripping is off, because the default `strip = "debuginfo"` corrupts the sqlx macro dylib on recent macOS
+  ("mis-aligned LINKEDIT string pool").
+- `RISC0_SKIP_BUILD_KERNELS=1`, because there is no Metal compiler without full Xcode (the node only verifies).
+
+Then one dev node that seals every 250 ms, with //Alice funded and sudo. Four blocks a second outrun the default
+pruning, so nothing is pruned:
+
+```bash
 target/fast-runtime/release/node-subtensor --dev --tmp --sealing 250 --rpc-port 9944 \
-    --state-pruning archive --blocks-pruning archive     # 4 blocks/s outruns default pruning
+    --state-pruning archive --blocks-pruning archive
+```
 
+And the rehearsal, from this repository, in a second terminal:
+
+```bash
 .venv/bin/python -I scripts/localnet_rehearsal.py --data DATA_DIR --work WORK_DIR
 ```
 

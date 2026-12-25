@@ -1,4 +1,6 @@
 # The same answers on every platform: the tests, and the one-command check of a published validator archive.
+# macOS runs only when the workflow is started by hand: its hosted runners often never start, and one missing runner
+# marks the whole push as failed.
 name: checks
 on:
   push:
@@ -11,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest"]'
+                || '["ubuntu-latest", "ubuntu-24.04-arm"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -25,7 +28,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "ubuntu-24.04-arm", "macos-latest"]'
+                || '["ubuntu-latest", "ubuntu-24.04-arm"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:

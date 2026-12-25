@@ -13,7 +13,7 @@ Shipped here:
   BaseRateForecaster  every item gets the recent conflict base rate, no ranked marks
   R0Forecaster        the audit's R0: exact match of the compact name against earlier marks that share
                       a class, oldest first; p from the observed conflict rate with and without a match
-The audit's R1 (retrieval plus learned ranker) lives in clearance.miner.forecast_r1 once ported.
+The audit's R1 (retrieval plus learned ranker) is in clearance.miner.forecast_r1.
 """
 from __future__ import annotations
 

@@ -6,8 +6,8 @@
 
 copy   repeats the target's commitment under its own hotkey, minutes after it appears and before the deadline,
        mirror URL included, so the target's own reveals would answer for it. Perfect scores for no work, if it
-       counted. Stopped by hotkey-bound roots (merkle.bind_root): every item fails G3_proof. For the one week
-       sealed before roots were bound, the earlier commitment wins (G3_copy).
+       counted. Stopped by hotkey-bound roots (merkle.bind_root): every item fails G3_proof. The two tables
+       sealed before roots were bound count only for the hotkeys named in chain.LEGACY_SEALS (G3_copy).
 late   waits for the gazette, then seals perfect tables for past weeks: probability 1 and the cited marks for
        every refusal, 0 for everything else. Stopped by the block time of its commitments: G1_late.
 none   always "no conflict": right 77% of the time and useless. Passes every gate and is scored honestly; it
@@ -21,17 +21,12 @@ import os
 import sys
 import time
 
-from . import archive
 from .chain import TableCommitment
 from .miner import run as miner
 from .miner.table import Table
 from .protocol.horizon import H_WEEKS
 from .protocol.leaf import MAX_RANK, P_SCALE, Leaf
 from .rpi.queue import QueueIndex, load_items, scored_items
-
-
-def committed(tx) -> bool:
-    return bool(getattr(tx, "success", False)) or (isinstance(tx, dict) and bool(tx.get("dry_run")))
 
 
 class CopyMiner(miner.Miner):
@@ -41,29 +36,39 @@ class CopyMiner(miner.Miner):
         super().__init__(a)
         self.target = a.target
 
+    def elsewhere(self, weeks) -> list[int]:
+        return []                              # it never has a table, and nothing to reveal
+
     def copy(self, w: int) -> dict | None:
         c = self.chain.read_table_commitment(self.target, w)
         if c is None:
             self.log(event="copy_waiting", week=w, target=self.target)
+            self.failed.append(f"There is nothing to copy yet: {self.target} has not sealed week {w}.")
             return None
         tx = self.chain.commit_table(self.wallet, TableCommitment(w, c.root, c.n, c.queue_hash, c.mirror, bound=c.bound))
         rec = {"root": c.root.hex(), "n": c.n, "copied_from": self.target, "their_block": c.block,
-               "committed": committed(tx), "tx": repr(tx)[:300]}
-        if rec["committed"] and self.a.apply:
+               "committed": self.landed(w, tx), "tx": repr(tx)[:None if self.dry else 300]}
+        if rec["committed"]:
             self.st["sealed"][str(w)] = rec
             self.save()
         self.log(event="copy", week=w, **rec)
+        if self.dry:
+            self.built = w
+            print(f"Dry run: nothing was sent. {self.outlook(w)}", flush=True)
         return rec
 
     def poll(self) -> None:
         if not self.refresh():
             return
         w = int(self.dates.index.max())
-        if w >= self.a.genesis_week and str(w) not in self.st["sealed"] and time.time() < self.deadline(self.dates[w]):
-            self.copy(w)
+        if self.due(w):
+            if self.dry or time.time() < self.deadline(self.dates[w]):
+                self.copy(w)
+            else:
+                self.failed.append(self.missed(w))
 
 
-def build_hindsight(data: str, n: int, w: int, path: str, mirror_url: str, hotkey: str) -> TableCommitment:
+def build_hindsight(data: str, n: int, w: int, path: str | None, mirror_url: str, hotkey: str) -> tuple:
     """A table for week w holding the true outcome of everything decided in issue n > w."""
     items = load_items(os.path.join(data, "tables"))
     q = QueueIndex(items).queue(w)
@@ -74,24 +79,25 @@ def build_hindsight(data: str, n: int, w: int, path: str, mirror_url: str, hotke
         if pid in waiting:
             truth[pid] = Leaf(pid, P_SCALE * int(r.y), tuple(sorted(int(x) for x in r.cited if int(x) != pid))[:MAX_RANK])
     t = Table.build_fast(w, q, 0, truth)
-    t.save(path)
-    return t.commitment(mirror_url, hotkey)
+    if path:
+        t.save(path)
+    return t.commitment(mirror_url, hotkey), {}
 
 
 class LateMiner(miner.Miner):
     """Seals past weeks once their outcomes are published, then reveals like anyone else."""
 
     def seal_late(self, n: int, w: int) -> dict:
-        with archive.consistent(self.D):
-            c = miner.in_child(build_hindsight, self.D, n, w, os.path.join(self.tdir, f"{w}.jsonl.gz"),
-                               self.a.mirror_url, self.hotkey_ss58)
-        tx = self.chain.commit_table(self.wallet, c)
-        rec = {"root": c.root.hex(), "n": c.n, "knows_issue": n, "committed": committed(tx), "tx": repr(tx)[:300],
+        c, _, tx, ok = self.commit(w, build_hindsight, n, late=True)
+        rec = {"root": c.root.hex(), "n": c.n, "knows_issue": n, "committed": ok, "tx": tx,
                "seconds_after_deadline": round(time.time() - self.deadline(self.dates[w]))}
-        if rec["committed"] and self.a.apply:
+        if ok or self.dry:                 # a dry run only remembers it: save() writes nothing
             self.st["sealed"][str(w)] = rec
             self.save()
         self.log(event="late_seal", week=w, **rec)
+        if self.dry:
+            print("Dry run: nothing was sent, and the table was not kept. --apply would sign and send this commitment, "
+                  f"after the deadline of week {w}.", flush=True)
         return rec
 
     def poll(self) -> None:
@@ -101,7 +107,8 @@ class LateMiner(miner.Miner):
         for w in range(max(self.a.genesis_week, n - H_WEEKS), n):
             if now >= self.deadline(self.dates[w]) and self.st["sealed"].get(str(w), {}).get("knows_issue") != n:
                 self.seal_late(n, w)
-        self.reveal_due(now)
+        if not self.dry:                   # it kept no table to reveal from
+            self.reveal_due(now)
 
 
 def main():

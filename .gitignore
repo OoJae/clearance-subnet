@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 data/
+mydata/
+# a miner's sealed tables, whatever its data folder is called: they must stay secret
+**/miner/*/tables/
 sim_out/
 *.pkl
 .pytest_cache/

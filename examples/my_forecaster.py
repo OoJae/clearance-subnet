@@ -1,8 +1,9 @@
 """A forecaster to copy and improve. It keeps R0's exact name matches and learns one more thing: some goods
-classes are refused far more often than others.
+classes are refused far more often than others. docs/MINER.md goes through every step; in short:
 
-    python scripts/backtest_forecaster.py --tables DATA/tables --week 2908 --forecasters r0,examples/my_forecaster.py:MyForecaster
-    python -m clearance.miner.run --forecaster examples/my_forecaster.py:MyForecaster ...
+    cp examples/my_forecaster.py mydata/my_forecaster.py
+    .venv/bin/python scripts/backtest_forecaster.py --tables mydata/tables --week 2908 --forecasters r0,mydata/my_forecaster.py:MyForecaster
+    .venv/bin/python -m clearance.miner.run --forecaster mydata/my_forecaster.py:MyForecaster ...
 
 A forecaster has two methods. fit(tables_dir, week) may read anything that was public in gazette issue `week` or
 earlier: the tables hold later issues too, so filter by issue number or your backtest will lie to you.

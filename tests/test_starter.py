@@ -1,4 +1,5 @@
 """The starter pack: same queue, same earlier marks for the simple miners, safe weekly swaps, custom forecasters."""
+import importlib.util
 import json
 import os
 
@@ -10,7 +11,7 @@ import pytest
 from clearance import archive, starter
 from clearance.miner import register as R
 from clearance.miner.forecast import R0Forecaster
-from clearance.miner.run import make_forecaster
+from clearance.miner.run import build_table, in_child, make_forecaster
 from clearance.rpi.queue import QueueIndex, load_items
 
 
@@ -107,5 +108,75 @@ def test_custom_forecaster_by_path(full):
     f.fit(t, 200)
     default_p, out = f.forecast(q)
     assert set(out) == set(q.tolist()) and all(0 <= v.p_conflict <= 1000 for v in out.values()) and 0 < default_p < 1000
-    with pytest.raises(SystemExit):
-        make_forecaster("nothing")
+    with pytest.raises(SystemExit, match="unknown forecaster 'nothing'"):
+        in_child(make_forecaster, "nothing")            # the process that fits must report it, not hang
+
+
+@pytest.fixture
+def backtest(full, monkeypatch):
+    """scripts/backtest_forecaster.py on a starter pack, in this process."""
+    starter.build(str(full / "full"), str(full / "pack"), weeks=20)
+    spec = importlib.util.spec_from_file_location("backtest", os.path.join(os.path.dirname(__file__), "..", "scripts", "backtest_forecaster.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "in_child", lambda fn, *a: fn(*a))
+
+    def run(*flags, week="188"):
+        monkeypatch.setattr("sys.argv", ["backtest", "--tables", str(full / "pack"), "--week", week, *flags])
+        mod.main()
+    return run
+
+
+def test_backtest_default_runs_on_a_pack_and_r1_says_what_it_needs(full, backtest, capsys):
+    backtest("--out", str(full / "scores"))
+    out = capsys.readouterr().out
+    assert [json.loads(x)["forecaster"] for x in out.splitlines() if x.startswith("{")] == ["base", "r0"]
+    head, *rows = [x.split() for x in out.split("e_mean by issue of the decision:")[1].strip().splitlines()]
+    r0 = pd.read_parquet(full / "scores" / "scores_188_r0.parquet").groupby("merit_n").e.agg(["size", "mean"])
+    assert head == ["n", "base", "r0"] and rows[0] == ["issue"]
+    assert [(int(r[0]), int(r[1])) for r in rows[1:]] == list(r0["size"].items())
+    assert np.allclose([float(r[3]) for r in rows[1:]], r0["mean"], atol=1e-4)
+    with pytest.raises(SystemExit, match="r1 does not run on a starter pack: .*needs the full gazette archive"):
+        backtest("--forecasters", "base,r1")
+    backtest(week="200")
+    assert "these tables hold no decision after week 200: choose an earlier week" in capsys.readouterr().out
+
+
+FORECASTS = '''
+import numpy as np
+from clearance.protocol.leaf import Leaf
+class Two:
+    """Only the two methods of the guide, and numpy's numbers."""
+    default, key, leaf = np.int64(235), np.int64, lambda s, p: Leaf(np.int64(p), np.int64(300), (np.int64(1), 2))
+    def fit(self, tables, week): pass
+    def forecast(self, queue): return self.default, {self.key(p): self.leaf(p) for p in queue.tolist()}
+class TextKeys(Two): key = str
+class Decimals(Two): leaf = lambda s, p: Leaf(p, 300.0)
+class TextMarks(Two): leaf = lambda s, p: Leaf(p, 300, ("800000001",))
+class Twelve(Two): leaf = lambda s, p: Leaf(p, 300, tuple(range(1, 13)))
+class Twice(Two): leaf = lambda s, p: Leaf(p, 300, (1, 2, 1))
+class High(Two): default = 2300
+class Low(Two): default = 0.235
+'''
+
+
+@pytest.mark.parametrize("name, reason", [
+    ("Two", ""), ("TextKeys", "under process numbers such as 900123456, not under text such as '9000"),
+    ("Decimals", r"the forecast for 9000\d+ cannot be sealed: .* must be whole numbers: Leaf\(process=9000\d+, p_conflict=300.0"),
+    ("TextMarks", r"the forecast for 9000\d+ cannot be sealed: .* must be whole numbers: .*'800000001'"),
+    ("Twelve", r"the forecast for 9000\d+ cannot be sealed: more than 10 earlier marks"),
+    ("Twice", r"the forecast for 9000\d+ cannot be sealed: duplicate earlier marks"),
+    ("High", "the default probability must be a whole number from 0 to 1000, not 2300"),
+    ("Low", "the default probability must be a whole number from 0 to 1000, not 0.235")])
+def test_the_backtest_refuses_what_the_miner_cannot_seal(full, backtest, name, reason):
+    (full / "f.py").write_text(FORECASTS)
+    f = f"{full}/f.py:{name}"
+    seal = lambda: build_table(str(full / "full"), f, 188, None, "https://m", "hk")
+    if reason:
+        for go in (lambda: backtest("--forecasters", f), seal):
+            with pytest.raises(ValueError, match=reason):
+                go()
+    else:
+        backtest("--forecasters", f)
+        c, facts = seal()
+        assert facts["forecaster"] == "Two" and facts["default_p"] == 235 and c.n == facts["overrides"] > 0

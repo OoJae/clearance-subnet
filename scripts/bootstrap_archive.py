@@ -6,7 +6,8 @@ SRC holds zip/, parsed/, parsed_txt/ and a tables dir (tables_full/ or tables/) 
 audit/fetch_rpi.sh, audit/rpi_parse.py, audit/rpi_parse_txt.py and clearance.rpi.tables + .items.
 DEST gets symlinks to zip/, parsed/ and parsed_txt/ (new issues are appended there), hard links to the
 table files (a rebuild replaces them in DEST without touching SRC), and manifest.json with every
-issue's pinned zip SHA-256 taken from issues.parquet.
+issue's pinned zip SHA-256 taken from issues.parquet. open_register.parquet may be missing: only the R1
+forecaster reads it, and works without it.
 """
 from __future__ import annotations
 
@@ -28,9 +29,9 @@ def main():
     tdst = os.path.join(dest, "tables")
     os.makedirs(tdst, exist_ok=True)
     for fn in ("issues.parquet", "events.parquet", "marks.parquet", "items.parquet", "open_register.parquet"):
-        t = os.path.join(tdst, fn)
-        if not os.path.exists(t):
-            os.link(os.path.join(tsrc, fn), t)
+        s, t = os.path.join(tsrc, fn), os.path.join(tdst, fn)
+        if not os.path.exists(t) and (os.path.exists(s) or fn != "open_register.parquet"):
+            os.link(s, t)
     iss = pd.read_parquet(os.path.join(tdst, "issues.parquet"), columns=["n", "zip_sha256"])
     man = {str(int(n)): s for n, s in zip(iss.n, iss.zip_sha256) if isinstance(s, str) and s}
     with open(os.path.join(dest, "manifest.json"), "w") as f:

@@ -21,49 +21,31 @@ Weekly clock (UTC), for the issue published on Tuesday D:
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import hashlib
 import io
 import json
 import os
 import subprocess
 import sys
-import urllib.request
 import zipfile
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+from . import download
+
 RPI_URL = "https://revistas.inpi.gov.br/txt/RM{n}.zip"
-UA = "Mozilla/5.0 (research-client)"
 MAX_ZIP = 64 << 20
 
 
 def http_get(url: str, limit: int, timeout: float = 60.0) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            if r.status != 200:
-                return None
-            data = r.read(limit + 1)
-            return data if len(data) <= limit else None
-    except Exception:
-        return None
+    return http_fetch(url, limit, timeout, schemes=("http", "https"))[1]
 
 
-def http_fetch(url: str, limit: int, timeout: float = 60.0) -> tuple[str, bytes | None]:
-    """("ok", body); ("absent", None) for an HTTP 4xx or a body over `limit` (the publisher's doing);
-    ("unreachable", None) for network errors, timeouts and HTTP 5xx (either side's doing)."""
-    import urllib.error
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = r.read(limit + 1)
-            return ("ok", data) if len(data) <= limit else ("absent", None)
-    except urllib.error.HTTPError as e:
-        return ("absent", None) if 400 <= e.code < 500 else ("unreachable", None)
-    except Exception:
-        return ("unreachable", None)
+def http_fetch(url: str, limit: int, timeout: float = 60.0, **kw) -> tuple[str, bytes | None]:
+    """("ok", body), ("absent", None) for the publisher's doing or ("unreachable", None) for either side's: see
+    clearance.download.fetch, which also takes a `total` time limit, the `schemes` allowed and `public`."""
+    return download.fetch(url, limit, timeout, **kw)
 
 
 def deadline_ts(issue_date: str) -> int:
@@ -125,6 +107,7 @@ def rebuild(data: str) -> None:
 
 @contextlib.contextmanager
 def locked(data: str):
+    import fcntl                       # not on Windows, where clearance.verify needs no lock
     os.makedirs(data, exist_ok=True)
     with open(os.path.join(data, ".archive.lock"), "w") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)

@@ -1,13 +1,14 @@
-"""The starter pack: everything a new miner needs, in about 100 MB instead of a 10 GB archive.
+"""The starter pack: everything a new miner needs, in about 112 MB instead of a 14 GB archive.
 
     python -I -m clearance.starter build --data FULL_ARCHIVE --out PACK_DIR [--weeks 40]
     python -I -m clearance.starter fetch --url PACK_URL --data DIR
 
-It holds the canonical queue with every waiting application's name and classes, the decisions of the last two
-years or so with their cited marks, and the register of 5.6 million earlier marks (number, name, classes, first
+It holds the canonical queue with every waiting application's name and classes, the decisions of the last
+21 months with their cited marks, and the register of 5.5 million earlier marks (number, name, classes, first
 gazette issue). It holds no applicants, agents or goods descriptions. The files are cut-down copies of the full
 archive's tables, so the same code reads both: scripts/backtest_forecaster.py, the base-rate and R0 forecasters
-and your own. R0 built from a pack gives the same Merkle root as R0 built from the full archive.
+and your own. R0 built from a pack gives the same Merkle root as R0 built from the full archive. R1 needs the full
+archive: it also reads the agent and the filing date in items.parquet.
 
 A miner started with --pack-url fetches each week's new pack instead of building the archive itself. That trusts
 the publisher for the week's data; a wrong queue would only fail your own table. The full archive

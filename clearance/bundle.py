@@ -5,7 +5,8 @@
 The full gazette archive is several gigabytes. `clearance.verify` needs only a few columns of it: which
 applications were waiting in each week since W, and the outcome, cited marks, goods class, agent and applicant of
 those decided since. This writes exactly that, as BUNDLE_DIR/tables/{items,issues}.parquet. With --archive it
-also copies the validator's issue<N>.json files, and once BUNDLE_DIR is published anywhere,
+also copies the validator's issue<N>.json files and, in BUNDLE_DIR/kept, the proved forecasts that a crown rested on
+(see deciding). Once BUNDLE_DIR is published anywhere,
 
     python -m clearance.verify --url PUBLISHED_URL --network test --netuid N
 
@@ -80,6 +81,13 @@ def content_hash(items: pd.DataFrame, issues: pd.DataFrame) -> str:
     return h.hexdigest()
 
 
+def deciding(r: dict) -> set[str]:
+    """Whose reveals an archived issue's head rests on: the owner's, the head's and, when more than two passed at once, those
+    of all who did, because one that lost can have beaten the one that joined first."""
+    passed = [hk for hk, x in (r.get("looks") or {}).items() if x.get("passed")]
+    return {r.get("head", ""), *r.get("owner_hotkeys", []), *(passed if len(passed) > 2 else [])}
+
+
 def build(data: str, out: str, from_week: int, archive_dir: str | None = None,
           mirror_copies: dict[str, str] | None = None) -> dict:
     with archive.consistent(data):
@@ -99,11 +107,20 @@ def build(data: str, out: str, from_week: int, archive_dir: str | None = None,
     os.makedirs(tdir, exist_ok=True)
     small.to_parquet(os.path.join(tdir, "items.parquet"), index=False, compression="zstd", compression_level=19)
     issues.to_parquet(os.path.join(tdir, "issues.parquet"), index=False)
-    done = []
+    done, leaders = [], set()
     for p in glob.glob(os.path.join(archive_dir, "issue*.json")) if archive_dir else []:
         os.makedirs(os.path.join(out, "archive"), exist_ok=True)
         shutil.copyfile(p, os.path.join(out, "archive", os.path.basename(p)))
         done.append(int(re.search(r"issue(\d+)\.json$", p).group(1)))
+        with open(p) as f:
+            r = json.load(f)
+        leaders |= deciding(r)
+    for hk in leaders - {""}:
+        for n in done:
+            name = os.path.join("kept", hk, "reveals", f"{n}.jsonl.gz")
+            if os.path.exists(p := os.path.join(os.path.dirname(os.path.abspath(archive_dir)), name)):
+                os.makedirs(os.path.join(out, "kept", hk, "reveals"), exist_ok=True)
+                shutil.copyfile(p, os.path.join(out, name))
     meta = {"from_week": from_week, "last_issue": last, "rows": int(len(small)), "content_sha256": content_hash(small, issues),
             "archived_issues": sorted(done), "mirror_copies": mirror_copies or {}, "queues": queues, "gazette_zip_sha256": {str(int(n)): s for n, s in zip(issues.n, issues.zip_sha256)}}
     with open(os.path.join(out, "bundle.json"), "w") as f:
