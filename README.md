@@ -10,7 +10,7 @@ Clearance turns this into an exam that nobody in the subnet can see in advance:
 2. **Draw.** When INPI decides an application, a public random beacon (drand) picks which of the last 12 weekly tables is scored for it. So a miner must keep every weekly table good, not only the latest one.
 3. **Reveal.** The miner reveals that one row with its Merkle proof. Rows for undecided applications are not revealed, so a copier learns almost nothing it can use.
 4. **Score.** e = (p − y)² + y × (1 − AP@10), in exact integers. Here p is the forecast probability, and y is 1 for a conflict and 0 otherwise. AP@10 is 1 when the cited marks head the list, and 0 when none of them is on it. An honest probability and the best ranking give the lowest expected error.
-5. **Crown.** A challenger takes the crown only if its total error is at least 3% lower than that of the current leader, called the head. That margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, or any one goods class. The credit for a crown halves every two weeks.
+5. **Crown.** A challenger takes the crown only if its total error is at least 3% lower than that of the current leader, called the head. That margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, or any one goods class. The leader gets all the weight until somebody beats it.
 
 No miner code runs on the validator. No one in the subnet writes or holds the answer key: government examiners make the decisions, and the gazette publishes them only after the forecasts are sealed. Every weight can be recomputed from public files and the chain ([what that proves, and what it does not](docs/TESTNET.md#7-check-the-validator)).
 
@@ -97,7 +97,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/protocol/score.py`](clearance/protocol/score.py) | Two-part error in exact integers |
 | [`clearance/protocol/crown.py`](clearance/protocol/crown.py) | Cluster bootstrap with leave-one-group-out, O'Brien–Fleming looks, deterministic on every platform |
 | [`clearance/protocol/horizon.py`](clearance/protocol/horizon.py) | drand quicknet draw of the scored week |
-| [`clearance/protocol/weights.py`](clearance/protocol/weights.py) | Crown credit to a u16 weight vector |
+| [`clearance/protocol/weights.py`](clearance/protocol/weights.py) | The leader's weight as a u16 vector |
 | [`clearance/rpi/`](clearance/rpi/) | Hash-pinned gazette parser (the audited one), labels, canonical queue Q_w |
 | [`clearance/archive.py`](clearance/archive.py) | Live gazette archive: fetch each new weekly issue, pin its SHA-256, rebuild the tables |
 | [`clearance/download.py`](clearance/download.py) | One download with a time limit and a size limit, safe for the addresses that miners choose |
@@ -126,6 +126,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 - **Withholding:** a missing, late or unverifiable row scores the worst possible error for its outcome, so withholding never helps.
 - **Joining, pausing and leaving:** the leader and a challenger are compared only on the weeks since both had joined. For the leader, a missed week counts as the worst case. So does, for everybody, a week that the validator has already counted as sealed in time and that is then sealed again. For a challenger, a missed week counts as the worst case until its next seal is scored. From that seal on it starts again, as if it were new. A challenger that is no longer registered leaves the test. When the leader is no longer registered, the owner's baseline takes its place.
 - **Several winners in one week:** the crown goes to the one that sealed first, unless a later one passes the same test against that one too. All other tests go on, now against the new leader. A leader that hands the crown to a second hotkey of its own gains little: in our simulations that held up a miner at least 4% better by one week at most when the second hotkey had sealed for as long as the first, and by up to three weeks when it had started late. **Known limit:** a second hotkey that started late did keep out a miner only 3.5% better, for all 26 simulated weeks.
+- **Only the leader is paid.** Until 25 December 2026, past winners kept some pay for weeks after they lost the crown. A leader could renew that pay by losing on purpose, again and again, to a second hotkey of its own. We removed it before the first live scoring.
 - **Determinism:**
   - All arithmetic is integer, or 40-digit decimal through libmpdec.
   - The bootstrap uses PCG64's raw stream, seeded from SHA-256 of the drand randomness.
@@ -156,7 +157,7 @@ Figures are mean error, lower is better. [`clearance.verify`](clearance/verify.p
 - UIDs 2 to 4, since 23 December 2026: three attack miners. One copies another miner's seal, one seals after the deadline, and one always says "no conflict".
 - UID 5, since 25 December 2026: the first outside miner, run by Mohammed / Temp3st ([KINGots7](https://github.com/KINGots7)), who builds [GlassBox](https://github.com/KINGots7/glassbox-subnet) for the same hackathon. It is a swap: the owner ran a round on GlassBox in return.
 
-R0 is scored but never earns crown credit. From the first scored issue on, while no miner has earned any, all weight goes to UID 0, the burn UID. The owner's account does earn the owner's and the validator's share of emissions, which on testnet has no money value.
+R0 is scored but never earns weight. From the first scored issue on, while no miner has beaten it, all weight goes to UID 0, the burn UID. The owner's account does earn the owner's and the validator's share of emissions, which on testnet has no money value.
 
 Sealing started with gazette issue 2920 (22 December 2026). The first scored issue is 2921 (29 December). Its reveals are due on 2 January 2027, and the first live weights follow.
 
@@ -165,7 +166,7 @@ Sealing started with gazette issue 2920 (22 December 2026). The first scored iss
 | Miner | Error | What happened | Weight |
 |---|---|---|---|
 | **R1** | **0.330** | Crowned | 100% |
-| R0 (owner) | 0.373 | Baseline, never earns crown credit | 0% |
+| R0 (owner) | 0.373 | Baseline, never earns weight | 0% |
 | Always "no conflict" | 0.458 | Valid, but never beats the leader | 0% |
 | Copier (repeats R1's seal) | 1.229 | Proofs fail under its own hotkey | 0% |
 | Late sealer (knows every answer) | 1.229 | Sealed after the deadline | 0% |

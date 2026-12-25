@@ -343,7 +343,7 @@ class Validator:
                                    "hours after the deadline")
         meta = {int(r.pid): (r.agent, r.applicant, r.nice1) for r in scored.itertuples()}
         looks = state.on_issue(n, res, meta, rnd, list(uid_of))
-        uids, wts, shares = state.weights(n, uid_of, a.burn_uid)
+        uids, wts, shares = state.weights(uid_of, a.burn_uid)
         per_miner = {m.hotkey: {"uid": uid_of.get(m.hotkey), **miner_result(res, m.hotkey, state.first_week.get(m.hotkey)),
                                 "weeks_committed": sorted(m.commitments),
                                 "weeks_on_time": sorted(w for w, ok in m.on_time.items() if ok)} for m in miners}
@@ -474,7 +474,7 @@ def main():
     ap.add_argument("--network", default="test")
     ap.add_argument("--wallet", default="default")
     ap.add_argument("--hotkey", default="default")
-    ap.add_argument("--owner-hotkeys", default="", help="comma-separated hotkeys that never earn crown credit")
+    ap.add_argument("--owner-hotkeys", default="", help="comma-separated hotkeys that never earn weight")
     ap.add_argument("--burn-uid", type=int, default=0)
     ap.add_argument("--genesis-week", type=int, required=True, help="first week any table could be sealed")
     ap.add_argument("--start-issue", type=int, default=None, help="first decision issue to score")

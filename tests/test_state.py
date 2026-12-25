@@ -34,7 +34,7 @@ def test_better_challenger_is_crowned_and_equal_one_is_not():
             crowned_at = n
     assert st.head == "good" and crowned_at is not None
     assert [c.hotkey for c in st.crowns] == ["good"]
-    uids, w, sh = st.weights(111, {"owner": 0, "good": 1, "same": 2}, burn_uid=0)
+    uids, w, sh = st.weights({"owner": 0, "good": 1, "same": 2}, burn_uid=0)
     assert uids == [1] and w == [65535]
 
 
@@ -48,7 +48,7 @@ def test_no_crown_means_burn_uid_gets_everything():
         items, meta = _issue(n, rng, err)
         st.on_issue(n, items, meta, RND, list(err))
     assert st.head == "owner" and not st.crowns
-    assert st.weights(105, {"owner": 0, "same": 1}, burn_uid=0)[:2] == ([0], [65535])
+    assert st.weights({"owner": 0, "same": 1}, burn_uid=0)[:2] == ([0], [65535])
 
 
 # ---------------------------------------------------------------- who gets the crown, week after week
@@ -89,6 +89,20 @@ def test_a_leader_gains_nothing_by_handing_the_crown_to_its_own_second_hotkey(sw
     alone, team = ([st.head for _, st in _play(top, sealed, 9, h, per=1500)] for h in (lambda *_: False, hide))
     assert len(set(alone) - {"better"}) == 1 and (swap != "every week" or {"a", "twin"} < set(team)), (alone, team)
     assert team.index("better") <= alone.index("better") + 1 and set(team[team.index("better"):]) == {"better"}, (alone, team)
+
+
+def test_a_leader_that_lost_the_crown_earns_nothing_even_if_it_won_it_many_times():
+    """The leader and its twin pass the crown between them every week, until a better miner takes it. Then they come within
+    2% of that one. Under an earlier rule, which paid past winners for some weeks more, they kept about 40% of the pay."""
+    top, uid = {"owner": 900_000, "a": 500_000, "twin": 500_000, "better": 440_000}, {"owner": 0, "a": 1, "twin": 2, "better": 3}
+    sealed, paid = {"owner": always, "a": always, "twin": always, "better": since(103)}, []
+    for n, st in _play(top, sealed, 14, lambda n, hk, i, st: hk in ("a", "twin") and hk == st.head and n < 105, per=1500):
+        paid.append((st.head, dict(zip(*st.weights(uid, burn_uid=0)[:2]))))
+        if st.head == "better":
+            top["a"] = top["twin"] = 448_000
+    assert all(w == {uid[head]: 65535} for head, w in paid), paid
+    won = [c.hotkey for c in st.crowns]
+    assert won.count("a") + won.count("twin") >= 3 and won[-1] == "better" and [h for h, _ in paid[-5:]] == ["better"] * 5, won
 
 
 def test_when_several_pass_at_once_the_first_to_join_wins_unless_a_later_one_is_clearly_better():
@@ -157,4 +171,4 @@ def test_when_the_leader_leaves_the_owners_baseline_takes_its_place():
     del top["second"]
     got = [(st.head, len(st.crowns)) for _, st in _play(top, dict.fromkeys(top, always), 8, registered=here)]
     *_, (_, st) = _play(top, dict.fromkeys(top, always), 8, registered=here)
-    assert got == [("best", 1)] * 3 + [("owner", 1)] * 5 and st.weights(108, {"owner": 0, "same": 1}, burn_uid=0)[:2] == ([0], [65535])
+    assert got == [("best", 1)] * 3 + [("owner", 1)] * 5 and st.weights({"owner": 0, "same": 1}, burn_uid=0)[:2] == ([0], [65535])

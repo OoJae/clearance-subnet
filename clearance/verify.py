@@ -401,7 +401,7 @@ def replay(a: argparse.Namespace, tmp: str, check: Checks) -> int:
         meta = {int(x.pid): (x.agent, x.applicant, x.nice1) for x in scored.itertuples()}
         uid_of = {hk: int(u) for hk, u in r["uid_of"].items()}
         state.on_issue(n, res, meta, rnd, list(uid_of))
-        uids, wts, _ = state.weights(n, uid_of, int(r["burn_uid"]))
+        uids, wts, _ = state.weights(uid_of, int(r["burn_uid"]))
         wrong = None if unread else False
         check(n, "head", state.head == r["head"] or wrong, {"recomputed": state.head, "archived": r["head"]})
         check(n, "weights", (uids, wts) == (r["uids"], r["weights"]) or wrong,

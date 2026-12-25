@@ -176,7 +176,7 @@ def main():
                     errs_by_miner[hk].append(e)   # only items the miner had a table for
         meta = {int(r.pid): (r.agent, r.applicant, r.nice1) for r in s.itertuples()}
         looks = state.on_issue(n, res_items, meta, rand[n], list(miners), counterfactual=("insider_1firm", "insider_1class"))
-        uids, wts, sh = state.weights(n, uid_of, burn_uid=uid_of["owner_R0"])
+        uids, wts, sh = state.weights(uid_of, burn_uid=uid_of["owner_R0"])
         timeline.append({"issue": n, "date": str(iss[n])[:10], "scored": len(s), "head": state.head,
                          "weights": dict(zip([list(miners)[u] for u in uids], wts)),
                          "looks": looks, "events": [e for e in state.log if e["issue"] == n]})

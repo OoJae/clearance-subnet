@@ -13,7 +13,6 @@ import socket
 import threading
 import time
 import tracemalloc
-from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -26,7 +25,6 @@ from clearance.chain import Chain, TableCommitment, channel_for, decode_payload,
 from clearance.miner.table import Table, reveals_for_issue
 from clearance.protocol.leaf import Leaf
 from clearance.protocol.score import E_MISSING
-from clearance.protocol.weights import Crown
 from clearance.rpi.queue import QueueIndex, load_items, scored_items
 from clearance.validator import run
 from clearance.validator.scoring import ItemScore, MinerInputs, miner_result, score_issue
@@ -649,7 +647,7 @@ def test_a_late_starter_is_measured_from_its_first_week(world, tmp_path, capsys)
 def test_a_better_miner_that_started_late_keeps_the_crown():
     """It could not seal the weeks before it joined. They count neither when it attacks the crown nor when it defends it."""
     rng, st = random.Random(3), CrownState(head="owner", owner_hotkeys={"owner"})
-    uid, heads, credit = {"owner": 0, "early": 1, "late": 2}, [], []
+    uid, heads, paid = {"owner": 0, "early": 1, "late": 2}, [], []
     for hk in ("owner", "early"):
         st.register_commit(hk, 100)
     for n in range(101, 108):
@@ -662,24 +660,8 @@ def test_a_better_miner_that_started_late_keeps_the_crown():
                 s.errors["late"] = E_MISSING[0]
         st.on_issue(n, items, {s.pid: (f"AG{rng.randrange(90)}", f"T{rng.randrange(300)}", str(rng.randrange(1, 46))) for s in items}, RND, list(uid))
         heads.append(st.head)
-        credit.append(dict(zip(*st.weights(n, uid, 0)[:2])))
-    assert heads == ["early"] + ["late"] * 6 and credit == [{1: 65535}] + [{2: 65535}] * 6
-
-
-def test_a_past_winner_earns_credit_only_on_decisions_both_could_forecast():
-    st = CrownState(head="new", owner_hotkeys=set(), first_week={"old": 100, "new": 102}, crowns=[Crown("old", 101, Decimal(1)), Crown("new", 103, Decimal(1))])
-    meta = {i: ("AG", "T", "1") for i in range(60)}
-
-    def issue(n, old, new, week=102, count=60):
-        """One issue where `old` did badly on the week that `new` never sealed, whatever it did since."""
-        items = [ItemScore(i, week if i % 3 else 100, {"old": old if i % 3 else 1_000_000, "new": new if i % 3 else E_MISSING[0]}, {}) for i in range(count)]
-        st.on_issue(n, items, meta, RND, ["old", "new"])
-        return st.active()
-    assert issue(104, 200_000, 200_000) == {"new": True, "old": True}
-    assert issue(105, 220_000, 200_000) == {"new": True, "old": False}          # the week before `new` joined would have hidden this
-    assert issue(106, 0, 0, count=0) == {"new": True, "old": False}             # an issue without decisions gives no credit back
-    assert issue(107, 100_000, 200_000, week=101) == {"new": True, "old": False}
-    assert issue(108, 200_000, 200_000) == {"new": True, "old": True}
+        paid.append(dict(zip(*st.weights(uid, 0)[:2])))
+    assert heads == ["early"] + ["late"] * 6 and paid == [{1: 65535}] + [{2: 65535}] * 6
 
 
 def test_a_leader_that_started_late_is_compared_on_the_same_decisions(world):

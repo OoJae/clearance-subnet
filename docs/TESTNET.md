@@ -117,7 +117,7 @@ share the clone) and exits non-zero until the push lands, so the miner retries a
 
 ## 6. Run
 
-Three processes: the owner's R0 baseline (the starting head; it is scored but never earns crown credit, and
+Three processes: the owner's R0 baseline (the starting head; it is scored but never earns weight, and
 it signs with the owner/validator hotkey), the challenger miner, and the validator. The owner's account does
 earn the owner's and the validator's share of emissions, which on testnet has no money value. The attack
 miners are in section 8.

@@ -142,19 +142,7 @@ class CrownState:
             self.log.append({"issue": issue, "event": "crown", "hotkey": hk, "d": str(d), "dethroned": old})
         return results
 
-    def active(self) -> dict[str, bool]:
-        """h_j: the head, or a past winner within THETA of the head's error on the latest issue with items to compare
-        them on."""
-        if not self.records:
-            return {}
-        act = {self.head: True}
-        for hk in {cr.hotkey for cr in self.crowns} - {self.head}:
-            its = next((x for rec in reversed(self.records) if (x := self._shared(rec, hk, self.head))), [])
-            eh, ec = sum(s.errors[self.head] for s in its), sum(s.errors[hk] for s in its)
-            act[hk] = bool(its) and ec * C.THETA_DEN <= eh * C.THETA_NUM
-        return act
-
-    def weights(self, issue: int, uid_of: dict[str, int], burn_uid: int) -> tuple[list[int], list[int], dict]:
-        sh = shares(self.crowns, issue, self.active(), self.owner_hotkeys)
+    def weights(self, uid_of: dict[str, int], burn_uid: int) -> tuple[list[int], list[int], dict]:
+        sh = shares(self.head, self.owner_hotkeys)
         uids, w = to_u16(sh, uid_of, burn_uid)
         return uids, w, {k: str(v) for k, v in sh.items()}

@@ -161,16 +161,14 @@ def test_quicknet_round():
     assert horizon.quicknet_round_at(g + 4) == 3
 
 
-def test_weights_sum_and_owner_excluded():
-    cr = [weights.Crown("hkA", 2900, Decimal("0.08")), weights.Crown("hkB", 2910, Decimal("0.5")),
-          weights.Crown("owner", 2915, Decimal("0.1"))]
-    sh = weights.shares(cr, 2919, {"hkA": True, "hkB": True, "owner": True}, {"owner"})
-    assert "owner" not in sh and abs(sum(sh.values()) - 1) < Decimal("1e-30")
-    uids, w = weights.to_u16(sh, {"hkA": 3, "hkB": 7}, fallback_uid=0)
-    assert sum(w) == weights.U16 and uids == [3, 7]
+def test_the_leader_gets_all_the_weight_and_the_owner_none():
+    assert weights.to_u16(weights.shares("hkA", {"owner"}), {"hkA": 3, "hkB": 7, "owner": 0}, fallback_uid=0) == ([3], [weights.U16])
+    assert weights.shares("owner", {"owner"}) == {}
     assert weights.to_u16({}, {}, fallback_uid=0) == ([0], [weights.U16])
-    # bait-and-switch: an inactive holder gets nothing
-    assert "hkB" not in weights.shares(cr, 2919, {"hkA": True, "hkB": False}, set())
+    assert weights.to_u16(weights.shares("gone", {"owner"}), {"hkA": 3}, fallback_uid=0) == ([0], [weights.U16])      # not registered
+    third = {hk: Decimal(1) / 3 for hk in "abc"}
+    assert weights.to_u16(third, {"a": 5, "b": 1, "c": 2}, 0) == ([1, 2, 5], [21845] * 3)
+    assert weights.to_u16({"a": Decimal("0.5"), "b": Decimal("0.5")}, {"a": 5, "b": 1}, 0) == ([1, 5], [32768, 32767])     # the lower uid first
 
 
 def test_scored_week_respects_genesis():
