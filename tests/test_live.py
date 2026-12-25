@@ -111,7 +111,7 @@ def test_check_drand_beacon():
         check_drand_beacon(7, {**good, "randomness": "00" * 32})
 
 
-def test_owner_head_is_scored_dethroned_and_never_reenters():
+def test_owner_head_is_scored_dethroned_and_stays_in_the_test():
     from clearance.validator.scoring import ItemScore
     from clearance.validator.state import CrownState
     owner, ch = "owner", "miner"
@@ -125,7 +125,7 @@ def test_owner_head_is_scored_dethroned_and_never_reenters():
     assert looks[ch]["items"] == n and looks[ch]["passed"]
     assert st.head == ch and [c.hotkey for c in st.crowns] == [ch]
     st.on_issue(102, items, meta, "cd" * 32, [owner, ch])
-    assert owner not in st.challengers
+    assert st.head == ch and st.challengers[owner].entry_issue == 102
 
 
 def _serve(routes):

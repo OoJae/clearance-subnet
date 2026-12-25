@@ -18,7 +18,8 @@ holds it up by an issue at most if the second hotkey has sealed for as long as t
 against it has few items: up to three issues. A miner only 3.5% better was kept out for all 26 simulated issues.
 
 A challenger whose hotkey is no longer registered leaves the test, and starts a new one if it registers
-again. When the head is no longer registered, the owner's baseline takes its place, as at the start.
+again. When the head is no longer registered, the owner's baseline takes its place, as at the start. The baseline also
+stays in the test after it has been beaten: a head that stops sealing loses to it even if nobody else mines.
 
 A seal that repeats another miner's table (gate G3_copy) is void: its items count neither for nor against it.
 """
@@ -105,8 +106,7 @@ class CrownState:
         self.challengers = {hk: ch for hk, ch in self.challengers.items() if hk in hotkeys}
         self.sealed = {hk: weeks for hk, weeks in self.sealed.items() if hk in hotkeys}      # the chain deletes the seals of one that left
         for hk in hotkeys:
-            if (hk != self.head and hk not in self.challengers and hk in self.first_week
-                    and hk not in self.owner_hotkeys):      # a dethroned owner never re-enters
+            if hk != self.head and hk not in self.challengers and hk in self.first_week:      # the owner's baseline too, once beaten
                 self.challengers[hk] = Challenger(hk, issue, self.first_week[hk])
         def look(ch: Challenger, its: list[C.Item], against: str = "", **kw) -> C.LookResult:
             k = issue - ch.entry_issue + 1
@@ -137,8 +137,7 @@ class CrownState:
             self.crowns.append(Crown(hk, issue, d))
             self.head = hk
             del self.challengers[hk]
-            if old not in self.owner_hotkeys:
-                self.challengers[old] = Challenger(old, issue + 1, self.first_week.get(old, 0), 1)
+            self.challengers[old] = Challenger(old, issue + 1, self.first_week.get(old, 0), 1)
             self.log.append({"issue": issue, "event": "crown", "hotkey": hk, "d": str(d), "dethroned": old})
         return results
 

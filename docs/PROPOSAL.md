@@ -53,6 +53,7 @@ The forecasts are graded every week against real decisions. The output is a live
    - The two are compared only on the weeks since both had joined. For the leader, a missed week counts as the worst case. A challenger that misses a week starts again at its next seal.
    - If several challengers pass in the same week, the crown goes to the one that sealed first, unless a later one passes the same test against that one too.
    - A challenger that is no longer registered leaves the test. When the leader is no longer registered, the owner's baseline takes its place.
+   - The owner's baseline stays in the test after it has been beaten, so a leader that stops sealing loses the crown even if nobody else mines.
    - The leader gets all the weight until somebody beats it. Past winners get nothing.
 
 ### Gates that give an item the worst error

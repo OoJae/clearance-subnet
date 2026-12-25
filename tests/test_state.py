@@ -162,12 +162,21 @@ def test_a_late_seal_over_a_good_one_is_no_gap():
     assert st.first_week["x"] == 105
 
 
+def test_a_leader_that_stops_sealing_loses_the_crown_even_if_nobody_better_than_the_baseline_mines():
+    """The owner's baseline stays in the test, and once it leads nobody is paid. A leader that goes on sealing never loses to it."""
+    top, uid = {"owner": 500_000, "best": 400_000, "weak": 520_000}, {"owner": 0, "best": 1, "weak": 2}
+    for miners, stops, end in ((("best",), 104, ("owner", [0])), (("best", "weak"), 104, ("owner", [0])), (("best",), 999, ("best", [1]))):
+        sealed = {"owner": always, **dict.fromkeys(miners, always), "best": lambda w: w < stops}
+        got = [(st.head, st.weights(uid, burn_uid=0)[0]) for _, st in _play({hk: top[hk] for hk in sealed}, sealed, 9)]
+        assert got[3] == ("best", [1]) and got[-2:] == [end] * 2, (miners, stops, got)
+
+
 def test_when_the_leader_leaves_the_owners_baseline_takes_its_place():
     """So whoever comes next must at least beat the baseline."""
     top = {"owner": 500_000, "best": 200_000, "same": 500_000, "second": 330_000}
     here = lambda hk, n: hk != "best" or n < 104
     got = [(st.head, sorted(st.challengers)) for _, st in _play(top, dict.fromkeys(top, always), 6, registered=here)]
-    assert got == [("best", ["same", "second"])] * 3 + [("second", ["same"])] * 3
+    assert got == [("best", ["owner", "same", "second"])] * 3 + [("second", ["owner", "same"])] * 3
     del top["second"]
     got = [(st.head, len(st.crowns)) for _, st in _play(top, dict.fromkeys(top, always), 8, registered=here)]
     *_, (_, st) = _play(top, dict.fromkeys(top, always), 8, registered=here)
