@@ -1,5 +1,5 @@
 """The crown test: does a challenger beat the head by a margin that survives removing any single
-trademark agent, applicant or goods class?
+trademark agent, applicant or goods class, or the two classes in which it gains most?
 
 For a set S of scored items, a removal group g and bootstrap replicate b:
 
@@ -15,8 +15,9 @@ least ~3% lower than the head's). q_k follows an O'Brien-Fleming-shaped boundary
 q_k = Phi(-C_OBF * sqrt(K / k)), so early looks need overwhelming evidence.
 
 Groups G = {nothing removed} + each of the TOP_AGENTS largest agents + each of the TOP_APPLICANTS
-largest applicants + each Nice class present. Removing a group must not flip the verdict, so an insider
-who knows one firm's, one applicant's or one class's outcomes early cannot win a crown with it.
+largest applicants + each Nice class present + the two classes in which the challenger gains most, together.
+Removing a group must not flip the verdict, so an insider who knows one firm's, one applicant's or two classes'
+outcomes early cannot win a crown with it. One who knows three or more classes still can.
 
 Everything is exact and platform-independent:
   * item errors are integers (clearance.protocol.score);
@@ -88,13 +89,19 @@ def bootstrap_weights(n_clusters: int, seed: int, b: int = B) -> np.ndarray:
     return np.concatenate(list(weight_rows(n_clusters, seed, b)))
 
 
-def groups(items: list[Item]) -> list[tuple[str, str]]:
+def groups(items: list[Item]) -> list[tuple[str, str | tuple[str, str]]]:
     G = [("all", "")]
     ag = Counter(i.agent for i in items if i.agent)
     ap = Counter(i.applicant for i in items if i.applicant)
     G += [("agent", a) for a, _ in sorted(ag.items(), key=lambda t: (-t[1], t[0]))[:TOP_AGENTS]]
     G += [("applicant", a) for a, _ in sorted(ap.items(), key=lambda t: (-t[1], t[0]))[:TOP_APPLICANTS]]
-    G += [("nice", c) for c in sorted({i.nice for i in items if i.nice})]
+    gain = Counter()
+    for i in items:
+        if i.nice:
+            gain[i.nice] += i.e_head - i.e_chal
+    G += [("nice", c) for c in sorted(gain)]
+    if len(gain) > 1:
+        G.append(("nice", tuple(sorted(sorted(gain, key=lambda c: (-gain[c], c))[:2]))))
     return G
 
 
@@ -108,16 +115,17 @@ def _cluster_keys(items: list[Item]) -> tuple[np.ndarray, int]:
 @dataclass
 class LookResult:
     passed: bool
-    worst_group: tuple[str, str]   # the removal group closest to failing (or failing worst)
+    worst_group: tuple[str, str | tuple[str, str]]   # the removal group closest to failing (or failing worst)
     worst_below: int               # replicates with R < THETA in that group
     allowed: int
     d_lcb: Decimal | None          # min over groups of ln(R at the q_k quantile), if passed
 
 
-def _keep_mask(items: list[Item], kind: str, val: str) -> np.ndarray:
+def _keep_mask(items: list[Item], kind: str, val: str | tuple[str, str]) -> np.ndarray:
     if kind == "all":
         return np.ones(len(items), dtype=bool)
-    return np.array([getattr(i, kind) != val for i in items], dtype=bool)
+    gone = val if isinstance(val, tuple) else (val,)
+    return np.array([getattr(i, kind) not in gone for i in items], dtype=bool)
 
 
 def look(items: list[Item], K: int, k: int, drand_randomness_hex: str, look_id: str,

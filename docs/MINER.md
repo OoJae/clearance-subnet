@@ -89,7 +89,7 @@ To compare yourself with them, run the backtest with `--week 2918`, the week who
 
 R1 needs the full archive (see the end of this guide). It does not run on the starter pack. In the [audit](AUDIT.md), on a sample of 2,500 of the decisions in step 3, its error was 0.329, against 0.405 for R0 and 0.417 for the base rate.
 
-Only the current leader earns weight. Until you take the crown, your weight and incentive stay at 0, even when everything works. To take the crown you must beat the current leader by at least 3%. The margin must still hold after leaving out any one of the 20 largest agents, any one of the 20 largest applicants, or any one goods class. The test must also be sure that your lead is not luck, so a small lead can take several weeks to win. If several miners pass in the same week, the one that sealed first gets the crown, unless a later one passes the same test against that one too.
+Only the current leader earns weight. Until you take the crown, your weight and incentive stay at 0, even when everything works. To take the crown you must beat the current leader by at least 3%. The margin must still hold after leaving out any one of the 20 largest agents, any one of the 20 largest applicants, any one goods class, or the two classes in which you gain most. The test must also be sure that your lead is not luck, so a small lead can take several weeks to win. If several miners pass in the same week, the one that sealed first gets the crown, unless a later one passes the same test against that one too.
 
 Where the room is:
 

@@ -1,6 +1,7 @@
 import hashlib
 import math
 import random
+from dataclasses import replace
 from decimal import Decimal
 
 import pytest
@@ -141,6 +142,18 @@ def test_crown_resists_single_agent_insider():
     rigged = [crown.Item(i.process, i.agent, i.applicant, i.nice, i.e_head, 0 if i.agent == big else i.e_chal)
               for i in items]
     assert not crown.look(rigged, 12, 12, rnd, "t/3").passed
+
+
+def test_crown_resists_an_insider_of_two_classes():
+    """Somebody who knows every outcome of two goods classes, and otherwise forecasts as well as the head. Leaving out one class
+    at a time would not stop it: each of the two is enough without the other."""
+    items = _items(4000, lambda r: r.randrange(0, 400_000), lambda r: r.randrange(0, 400_000), seed=8)
+    items = [replace(i, nice=("35", "41", "44", "9", "25")[i.process % 10 // 2], e_chal=0 if i.process % 10 < 4 else i.e_chal) for i in items]
+    res = crown.look(items, 12, 12, "ef" * 32, "t/4")
+    assert not res.passed and res.worst_group == ("nice", ("35", "41")) and crown.groups(items)[-1] == res.worst_group
+    alone = [crown.look([i for i in items if i.nice != c], 12, 12, "ef" * 32, "t/5", robust=False).passed for c in ("35", "41")]
+    assert alone == [True, True]
+    assert crown.groups([i for i in items if i.nice == "9"])[-1] == ("nice", "9")                      # one class only: no pair
 
 
 # ---------------------------------------------------------------- horizon and weights

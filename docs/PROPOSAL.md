@@ -49,7 +49,7 @@ The forecasts are graded every week against real decisions. The output is a live
    - An honest probability and the best ranking give the lowest expected error.
 5. **Crown.**
    - A challenger takes the crown only if its error beats the current leader's by at least 3%.
-   - The margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, or any one goods class. The test is a cluster bootstrap with O'Brien–Fleming sequential looks.
+   - The margin must still hold after removing any one of the 20 largest trademark agents, any one of the 20 largest applicants, any one goods class, or the two classes in which the challenger gains most. The test is a cluster bootstrap with O'Brien–Fleming sequential looks.
    - The two are compared only on the weeks since both had joined. For the leader, a missed week counts as the worst case. A challenger that misses a week starts again at its next seal.
    - If several challengers pass in the same week, the crown goes to the one that sealed first, unless a later one passes the same test against that one too.
    - A challenger that is no longer registered leaves the test. When the leader is no longer registered, the owner's baseline takes its place.

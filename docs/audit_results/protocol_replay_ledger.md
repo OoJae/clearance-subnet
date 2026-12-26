@@ -17,4 +17,4 @@
 insider_1firm: crowned at 0 of 99 looks; without the leave-one-group rule it would have passed 0 looks.
 insider_1class: crowned at 0 of 99 looks; without the leave-one-group rule it would have passed 96 looks.
 
-Crowns: R1 at issue 2815 (D = 0.102219392)
+Crowns: R1 at issue 2815 (D = 0.071489205)

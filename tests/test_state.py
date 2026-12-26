@@ -64,7 +64,7 @@ def _play(top, sealed, issues, hide=lambda n, hk, i, st: False, seed=3, per=700,
             st.register_seals(hk, on_time[hk], weeks)
         items = [ItemScore(n * 1000 + i, rng.choice(weeks), {}, {}) for i in range(per)]
         for i, s in enumerate(items):
-            for hk in {*hks, st.head}:
+            for hk in dict.fromkeys([*hks, st.head]):              # in a fixed order: each one draws from the same luck
                 e = rng.randrange(top[hk])                         # drawn for a missing row too, so that nothing else changes
                 gate = "no_commitment" if s.week not in on_time[hk] else "missing_reveal" if hide(n, hk, i, st) else None
                 s.errors[hk] = E_MISSING[0] if gate else e
