@@ -192,3 +192,40 @@ def test_miner_state_saves_numpy_forecaster_stats(tmp_path):
                                         "seen": {3}}}}, "revealed": {}}
     m.save()
     assert json.load(open(m.sp))["sealed"]["2920"]["fit"] == {"n": 7, "rate": 0.5, "by_class": [1, 2], "seen": "{3}"}
+
+
+def test_a_seal_does_not_use_the_connection_of_the_week_before(tmp_path, monkeypatch):
+    """The SDK's client gives up for good after a long time offline; the miner idles for a week between seals."""
+    from types import SimpleNamespace
+
+    import bittensor as bt
+
+    from clearance.miner import run
+
+    class GaveUp:
+        def execute(self, intent, wallet):
+            raise ConnectionError("exhausted endpoint retries")
+
+    class Fresh:
+        def __init__(self, network):
+            self.network = network
+
+        def execute(self, intent, wallet):
+            return SimpleNamespace(success=True)
+
+    c = TableCommitment(2921, bytes(range(32)), 5, bytes(32), "https://m.example", bound=True)
+
+    def build(fn, data, arg, week, path, *rest):
+        open(path, "w").close()
+        return c, {}
+
+    monkeypatch.setattr(bt, "Subtensor", Fresh)
+    monkeypatch.setattr(run, "in_child", build)
+    monkeypatch.setattr(run, "hotkey_address", lambda *a: "5Test")
+    monkeypatch.setattr("clearance.chain.keychain_wallet", lambda spec, *a: spec)
+    m = run.Miner(run.parser().parse_args(["--data", str(tmp_path), "--netuid", "756", "--wallet", "w", "--hotkey", "h",
+                                           "--genesis-week", "2920", "--mirror-url", "https://m.example",
+                                           "--mirror-dir", str(tmp_path / "mirror"), "--deadline-shift-days", "100000", "--apply"]))
+    m.dates = {2921: "2026-12-29"}
+    m.chain._sub = GaveUp()
+    assert m.seal(2921)["committed"] and "2921" in m.st["sealed"] and isinstance(m.chain._sub, Fresh)

@@ -350,6 +350,7 @@ class Miner:
         # on one machine take turns instead of both needing their peak memory at once
         with archive.consistent(self.D):
             c, facts = in_child(build, self.D, arg, w, new, self.a.mirror_url, self.hotkey_ss58)
+            self.chain._sub = None      # connect anew: a connection idle since last week's seal may have given up for good
             if new and not late and (time.time() >= self.deadline(self.dates[w]) or self.adopt(w)):
                 os.remove(new)
                 raise TooLate(f"while the table of week {w} was being built its deadline passed, or another run sealed the week: it was not sent")
