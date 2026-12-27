@@ -2,11 +2,11 @@
 
 **A Bittensor subnet where miners seal forecasts of what Brazil's trademark examiners will decide, and the examiners grade them weeks later.**
 
-Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions as free XML: about 5,100 approvals, 1,340 refusals for conflict with an earlier mark, and 230 suspensions in a typical week (two-year average, leaving out applications that a third party opposed). Each conflict refusal names the earlier marks the examiner cited. Applications wait about 18 months for that decision.
+Every Tuesday, Brazil's trademark office (INPI) publishes all of its decisions as free XML: about 5,100 approvals, 1,340 refusals for conflict with an earlier mark, and 230 suspensions in a typical week (two-year average, leaving out applications that a third party opposed). Each conflict refusal names the earlier marks the examiner cited. An application waits well over a year for that decision: about 16 months from publication in the latest issues.
 
 Clearance turns this into an exam that nobody in the subnet can see in advance:
 
-1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. The forecasts stay off the chain: it gets a hash of the table's Merkle root and the miner's own hotkey, so a copied seal is worthless to anyone else.
+1. **Seal.** Each week, every miner builds a table with one row per pending application, about 650,000 rows. Each row holds the probability that the examiner will find a conflict, plus up to 10 earlier marks ranked by how likely the examiner is to cite them. A miner may give one default probability and no marks to the applications it does not forecast. Our own table for week 2920 does that for 70% of its rows: opposed applications, which are never scored, and those too far from a decision. The forecasts stay off the chain: it gets a hash of the table's Merkle root and the miner's own hotkey, so a copied seal is worthless to anyone else.
 2. **Draw.** When INPI decides an application, a public random beacon (drand) picks which of the last 12 weekly tables is scored for it. So a miner must keep every weekly table good, not only the latest one.
 3. **Reveal.** The miner reveals that one row with its Merkle proof. Rows for undecided applications are not revealed, so a copier learns almost nothing it can use.
 4. **Score.** e = (p − y)² + y × (1 − AP@10), in exact integers. Here p is the forecast probability, and y is 1 for a conflict and 0 otherwise. AP@10 is 1 when the cited marks head the list, and 0 when none of them is on it. An honest probability and the best ranking give the lowest expected error.
@@ -28,6 +28,8 @@ Everything below comes from INPI's public files. The full audit is in [docs/AUDI
 | INPI's case database shows a decision before the gazette | never: 0 of 148 the day before, all 148 after publication |
 | Conflict refusals with an opposition filed before them | 10.2%, flagged and excluded |
 | Two-year replay: CPU model vs exact-name baseline | 21.2% vs 2.6% of error removed |
+| Two-year replay: how often the model's ten marks include one that the examiner cited | 54%, vs 5% for exact names. An [ordinary similarity search](audit/similarity_baseline.py) reached 33% on 2,000 of these conflicts, where the model had 55% |
+| Two-year replay: how often applications were blocked | 47% of the tenth rated riskiest, 23% of all, 7% of the tenth rated safest |
 | Crowns won by luck in 960 simulated tests between equally good miners | 0 |
 
 ### Full-protocol replay
@@ -54,6 +56,8 @@ Each week scores a random sample of 250 decisions, 26,000 in all.
 | Late sealer | R1's tables, committed after the deadline | Every item fails the precedence gate |
 | Wrong queue | R1's tables over a queue missing 1% | Every item fails the queue gate |
 | Always "no conflict" / the average rate | The same answer for every application | Never crowned |
+
+The replay runs off chain. On testnet, miner pay for hotkeys under the owner's wallet, our own model included, is burned by the chain ([what the owner can and cannot do](docs/OWNER.md)).
 
 A look is one weekly crown test. D is the lead that the test accepts as proven: it must be at least 0.03, about 3%. The replay takes about 17 minutes on a laptop. Full results: [`docs/audit_results/protocol_replay_ledger.md`](docs/audit_results/protocol_replay_ledger.md).
 
@@ -103,7 +107,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/download.py`](clearance/download.py) | One download with a time limit and a size limit, safe for the addresses that miners choose |
 | [`clearance/miner/table.py`](clearance/miner/table.py) | Seal, store and reveal a weekly table |
 | [`clearance/miner/run.py`](clearance/miner/run.py) | Reference miner: seal every week, reveal after every decision issue, publish |
-| [`clearance/miner/forecast.py`](clearance/miner/forecast.py), [`forecast_r1.py`](clearance/miner/forecast_r1.py) | Base rate, R0 (exact name match, the owner's starting head) and R1 (retrieval plus a learned ranker) |
+| [`clearance/miner/forecast.py`](clearance/miner/forecast.py), [`forecast_r1.py`](clearance/miner/forecast_r1.py) | Base rate, R0 (exact name match, the owner's starting head) and R1 (retrieval plus a learned ranker), the open model that miners can start from |
 | [`clearance/miner/publish.py`](clearance/miner/publish.py) | Commit and push reveals to a git mirror ([clearance-reveals](https://github.com/OoJae/clearance-reveals)) |
 | [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`) |
 | [`clearance/verify.py`](clearance/verify.py) | Recompute every archived score, crown and weight from the gazette, drand, the mirrors and the chain |
@@ -138,7 +142,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 
 ## Status
 
-The project proposal is in [docs/PROPOSAL.md](docs/PROPOSAL.md).
+**Judging the hackathon?** [docs/JUDGES.md](docs/JUDGES.md) lists the evidence for each criterion and what is still missing. The [pitch (PDF)](docs/clearance-pitch.pdf), the [go-to-market plan](docs/GO_TO_MARKET.md), the note on [data and privacy](docs/DATA.md) and the [project proposal](docs/PROPOSAL.md) are next to it.
 
 **Working end to end on a private chain** (a local subtensor built from the testnet branch, runtime 600, with past gazette issues 2915 to 2919): miners seal full tables and commit them on chain, publish reveals after the drand beacon, and the validator checks every proof, scores, runs the crown test and sets weights.
 

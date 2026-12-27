@@ -9,8 +9,8 @@ Clearance is a subnet where miners seal weekly forecasts of what Brazil's tradem
 ### The problem
 
 - **Trademark clearance is a guess.** Before a business files a trademark, it pays an agent to search for earlier marks that might block it. The search returns hundreds of similar names, and the agent guesses which ones an examiner will actually cite.
-- **The cost is high.** A wrong guess costs the filing fee and about 18 months of waiting for a decision, and possibly a forced rebrand.
-- **Nobody measures the tools.** Clearance tools, including the free AI conflict checker that Brazil's trademark office (INPI) is now rolling out, publish no forward-sealed accuracy figure.
+- **The cost is high.** A wrong guess costs the filing fee and well over a year of waiting for a decision, and possibly a forced rebrand.
+- **The tools do not publish a record.** At least one Brazilian product sells a refusal-risk score and says it was tested on past decisions. We found no product that publishes such a test with a method others can check, and none that seals its forecasts before the decision. The free form of Brazil's trademark office (INPI) shows similar marks, not a probability.
 
 ### The answer key already exists, for free
 
@@ -19,7 +19,7 @@ Every Tuesday, INPI publishes all of its trademark decisions as free XML in the 
 - about 1,340 refusals for conflict with an earlier mark (Art. 124 XIX), each naming the earlier marks the examiner cited;
 - about 230 suspensions waiting on an earlier mark.
 
-The examiner writes each label after the application has waited about 18 months. That makes it a dense, permanent, independent answer key that nobody inside the subnet controls.
+The examiner writes each label after the application has waited well over a year. That makes it a dense, permanent, independent answer key that nobody inside the subnet controls.
 
 ### What the subnet produces
 
@@ -123,4 +123,4 @@ The class insider shows why the leave-one-group rule matters. It saw every outco
 
 - **Weekly labels:** a small lead needs several gazette weeks of evidence to win a crown.
 - **One office:** the first version covers Brazil only, because it is the only office we checked that publishes examiner citations openly and for free.
-- **Early revenue is modest:** sustainability in year one rests on emissions and the crowdloan.
+- **Early revenue is modest, and still unproven:** the programs run on one computer, so about 50 paying firms would cover the costs without emissions, at a price we have not tested. We launch on mainnet only if firms use the reports: see the [launch conditions](GO_TO_MARKET.md#we-launch-on-mainnet-only-if).

@@ -1,0 +1,21 @@
+{
+ "n": 2000,
+ "seed": 7,
+ "every_mark": {
+  "any_of_ten": 0.2135,
+  "first": 0.0875
+ },
+ "not_ended": {
+  "any_of_ten": 0.333,
+  "first": 0.1525
+ },
+ "open_model": {
+  "any_of_ten": 0.5485,
+  "first": 0.258
+ },
+ "exact_name": {
+  "any_of_ten": 0.052,
+  "first": 0.0395
+ },
+ "value": 0.333
+}

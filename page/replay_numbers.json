@@ -1,0 +1,120 @@
+{
+ "decisions": 26000,
+ "issues": [
+  2815,
+  2918
+ ],
+ "conflict_rate": 0.2285,
+ "blocked_by_tenth": [
+  0.4654,
+  0.345,
+  0.3046,
+  0.2577,
+  0.2238,
+  0.1873,
+  0.1708,
+  0.1481,
+  0.1142,
+  0.0677
+ ],
+ "riskiest_fifth_finds": 0.3547,
+ "above_half": 0.0057,
+ "r1": {
+  "any_of_ten": 0.5439,
+  "first": 0.2604
+ },
+ "r0": {
+  "any_of_ten": 0.0545,
+  "first": 0.0407
+ },
+ "error_removed": {
+  "r1": 0.2124,
+  "r0": 0.0259
+ },
+ "examples": {
+  "issue": 2918,
+  "drand_round": 34671412,
+  "rows": [
+   {
+    "p": "939766230",
+    "name": "TK",
+    "cls": "25",
+    "risk": 0.438,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939714914",
+    "name": "Projeta Contabilidade",
+    "cls": "35",
+    "risk": 0.427,
+    "kind": "xix",
+    "rank": 8
+   },
+   {
+    "p": "939848350",
+    "name": "GRAN CANÁRIO",
+    "cls": "37",
+    "risk": 0.407,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939860104",
+    "name": "DAISO",
+    "cls": "07",
+    "risk": 0.309,
+    "kind": "xix",
+    "rank": 4
+   },
+   {
+    "p": "938538985",
+    "name": "VOGA MODEL V model",
+    "cls": "35",
+    "risk": 0.267,
+    "kind": "xix",
+    "rank": 4
+   },
+   {
+    "p": "939916819",
+    "name": "Raiz do Pão",
+    "cls": "43",
+    "risk": 0.229,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939697564",
+    "name": "DURAFORT",
+    "cls": "37",
+    "risk": 0.184,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939884518",
+    "name": "Prof Anderson Arraes",
+    "cls": "41",
+    "risk": 0.134,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939661985",
+    "name": "Base de voo Decole seu negócio.",
+    "cls": "35",
+    "risk": 0.117,
+    "kind": "none",
+    "rank": null
+   },
+   {
+    "p": "939853892",
+    "name": "DOPAMINA BRAND",
+    "cls": "40",
+    "risk": 0.105,
+    "kind": "none",
+    "rank": null
+   }
+  ]
+ }
+}

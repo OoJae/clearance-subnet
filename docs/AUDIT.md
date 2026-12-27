@@ -41,7 +41,7 @@ Six smaller labelling fixes are listed under "Changes to the design".
 
   "No conflict" is 76.6% of eligible items.
 - **Citations.** A refusal cites a median of 1 earlier mark; p95 is 3.
-- **Decision lag.** The median is 78 issues (about 18 months) after publication; p5 is 71 and p95 is 83. The queue is close to first-in, first-out, so a forecast made today covers decisions 71 to 83 weeks out.
+- **Decision lag.** The median is 78 issues (about 18 months) after publication; p5 is 71 and p95 is 83. The queue is close to first-in, first-out, so a forecast made at publication covers decisions 71 to 83 weeks out. This is the two-year figure. The wait has been getting shorter, to about 16 months in the latest issues, and since November 2026 INPI also decides some young applications early.
 
 ## Replay: does a better model clearly win, and is there room left?
 

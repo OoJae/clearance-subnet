@@ -1,0 +1,8 @@
+{
+ "5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc": {"name": {"en": "Owner's baseline", "pt": "Referência do dono"}, "kind": "owner"},
+ "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r": {"name": {"en": "Our model", "pt": "Nosso modelo"}, "kind": "r1"},
+ "5DXeLvQib7aNXAmAxb29WTdwGG2ThJzgB31cTrecXy4SSR5f": {"name": {"en": "Copier", "pt": "Copiador"}, "kind": "copy"},
+ "5FHwBWFXVxD3YnjRy6qUkjsYXEW9oHRGHUitZnR8Z5UKREHg": {"name": {"en": "Late sealer", "pt": "Atrasado"}, "kind": "late"},
+ "5G6rNbMzF9p182EgfCytuu47AmVZWcX26PGj2TPPZeJgL4bD": {"name": {"en": "Always “no conflict”", "pt": "Sempre “sem conflito”"}, "kind": "none"},
+ "5GjXDawqa6oE7v7CdwndPMDZQHNNehNNBGcA38BpWY3mYmhe": {"name": {"en": "Independent miner", "pt": "Participante independente"}, "kind": "miner"}
+}

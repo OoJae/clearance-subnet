@@ -1,0 +1,57 @@
+{
+ "netuid": 756,
+ "read_at_block": 8752859,
+ "read_at": "2026-12-27 13:35",
+ "seals": [
+  {
+   "week": 2920,
+   "uid": 0,
+   "hotkey": "5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc",
+   "kind": "owner",
+   "block": 8716967,
+   "time": "2026-12-22 13:57",
+   "root": "9c08b420d5fde3c62ea963c003077939cdd442bdda04d689d648b0d067742f83",
+   "rows": 648717
+  },
+  {
+   "week": 2920,
+   "uid": 1,
+   "hotkey": "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r",
+   "kind": "r1",
+   "block": 8717173,
+   "time": "2026-12-22 14:38",
+   "root": "26e1435480f13ad324b0e5399929d73b1e4cbff5c6830c02bab0cc904d7f91c3",
+   "rows": 648717
+  },
+  {
+   "week": 2920,
+   "uid": 2,
+   "hotkey": "5DXeLvQib7aNXAmAxb29WTdwGG2ThJzgB31cTrecXy4SSR5f",
+   "kind": "copy",
+   "block": 8726651,
+   "time": "2026-12-23 22:14",
+   "root": "26e1435480f13ad324b0e5399929d73b1e4cbff5c6830c02bab0cc904d7f91c3",
+   "rows": 648717
+  },
+  {
+   "week": 2920,
+   "uid": 4,
+   "hotkey": "5G6rNbMzF9p182EgfCytuu47AmVZWcX26PGj2TPPZeJgL4bD",
+   "kind": "none",
+   "block": 8726727,
+   "time": "2026-12-23 22:29",
+   "root": "dd695eeb758e09ba7ec0c4fd3b23c8fa527e092ec74b48d8fbb8f244da0192c9",
+   "rows": 648717
+  },
+  {
+   "week": 2920,
+   "uid": 5,
+   "hotkey": "5GjXDawqa6oE7v7CdwndPMDZQHNNehNNBGcA38BpWY3mYmhe",
+   "kind": "miner",
+   "block": 8737929,
+   "time": "2026-12-25 11:49",
+   "root": "4d10576fde0f478cacc5bf47d7758da7c65fc28106da831f3d64c584446c3327",
+   "rows": 648717
+  }
+ ]
+}
