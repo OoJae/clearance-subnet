@@ -1,8 +1,8 @@
 # For the judges
 
-Everything you need for the six criteria, with the evidence. All accuracy figures here are a **replay** of past decisions, unless a line says **live**.
+Everything you need for the six criteria, with the evidence. All accuracy figures here are a **replay** of past decisions, unless a line says **live**. The pitch is [here as a PDF](clearance-pitch.pdf).
 
-**Start with two minutes:** the [pitch (PDF)](clearance-pitch.pdf), then the one-command check in the [README](../README.md#mine-or-check).
+**Start with two minutes:** the [project page](https://oojae.github.io/clearance-subnet/), then the one-command check in the [README](../README.md#mine-or-check).
 
 | Criterion | What we claim | Where to check | What is still missing |
 |---|---|---|---|

@@ -142,7 +142,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 
 ## Status
 
-**Judging the hackathon?** [docs/JUDGES.md](docs/JUDGES.md) lists the evidence for each criterion and what is still missing. The [pitch (PDF)](docs/clearance-pitch.pdf), the [go-to-market plan](docs/GO_TO_MARKET.md), the note on [data and privacy](docs/DATA.md) and the [project proposal](docs/PROPOSAL.md) are next to it.
+**Judging the hackathon?** [docs/JUDGES.md](docs/JUDGES.md) lists the evidence for each criterion and what is still missing, and the [project page](https://oojae.github.io/clearance-subnet/) gives the overview. The [pitch (PDF)](docs/clearance-pitch.pdf), the [go-to-market plan](docs/GO_TO_MARKET.md), the note on [data and privacy](docs/DATA.md) and the [project proposal](docs/PROPOSAL.md) are next to it.
 
 **Working end to end on a private chain** (a local subtensor built from the testnet branch, runtime 600, with past gazette issues 2915 to 2919): miners seal full tables and commit them on chain, publish reveals after the drand beacon, and the validator checks every proof, scores, runs the crown test and sets weights.
 
