@@ -60,11 +60,13 @@ KIND = {"none": ("not blocked", "Decision in the gazette: not blocked by an earl
 def rows(bundle: str, issue: int, hotkey: str, arch: dict) -> tuple[list[dict], list]:
     """Six revealed rows that list marks: the first three blocked and the first three others in the beacon's order."""
     c = arch["commitments"][hotkey]
-    meta = json.load(open(os.path.join(bundle, "bundle.json"), encoding="utf-8"))["mirror_copies"]
+    meta = json.load(open(os.path.join(bundle, "bundle.json"), encoding="utf-8")).get("mirror_copies", {})
     weeks = {int(k): v for k, v in c.items()}
     week = max(weeks)
     w, root, size, _, mirror, block, _ = weeks[week]
-    base = next(v + mirror[len(k):] for k, v in meta.items() if mirror.startswith(k))
+    base = os.path.join("kept", hotkey)       # live weeks: what the validator kept; rehearsals: the copied mirror
+    if not os.path.exists(os.path.join(bundle, base, "reveals", f"{issue}.jsonl.gz")):
+        base = next(v + mirror[len(k):] for k, v in meta.items() if mirror.startswith(k))
     with gzip.open(os.path.join(bundle, base, "reveals", f"{issue}.jsonl.gz"), "rt") as f:
         rev = {r["p"]: r for r in map(json.loads, f) if r["w"] == week}
     it = pd.read_parquet(os.path.join(bundle, "tables", "items.parquet"), columns=["p", "merit_n", "eligible", "label_kind", "label", "nice"])

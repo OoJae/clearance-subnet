@@ -6,7 +6,7 @@ import argparse
 import json
 import os
 
-from build import FIRST_ISSUE, REPO, bars, e, load, p0, table
+from build import FIRST_ISSUE, REPO, bars, e, load, p0, results_due, scored, table
 
 CSS = """
 @page{size:1280px 720px;margin:0}*{box-sizing:border-box}html{scroll-snap-type:y mandatory;background:#dfe4dd}body{margin:0;color:#14211b;font:25px/1.42 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -26,10 +26,18 @@ var s=[].slice.call(document.querySelectorAll('section')),m=innerHeight/2,i=s.fi
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--bundle", default=None, help="the public verify/ directory: its scored weeks replace \"to come\"")
     a = ap.parse_args()
     N, L, S = load("replay_numbers.json"), load("live.json"), load("similarity.json")
     t, ex = N["blocked_by_tenth"], next(r for r in N["examples"]["rows"] if r["rank"])
     seal = {(s["uid"], s["week"]): s for s in L["seals"]}
+    F = [f for f in scored(a.bundle) if not f["rehearsal"] and f["head_error"] is not None and f["base_error"] is not None]
+    due = {d["n"]: d["t"][:16].replace("T", " ") for d in results_due("en")}
+    live = [[due.get(f["n"], ""), f'{"First live score" if f["n"] == FIRST_ISSUE else "Live score"}, gazette {f["n"]}: the leader’s error is {f["head_error"]:.3f}, exact name search {f["base_error"]:.3f}', "scored"] for f in F[-3:]]
+    if not F:
+        live = [["2027-01-02 03:00", f"First live score, gazette {FIRST_ISSUE}", "to come"], ["2027-01-09 and 16", "Second and third live scores", "to come"]]
+    elif F[-1]["n"] + 1 in due:
+        live.append([due[F[-1]["n"] + 1], f'Next live score, gazette {F[-1]["n"] + 1}', "to come"])
     look = [("Exact name search", N["r0"]["any_of_ten"], p0(N["r0"]["any_of_ten"]))]
     if S:
         look.append(("Ordinary similarity search", S["value"], p0(S["value"])))
@@ -62,7 +70,7 @@ def main():
         ("", f"""<span class="tag live">Live on testnet, NetUID 756</span><h2>What is on chain today</h2>{table(["When (UTC)", "What", "Block"], [
 [seal[(0, 2920)]["time"], "The baseline seals week 2920", f'{seal[(0, 2920)]["block"]:,}'], [seal[(1, 2920)]["time"], "Our model seals week 2920", f'{seal[(1, 2920)]["block"]:,}'],
 [seal[(5, 2920)]["time"], "The first outside miner seals (a swap with another hackathon team)", f'{seal[(5, 2920)]["block"]:,}'],
-["2027-01-02 03:00", f"First live score, gazette {FIRST_ISSUE}", "to come"], ["2027-01-09 and 16", "Second and third live scores", "to come"]], (0, 2))}
+*live], (0, 2))}
 <p class="soft" style="margin-top:22px">January tests forecasts made one to three weeks ahead. The full 12-week draw starts in March.</p>"""),
         ("", f"""<h2>First buyers: the 489 heavy filers</h2>{table(["", "What it does", "What it does not show"], [
 ["INPI’s own form", "Shows similar marks at filing, free", "A probability or a track record"], ["TrademarkIQ Signal", "Sells a risk score for Brazil", "We found no published test result"],

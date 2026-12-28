@@ -200,7 +200,7 @@ def en(N: dict, L: dict, S: dict | None, F: list[dict]) -> str:
 ["Use a different list of applications", "Every row rejected"],
 ["Always say “no conflict”", "Never beats the leader"],
 ["Enter late with equal skill", "0 of 99"]])}
-<p>A miner who knew three large classes in advance did win in our tests, in 5 of 8. That limit is in <a href="{REPO}#design-decisions">the design notes</a>. Three attackers also run live on testnet, and their live results will appear here.</p>
+<p>A miner who knew three large classes in advance did win in our tests, in 5 of 8. That limit is in <a href="{REPO}#design-decisions">the design notes</a>. Three attackers also run live on testnet{", and the <a href=" + chr(34) + "results/en.html" + chr(34) + ">results page</a> shows how they did" if F else ", and their live results will appear here"}.</p>
 <h2 style="margin-top:42px">Found by other people, fixed before the first live score</h2>{table(["Who", "What they found", "What changed"], [
 [f'<a href="https://github.com/mryavascann/loophole">Loophole</a>, another subnet in this hackathon', "A leader could lose the crown to its own second key, again and again, and keep being paid", "Only the current leader is paid (25 December)"],
 ["Swift Bot Labs", "A leader that stopped sealing could keep the crown", "The owner’s baseline stays in the test (26 December)"],
