@@ -48,7 +48,7 @@ p{margin:0 0 .9em;max-width:62ch}a{color:var(--brazil);text-decoration-thickness
 :focus-visible{outline:3px solid var(--brazil);outline-offset:3px}.onred :focus-visible,.rail :focus-visible{outline-color:var(--rose)}
 small,.small{font-size:.86em}.soft{color:var(--soft)}.lede{font-size:clamp(1.13rem,1.35vw,1.5rem);line-height:1.42}
 .mono,.data{font-family:var(--data);font-size:.84em;overflow-wrap:anywhere}.label{font:500 .8rem/1.3 var(--data);letter-spacing:.06em}
-.in{max-width:1440px;margin:0 auto;padding:0 var(--m)}.skip{position:absolute;left:var(--m);top:-60px;z-index:60;background:var(--paper);color:var(--iron);padding:10px 16px;font:600 1rem var(--display)}.skip:focus{top:8px}
+.in{max-width:1600px;margin:0 auto;padding:0 var(--m)}.skip{position:absolute;left:var(--m);top:-60px;z-index:60;background:var(--paper);color:var(--iron);padding:10px 16px;font:600 1rem var(--display)}.skip:focus{top:8px}
 .rail{position:sticky;top:0;z-index:50;background:var(--deep);color:var(--paper);view-transition-name:rail;font:500 1rem/1 var(--display)}
 .rail .in{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);min-height:var(--rail)}.rail a{color:inherit;text-decoration:none;padding:12px 0;position:relative;white-space:nowrap}
 .rail .home{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:1.44rem;font-weight:640;letter-spacing:-.026em}.rail .home strong{font-weight:inherit}.rail .sym{width:27px;height:27px;display:block}

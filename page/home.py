@@ -20,7 +20,7 @@ CSS = """
 .story{position:relative;margin-top:calc(var(--rail)*-1);color:var(--paper);background:var(--paper)}
 .stage{display:none}.ch{position:relative;min-height:100svh;display:grid;isolation:isolate;overflow:clip}
 .ch>picture{position:absolute;inset:0;z-index:-1}.ch>picture img{width:100%;height:100%;object-fit:cover;display:block}
-.words{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:end;padding:calc(var(--rail) + 28px) var(--m) clamp(26px,5.5svh,64px);width:100%;max-width:1760px;margin:0 auto}
+.words{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:end;padding:calc(var(--rail) + 28px) var(--m) clamp(26px,5.5svh,64px);width:100%;max-width:1600px;margin:0 auto}
 .words>*{grid-column:1/8}.words .lede{max-width:33em}.words h2{margin-bottom:.45em}.ink{color:var(--iron)}
 .ln{display:block;overflow:hidden;padding-bottom:.11em;margin-bottom:-.11em}.ln>span{display:block}
 .first h1{margin-bottom:.42em}.first .slip{grid-column:auto;position:absolute;left:60.4%;right:var(--m);bottom:clamp(26px,5.5svh,64px)}
@@ -43,9 +43,10 @@ html.live .words>h1,html.live .words>h2{transform:none}html.live .ln>span{transf
 html.live .words{z-index:2}@media(prefers-reduced-motion:reduce){html.live .words{transition:none}}
 @media(max-width:1020px){.whole>*,.row1>*{grid-column:1/7}}
 @media(max-width:760px),(max-aspect-ratio:4/5){.words>*,.first .slip,.space>*,.whole>*,.row1>*,.pair>.slip,.pair>.slip+.slip,.crown>*,.back>*,.pair>.tag{grid-column:1/-1}.back ul{grid-template-columns:minmax(0,1fr);gap:16px}.back li{padding-top:12px}
-.first .slip{position:static;margin:20px calc(var(--m)*-1) calc(clamp(26px,5.5svh,64px)*-1);padding:14px var(--m) 18px;font-size:.92rem}.first .slip .big{font-size:1.2rem;margin-bottom:.25em}.first .slip .soft{display:none}.words .lede{font-size:1.06rem}.first .acts{margin-top:1rem;gap:8px 24px}
-.space>*{padding:0 34px}.whole,.row1{align-content:end}.whole h2,.row1 h2{font-size:1.85rem}.whole p,.row1 p{font-size:1rem;margin-bottom:.6em}.seals{margin:8px 0 6px;gap:8px}.seals small{font-size:.68rem}
-.words>.eye{left:50%;top:27.5%;width:48vw}.eye p{font-size:1.14rem}.pair>.slip+.slip{margin-top:0}.pair{row-gap:12px}.words>.strip{left:auto;right:var(--m);max-width:58vw;padding:0 calc(24vw - var(--m) + 10px) 0 0;text-align:right}}
+.first .slip{position:static;margin:20px calc(var(--m)*-1) calc(clamp(26px,5.5svh,64px)*-1);padding:14px var(--m) 18px;font-size:.92rem}.first .slip .big{font-size:1.2rem;margin-bottom:.25em}.first .slip .soft{display:none}.words .lede{font-size:1.06rem}.first h1,.first .lede,.crown .lede,.crown h2{max-width:74vw}.words .btn>span{padding:0 17px}.first .acts{margin-top:1rem;gap:8px 24px}
+.space>*{padding:0 34px}.whole,.row1{align-content:end}.whole h2,.row1 h2{font-size:1.85rem}.whole p,.row1 p{font-size:1rem;line-height:1.42;margin-bottom:.6em}.whole .label{display:none}.seals{margin:8px 0 6px;gap:8px}.seals small{font-size:.68rem}
+.words>.eye{left:50%;top:27.5%;width:48vw}.eye p{font-size:1.14rem}.pair>.slip+.slip{margin-top:0}.pair{row-gap:12px}.words>.strip{left:auto;right:19vw;max-width:58vw;padding:0;text-align:right}}
+@media(max-width:760px) and (max-height:760px){.whole p:not(:first-of-type){display:none}.whole h2{padding-top:14px}.first h1{font-size:2.05rem}.first .lede{font-size:1rem;line-height:1.38}.first .slip p:nth-of-type(2){display:none}.space>*{padding:0 40px}}
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(2rem,9.5svh,4rem)}.words h2{font-size:clamp(1.7rem,8svh,3rem)}.words .lede{font-size:1.05rem}}
 .sheet{padding:clamp(64px,9vw,150px) 0 0}.sheet .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.sheet .in>*{grid-column:6/13}.sheet .in>.side{grid-column:1/6;grid-row:1/9;padding-right:8%}.sheet .side h2{margin-bottom:.4em}
 .sheet .wideart{grid-column:1/-1;margin-top:clamp(34px,4vw,64px)}
