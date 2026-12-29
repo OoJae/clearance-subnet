@@ -10,6 +10,10 @@ Every number is recomputed from the archive, the gazette labels and the head's p
 typed in by hand. The ten riskiest forecasts are always shown, right or wrong. --data adds the marks' names to
 them. A rehearsal (shifted deadlines) labels itself as one.
 
+The look comes from clearance/theme.py. Its fonts and cloth lie in ../static/ on the project's site; anywhere else the
+page falls back to system fonts and plain colours. Links to the rest of the site appear only when ../index.html is there
+and links to those pages too, so results that are built on their own lead nowhere that does not exist.
+
 The head's forecasts come from the bundle's copy, or from its mirror if that still serves the very file that was
 scored. Otherwise the page leaves them out and says so: a head could choose what we show by thinning its file.
 
@@ -22,33 +26,48 @@ import argparse
 import html
 import json
 import os
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
+from . import theme
 from .archive import deadline_ts
 from .protocol.horizon import beacon_time_for_issue
 from .rpi.queue import QueueIndex, load_items, scored_items
 from .validator.run import read_miner
 from .validator.scoring import miner_result, score_issue
 from .verify import archived_miner, changed, kept_copy, load_archive, missed, rehearsal_shift
+from .weave import swatch
 
 BANDS = [(0, 100), (100, 200), (200, 300), (300, 400), (400, 1001)]
 ATTACKS = ("copy", "late", "none")
+REPO = "https://github.com/OoJae/clearance-subnet"
+# The site's bar, seen from results/: name, address, and the page that the site's front page must link to.
+NAV = {"en": [("How it works", "../how.html", "how.html"), ("Evidence", "../evidence.html", "evidence.html"), ("Doubts", "../index.html#doubts", "evidence.html"), ("Results", "en.html", ""),
+              ("Look up", "../lookup.html", "lookup.html"), ("For judges", f"{REPO}/blob/main/docs/JUDGES.md", "evidence.html"), ("Português", "index.html", "")],
+       "pt": [("Início", "../pt/index.html", "evidence.html"), ("Consultar um pedido", "../pt/consulta.html", "lookup.html"), ("Resultados", "index.html", ""), ("Evidências (inglês)", "../evidence.html", "evidence.html"),
+              ("Código", REPO, "evidence.html"), ("English", "en.html", "")]}
 T = {
     "pt": {
-        "lang": "pt-BR", "other": ("en.html", "English"), "title": "Clearance: previsões seladas de decisões de marcas",
+        "lang": "pt-BR", "home": ("../pt/index.html", "Página principal"), "hold": "Sem movimento", "skip": "Ir para o texto", "h1": ("Todas as semanas,", "com acertos e erros."), "title": "Clearance: previsões seladas de decisões de marcas",
         "lede": "Toda semana, modelos concorrentes preveem quais pedidos de marca o INPI vai recusar por conflito com marca anterior. As previsões são seladas antes das decisões. Depois, a própria Revista da Propriedade Industrial (RPI) dá a nota.",
         "rehearsal": "Ensaio. Estes números vêm de uma rede de teste privada, com prazos deslocados e decisões já publicadas. Eles mostram como a página funciona, não um resultado ao vivo.",
-        "head": "RPI {n}, de {d}: {items} decisões conferidas",
-        "sub": "O melhor modelo errou {gain} menos que a comparação por nome idêntico. {conf} desses pedidos foram recusados ou suspensos por marca anterior.",
+        "tag": "Ao vivo na rede de testes Bittensor, NetUID {n}", "tag0": "Ensaio em uma rede privada",
+        "weeks": "Um tecido para cada semana avaliada",
+        "weeks_p": "Cada tecido é a tabela selada mais recente do líder que valeu para aquela semana. O líder continua líder até que outro participante prove um erro claramente menor. O desenho vem da impressão digital da tabela: outra tabela dá outro tecido.",
+        "red": "O tecido vermelho foi mesmo selado em uma rede pública.", "grey": "O tecido cinza é de um ensaio.", "plain": "O tecido liso é uma semana que ainda vem.",
+        "head": "{items} decisões conferidas", "err": "As barras mostram o erro médio por decisão: quanto menor, melhor.", "exact": "Comparação por nome idêntico",
+        "cloth": "Tecido feito com a impressão digital {r}", "cap": "Tabela da semana {w}, selada no bloco {b}", "print": "Impressão digital {r}…",
+        "todo": "Ainda por vir", "todo_p": "Esta RPI já saiu. As notas saem a partir de {d} UTC.", "newest": "Daqui em diante, só a semana mais recente: RPI\u00a0{n}.",
+        "sub": "O melhor modelo errou {gain} menos que a comparação por nome idêntico.",
         "sub0": "{conf} desses pedidos foram recusados ou suspensos por marca anterior.",
         "cal": "O risco previsto se confirma?", "cal_p": "Pedidos agrupados pelo risco que o melhor modelo selou para cada um. Se o modelo é honesto, as duas porcentagens ficam próximas.",
-        "cal_h": ["Risco selado", "Pedidos", "Previsão média", "Recusados ou suspensos"], "to": "{a} a {b}%", "over": "{a}% ou mais",
+        "cal_h": ["Risco selado", "Pedidos", "Previsão média", "Recusados ou suspensos"], "cal_k": "A barra é o que aconteceu. O traço é o que foi previsto.", "to": "{a} a {b}%", "over": "{a}% ou mais",
         "gone": "O arquivo com as previsões do líder não está mais disponível como foi avaliado. Por isso esta página não mostra essas previsões.",
-        "top": "Os dez pedidos de maior risco", "top_p": "Sempre os dez maiores riscos da semana, acertando ou errando.",
+        "top": "Os dez pedidos de maior risco", "top_p": "Sempre os dez maiores riscos da semana, acertando ou errando.", "top_k": "Recusados ou suspensos por marca anterior: {k}\u00a0de\u00a0{n}.",
         "top_h": ["Pedido", "Risco selado", "Decisão", "Marca citada estava na lista?"],
         "dec": {"xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "other": "Sem conflito apontado"},
         "rank": "Sim, em {r}º lugar", "norank": "Não", "na": "Não se aplica", "class": "classe",
@@ -63,25 +82,31 @@ T = {
         "gate": {"ok": "Previsões válidas", "G1_late": "Selado depois do prazo", "G2_queue": "Lista de pedidos errada", "G3_proof": "A prova não confere para esta chave",
                  "G3_copy": "Selo repetido de outro participante", "G3_unbound": "Selo sem vínculo com a chave", "G4_leaf": "Previsão malformada", "missing_reveal": "Não revelou a previsão",
                  "no_commitment": "Nada selado", "no_week": "Fora do prazo do sorteio"},
-        "beaten": "Válido, mas não supera o líder", "head_tag": "líder", "won": "Este ataque recebeu peso nesta semana",
+        "beaten": "Válido, mas não supera o líder", "head_tag": "líder", "burned": "queimado: ninguém recebe", "won": "Este ataque recebeu peso nesta semana",
         "when": "Linha do tempo", "when_h": ["Etapa", "Quando (UTC)"], "seal": "Previsões da semana {w} seladas pelo líder, no bloco {b}", "dl": "Prazo final para selar a semana {w}",
         "pub": "RPI {n} publicada com as decisões", "beacon": "Sorteio público (drand, rodada {r}) escolhe a semana avaliada", "score": "Fim do prazo para revelar; cálculo das notas",
-        "shifted": "prazo deslocado no ensaio", "hist": "Semana a semana", "hist_h": ["RPI", "Decisões", "Melhor modelo", "Nome idêntico"],
+        "shifted": "prazo deslocado no ensaio",
         "check": "Confira você mesmo", "check_p": "O comando abaixo baixa os arquivos públicos, refaz todas as notas e os pesos e compara com os resultados que o validador publicou.",
         "foot": "Feito somente com dados públicos do INPI, sem vínculo com o INPI. As previsões são estatísticas e não substituem a análise de um profissional.",
         "num": lambda x, k=0: f"{x:,.{k}f}".replace(",", "\0").replace(".", ",").replace("\0", "."), "date": lambda d: d.strftime("%d/%m/%Y"),
     },
     "en": {
-        "lang": "en", "other": ("index.html", "Português"), "title": "Clearance: sealed forecasts of trademark decisions",
+        "lang": "en", "home": ("../index.html", "Main page"), "hold": "Hold still", "skip": "Skip to the text", "h1": ("Every week,", "right or wrong."), "title": "Clearance: sealed forecasts of trademark decisions",
         "lede": "Every week, competing models forecast which trademark applications Brazil's INPI will refuse for conflict with an earlier mark. The forecasts are sealed before the decisions. The official gazette (RPI) then grades them.",
         "rehearsal": "Rehearsal. These numbers come from a private test chain, with shifted deadlines and decisions that were already published. They show how the page works, not a live result.",
-        "head": "RPI {n}, {d}: {items} decisions checked",
-        "sub": "The best model made {gain} less error than exact name matching. {conf} of these applications were refused or suspended over an earlier mark.",
+        "tag": "Live on Bittensor testnet, NetUID {n}", "tag0": "Rehearsal on a private chain",
+        "weeks": "One cloth for each scored week",
+        "weeks_p": "Each cloth is the leader's newest sealed table that counted for that week. The leader stays the leader until another miner proves a clearly smaller error. The pattern is drawn from the table's fingerprint: another table gives another cloth.",
+        "red": "Red cloth was really sealed on a public chain.", "grey": "Grey cloth is from a rehearsal.", "plain": "Plain cloth is a week still to come.",
+        "head": "{items} decisions checked", "err": "The bars show the average error per decision: lower is better.", "exact": "Exact name matching",
+        "cloth": "Cloth drawn from the fingerprint {r}", "cap": "Table of week {w}, sealed in block {b}", "print": "Fingerprint {r}…",
+        "todo": "Still to come", "todo_p": "This gazette is out. Its scores are due from {d} UTC.", "newest": "From here on, only the newest week: RPI\u00a0{n}.",
+        "sub": "The best model made {gain} less error than exact name matching.",
         "sub0": "{conf} of these applications were refused or suspended over an earlier mark.",
         "cal": "Does the forecast risk come true?", "cal_p": "Applications grouped by the risk the best model sealed for each. If the model is honest, the two percentages stay close.",
-        "cal_h": ["Sealed risk", "Applications", "Average forecast", "Refused or suspended"], "to": "{a} to {b}%", "over": "{a}% or more",
+        "cal_h": ["Sealed risk", "Applications", "Average forecast", "Refused or suspended"], "cal_k": "The bar is what happened. The line is what was forecast.", "to": "{a} to {b}%", "over": "{a}% or more",
         "gone": "The file with the leader's forecasts is no longer available as it was scored, so this page does not show those forecasts.",
-        "top": "The ten riskiest applications", "top_p": "Always the ten highest risks of the week, right or wrong.",
+        "top": "The ten riskiest applications", "top_p": "Always the ten highest risks of the week, right or wrong.", "top_k": "Refused or suspended over an earlier mark: {k}\u00a0of\u00a0{n}.",
         "top_h": ["Application", "Sealed risk", "Decision", "Was the cited mark on the list?"],
         "dec": {"xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "other": "No conflict found"},
         "rank": "Yes, ranked {r}", "norank": "No", "na": "Does not apply", "class": "class",
@@ -96,28 +121,29 @@ T = {
         "gate": {"ok": "Valid forecasts", "G1_late": "Sealed after the deadline", "G2_queue": "Wrong list of applications", "G3_proof": "The proof does not match this key",
                  "G3_copy": "Seal repeated from another miner", "G3_unbound": "Seal not bound to a key", "G4_leaf": "Malformed forecast", "missing_reveal": "Forecast not revealed",
                  "no_commitment": "Nothing sealed", "no_week": "No table could cover it"},
-        "beaten": "Valid, but does not beat the leader", "head_tag": "leader", "won": "This attack received weight this week",
+        "beaten": "Valid, but does not beat the leader", "head_tag": "leader", "burned": "burned: paid to nobody", "won": "This attack received weight this week",
         "when": "Timeline", "when_h": ["Step", "When (UTC)"], "seal": "Week {w} forecasts sealed by the leader, in block {b}", "dl": "Deadline for sealing week {w}",
         "pub": "RPI {n} published with the decisions", "beacon": "Public draw (drand, round {r}) picks the week that is scored", "score": "Reveals due; scores computed",
-        "shifted": "deadline shifted in the rehearsal", "hist": "Week by week", "hist_h": ["RPI", "Decisions", "Best model", "Exact name"],
+        "shifted": "deadline shifted in the rehearsal",
         "check": "Check it yourself", "check_p": "This command downloads the public files, recomputes every score and weight, and compares them with the results that the validator published.",
         "foot": "Built only from INPI's public data, with no link to INPI. Forecasts are statistical and do not replace professional advice.",
         "num": lambda x, k=0: f"{x:,.{k}f}", "date": lambda d: d.strftime("%-d %B %Y"),
     },
 }
 CSS = """
-:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--soft:#666;--line:#dcdcdc;--bar:#257de0;--note:#fff4d6;--code:#f4f4f2}
-@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--line:#3a3a3a;--bar:#338ced;--note:#3a3117;--code:#242424}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:880px;margin:0 auto;padding:32px 20px 64px}h1{font-size:30px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
-h2{font-size:21px;margin:48px 0 6px}p{max-width:66ch;margin:0 0 12px}.soft,small{color:var(--soft)}small{display:block;font-size:14px;line-height:1.4}
-.top{display:flex;justify-content:space-between;gap:16px;font-size:15px;margin-bottom:28px}a{color:inherit}
-.note{background:var(--note);padding:12px 16px;border-radius:6px;margin:20px 0;max-width:none}.big{font-size:23px;font-weight:600;line-height:1.3;margin:28px 0 6px;text-wrap:balance}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px}th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);border-bottom:1px solid var(--ink);padding:6px 14px 6px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.b{display:flex;align-items:center;gap:8px;min-width:170px}.b i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
-code{display:block;background:var(--code);padding:12px 14px;border-radius:6px;font-size:14px;overflow-x:auto;white-space:pre}
-@media(max-width:560px){body{font-size:16px}h1{font-size:25px}.b{min-width:120px}}
+.rail .home{position:relative}.rail .home>a{padding:0}.rail .home>a,.rail .home strong a{position:static}.rail .home a::after{content:"";position:absolute;inset:-10px 0}
+.sheet .in>.rec{grid-column:1/-1;list-style:none;margin:clamp(34px,4vw,64px) 0 0;padding:0}.rec>li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:24px;border-top:2px solid var(--iron);padding-bottom:14px}
+.rec .drop{grid-column:1/5;grid-row:1/3;transform-origin:top;align-self:start}.rec .say{grid-column:6/13;padding-top:20px}.rec .num{grid-column:6/13;align-self:end;padding-top:20px}
+.rec h3{font-size:clamp(2rem,3.7vw,3.9rem);letter-spacing:-.03em;line-height:1}.rec h3 small{display:block;margin:.35em 0 0}.rec h3 small,.rec .say p{font:560 clamp(1.1rem,1.5vw,1.5rem)/1.2 var(--display);letter-spacing:-.01em}.rec .say p{margin:0}
+.rec .num p{margin:0;text-wrap:pretty}.rec .gain{font:600 clamp(1.3rem,1.75vw,1.8rem)/1.15 var(--display);letter-spacing:-.014em}.rec .bars{margin:20px 0 18px;gap:10px}.rec .red u{background:var(--brazil)}.rec .num .seal{font:500 .78rem/1.5 var(--data);color:var(--soft);max-width:none;margin-top:12px}.rec .seal span{white-space:nowrap}.rec .come .drop{aspect-ratio:2;overflow:hidden}.rec .come .num{align-self:start}
+html.js .rec .drop[data-rise]{opacity:1;transform:scaleY(.04);transition:transform 1.1s var(--out)}html.js .rec .drop.seen{transform:none}
+.b{display:grid;grid-template-columns:4rem minmax(80px,1fr);gap:12px;align-items:center;min-height:1.58em}.b b{font:640 1.06rem/1 var(--display);white-space:nowrap}.b i{display:block;position:relative;height:18px;background:var(--rest)}.b i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--bar)}
+.b i.p::after{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--p);width:3px;margin-left:-1px;background:var(--iron)}td.n small{white-space:normal;font-family:var(--text);line-height:1.3}td strong{font:640 1.06rem/1.2 var(--display)}.sheet .wrap{margin-top:0}.sheet pre{padding:18px 16px}
+@media(max-width:860px){.rec .drop{grid-column:1/6;grid-row:1}.rec .say{padding-top:12px}.rec .num{grid-column:1/-1}.rec>li{padding-bottom:28px}}
+@media(max-width:600px){th,td{padding-right:12px}td.n{font-size:.86em}.b{grid-template-columns:minmax(64px,1fr);gap:6px}.b i{height:12px}
+.rows thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;border-bottom:1px solid var(--line);padding:16px 0}.rows tbody tr:first-child{border-top:2px solid var(--ink)}.rows td{border:0;padding:0}.rows td:first-child,.rows td.w{grid-column:1/-1}
+.rows td:not(:first-child)::before{content:attr(data-h);display:block;font:600 .8rem/1.3 var(--display);color:var(--soft)}.rows td.w .b{grid-template-columns:4rem minmax(80px,1fr)}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}html.js .rec .drop[data-rise]{transform:none}.rec>li,tr{break-inside:avoid}}
 """
 
 
@@ -182,7 +208,8 @@ def facts(rec: dict, dates, items: pd.DataFrame, qi: QueueIndex, miners: dict, c
         ms.append({"hotkey": hk, "name": who.get("name", hk[:8]), "kind": who.get("kind", "miner"),
                    "error": m["mean_error_since_first_week" if joined else "mean_error"],
                    "since": (m["items_since_first_week"], m["first_week"]) if joined and m["items_since_first_week"] != m["items"] else None,
-                   "gate": gates.most_common(1)[0][0] if gates else "no_week", "weight": weight[hk], "head": hk == head})
+                   "gate": gates.most_common(1)[0][0] if gates else "no_week", "weight": weight[hk], "head": hk == head,
+                   "burned": rec["uid_of"].get(hk) is not None and rec["uid_of"][hk] == rec.get("burn_uid")})
     ms.sort(key=lambda m: (m["error"] is None, m["error"], m["hotkey"]))
     m = archived_miner(rec, head)
     w = max((w for w in m.commitments if m.on_time.get(w)), default=None)
@@ -190,18 +217,24 @@ def facts(rec: dict, dates, items: pd.DataFrame, qi: QueueIndex, miners: dict, c
     return {"n": n, "date": datetime.strptime(dates[n], "%Y-%m-%d"), "items": sum(x.gate_fail.get(head) != "no_week" for x in res),
             "conflicts": float(s.y.mean()), "bands": bands, "gone": not bands and (of.get("gates") or {}).get("ok", 0) > 0, "top": d.sort_values(["p", "pid"], ascending=[False, True]).head(10).to_dict("records"),
             "miners": ms, "head_error": error(head), "base_error": error(base), "rehearsal": bool(rehearsal_shift(rec)),
-            "week": w, "block": block, "block_time": (rec.get("block_times") or {}).get(str(block)), "drand_round": rec["drand_round"],
+            "week": w, "block": block, "root": m.commitments[w].root.hex() if w is not None else None, "block_time": (rec.get("block_times") or {}).get(str(block)), "drand_round": rec["drand_round"],
             "deadline_w": deadline_ts(dates[w]) if w is not None else None, "beacon": beacon_time_for_issue(dates[n]), "due": deadline_ts(dates[n])}
 
 
-def table(head: list[str], rows: list[list[str]]) -> str:
-    return ("<div class=wrap><table><thead><tr>" + "".join(f"<th scope=col>{html.escape(h)}</th>" for h in head) + "</tr></thead><tbody>"
-            + "".join("<tr>" + "".join(f"<td{' class=n' if isinstance(c, Num) else ''}>{c}</td>" for c in r) + "</tr>" for r in rows)
-            + "</tbody></table></div>")
+def table(head: list[str], rows: list[list[str]], blocks: bool = False) -> str:
+    """`blocks`: a phone shows every row as a block, with each cell under the name of its column."""
+    def cell(h: str, c: str) -> str:
+        kind = " class=n" if isinstance(c, Num) else " class=w" if c.startswith("<div class=b>") else ""
+        name = f' data-h="{said(h)}"' if blocks else ""
+        return f"<td{kind}{name}>{c}</td>"
+    return (f'<div class=wrap><table{" class=rows" if blocks else ""}><thead><tr>' + "".join(f"<th scope=col>{said(h)}</th>" for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(cell(h, c) for h, c in zip(head, r)) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
-def bar(share: float, text: str) -> str:
-    return f'<div class="b n"><i style="width:{max(0.0, min(1.0, share)) * 120:.0f}px"></i>{text}</div>'
+def bar(share: float, text: str, line: float | None = None) -> str:
+    """A number and its bar. `line` marks a second share on the same scale."""
+    pc = lambda x: f"{100 * max(0.0, min(1.0, x)):.1f}%"      # noqa: E731
+    return f'<div class=b><b>{text}</b><i aria-hidden=true{"" if line is None else " class=p"} style="--v:{pc(share)}{"" if line is None else ";--p:" + pc(line)}"></i></div>'
 
 
 def called(m: dict, lang: str) -> str:
@@ -224,50 +257,89 @@ def status(m: dict, t: dict) -> str:
     return t["gate"].get(m["gate"], m["gate"])
 
 
-def page(lang: str, F: list[dict], verify_url: str, netuid: int | None) -> str:
+def said(text: str) -> str:
+    """Our own words, ready for HTML. Mark names go through html.escape alone: they stay as the gazette spells them."""
+    return html.escape(text).replace("&#x27;", "’")
+
+
+def nav(lang: str, front: str) -> list[tuple[str, str]]:
+    """`front` is the site's front page, or "" when results stand alone: then only the two languages are left."""
+    has = {re.split("[#?]", u)[0] for u in re.findall(r'href="([^"]+)"', front)}
+    return [(name, url) for name, url, needs in NAV[lang] if not needs or needs in has]
+
+
+def week(f: dict, t: dict, lang: str, full: float) -> str:
+    """One scored week: the cloth of the leader's newest table in the draw, and how it did against exact names."""
+    num, pct = t["num"], lambda x, k=0: t["num"](100 * x, k) + "%"
+    lead = next((m for m in f["miners"] if m["head"]), None)
+    own = lead and lead["kind"] == "owner"      # the baseline itself leads: there is nothing to compare it with
+    errs = [((t["exact"] if own else said(called(lead, lang)) if lead else "") + f' ({t["head_tag"]})', f["head_error"])] + ([] if own else [(t["exact"], f["base_error"])])
+    rows = "".join(f'<div{"" if i or f["rehearsal"] else " class=red"}><span>{n}</span><i aria-hidden=true><u style="width:{100 * x / full:.1f}%"></u></i><b>{num(x, 3)}</b></div>' for i, (n, x) in enumerate(errs) if x is not None)
+    gain = 1 - f["head_error"] / f["base_error"] if f["base_error"] and f["head_error"] is not None else 0
+    seal = "" if f["week"] is None else (said(t["cap"].format(w=f["week"], b=num(f["block"]))) + (f', <span>{when(f["block_time"])} UTC</span>' if f["block_time"] else "") + "<br>" + t["print"].format(r=f["root"][:16]))
+    return (f'<li><div class=drop data-rise>{swatch(f["root"], t["cloth"].format(r=f["root"][:16]) if f["root"] else "", not f["rehearsal"])}</div>'
+            f'<div class=say><h3>RPI {f["n"]} <small>{t["date"](f["date"])}</small></h3><p>{t["head"].format(items=num(f["items"]))}</p></div>'
+            "<div class=num>" + (f'<p class=gain>{said(t["sub"].format(gain=pct(gain)))}</p>' if gain > 0 else "") + (f"<div class=bars>{rows}</div>" if rows else "")
+            + f'<p>{said(t["sub0"].format(conf=pct(f["conflicts"], 1)))}</p><p class=seal>{seal}</p></div></li>')
+
+
+def page(lang: str, F: list[dict], verify_url: str, netuid: int | None, front: str = "", todo: tuple = ()) -> str:
+    """`todo` lists the gazettes that are out and not scored yet, as (number, date)."""
     t, f, e = T[lang], F[-1], html.escape
     num, pct = (lambda x, k=0: Num(t["num"](x, k))), (lambda x, k=0: Num(t["num"](100 * x, k) + "%"))
-    out = [f'<div class=top><strong>Clearance</strong><a href="{t["other"][0]}">{t["other"][1]}</a></div><h1>{e(t["title"])}</h1><p>{e(t["lede"])}</p>']
-    if f["rehearsal"]:
-        out.append(f'<p class=note>{e(t["rehearsal"])}</p>')
-    gain = 1 - f["head_error"] / f["base_error"] if f["base_error"] and f["head_error"] is not None else 0
-    out.append(f'<p class=big>{e(t["head"].format(n=f["n"], d=t["date"](f["date"]), items=num(f["items"])))}</p>'
-               f'<p>{e(t["sub" if gain > 0 else "sub0"].format(gain=pct(gain), conf=pct(f["conflicts"], 1)))}</p>')
+    out, old = [], [x["rehearsal"] for x in F]
+
+    def sec(ident: str, title: str, about: str, body: str):
+        out.append(f'<section class=sheet id={ident}><div class=in><div class=side><h2 data-rise>{said(title)}</h2>{about}</div><div>{body}</div></div></section>')
+    soft = lambda *x: "".join(f"<p class=soft>{said(p)}</p>" for p in x if p)      # noqa: E731
+    full = max([x[k] or 0 for x in F for k in ("head_error", "base_error")]) or 1
+    tag = f'<span class="tag replay">{t["tag0"]}</span>' if f["rehearsal"] else f'<span class="tag live">{t["tag"].format(n=netuid)}</span>' if netuid is not None else ""
+    key = " ".join(t[k] for k, on in (("red", not all(old)), ("grey", any(old)), ("plain", todo)) if on)
+    rows = "".join(week(x, t, lang, full) for x in F) + "".join(
+        f'<li class=come><div class=drop data-rise>{swatch(None)}</div><div class=say><h3>RPI {n} <small>{t["date"](datetime.strptime(d, "%Y-%m-%d"))}</small></h3><p>{t["todo"]}</p></div>'
+        f'<div class=num><p>{t["todo_p"].format(d=when(deadline_ts(d)))}</p></div></li>' for n, d in todo)
+    out.append(f'<section class=sheet id=weeks><div class=in><div class=side>{tag}<h2 data-rise>{t["weeks"]}</h2></div>' + (f'<p class=lede>{said(t["rehearsal"])}</p>' if f["rehearsal"] else "")
+               + f'<p>{said(t["weeks_p"])} {key}</p><p>{t["err"]}</p><ol class=rec>{rows}</ol></div></section>')
     if f["gone"]:
-        out.append(f'<p class=note>{e(t["gone"])}</p>')
+        out.append(f'<section class=sheet><div class=in><p class=lede>{said(t["gone"])}</p></div></section>')
+    newest = f'<p><strong>{t["newest"].format(n=f["n"])}</strong></p>' if len(F) > 1 else ""
     if f["bands"]:
-        out.append(f'<h2>{e(t["cal"])}</h2><p class=soft>{e(t["cal_p"])}</p>' + table(t["cal_h"], [
-            [t["over"].format(a=b["a"]) if b["b"] >= 100 else t["to"].format(a=b["a"], b=b["b"]), num(b["n"]), pct(b["p"]),
-             bar(b["y"], pct(b["y"]))] for b in f["bands"]]))
-        out.append(f'<h2>{e(t["top"])}</h2><p class=soft>{e(t["top_p"])}</p>' + table(t["top_h"], [
-            [f'{e(str(r["name"]))}<small>{r["pid"]:09d}, {t["class"]} {e(str(r["nice"]))}</small>' if isinstance(r["name"], str) and r["name"] else f'<span class=n>{r["pid"]:09d}</span><small>{t["class"]} {e(str(r["nice"]))}</small>',
-             pct(r["p"] / 1000), e(t["dec"][r["kind"]]),
-             e(t["na"] if not r["y"] else t["norank"] if not r["rank"] or r["rank"] != r["rank"] else t["rank"].format(r=int(r["rank"])))] for r in f["top"]]))
+        scale = 1.08 * max(max(b["p"], b["y"]) for b in f["bands"]) or 1
+        sec("risk", t["cal"], newest + soft(t["cal_p"], t["cal_k"]), table(t["cal_h"], [
+            [Num(t["over"].format(a=b["a"]) if b["b"] >= 100 else t["to"].format(a=b["a"], b=b["b"])), num(b["n"]), pct(b["p"]),
+             bar(b["y"] / scale, pct(b["y"]), b["p"] / scale)] for b in f["bands"]]))
+        sec("riskiest", t["top"], soft(t["top_p"], t["top_k"].format(k=sum(r["y"] for r in f["top"]), n=len(f["top"]))), table(t["top_h"], [
+            [f'{e(str(r["name"]))}<small>{r["pid"]:09d}, {t["class"]} {e(str(r["nice"]))}</small>' if isinstance(r["name"], str) and r["name"] else f'<span class=data style="overflow-wrap:normal">{r["pid"]:09d}</span><small>{t["class"]} {e(str(r["nice"]))}</small>',
+             pct(r["p"] / 1000), said(t["dec"][r["kind"]]) if r["y"] else f'<span class=soft>{said(t["dec"][r["kind"]])}</span>',
+             f'<span class=soft>{t["na"]}</span>' if not r["y"] else t["norank"] if not r["rank"] or r["rank"] != r["rank"] else said(t["rank"].format(r=int(r["rank"])))] for r in f["top"]]))
     worst = max((m["error"] or 0 for m in f["miners"]), default=1) or 1
-    about = t["min_p"] + (" " + t["since_p"] if any(m["since"] for m in f["miners"]) else "")
-    out.append(f'<h2>{e(t["min"])}</h2><p class=soft>{e(about)}</p>' + table(t["min_h"], [
-        [f'<strong>{e(called(m, lang))}</strong>{" (" + t["head_tag"] + ")" if m["head"] else ""}<small>{e(t["kind"].get(m["kind"], ""))}</small>',
-         bar((m["error"] or 0) / worst, num(m["error"], 3) if m["error"] is not None else "")
-         + (f'<small>{e(since(m, t))}</small>' if m["since"] else ""), e(status(m, t)), pct(m["weight"])] for m in f["miners"]]))
+    what = lambda m: "" if (k := t["kind"].get(m["kind"], "")).rstrip(".") == called(m, lang) else k      # noqa: E731    not the same words twice
+    sec("miners", t["min"], ("" if f["bands"] else newest) + soft(t["min_p"], t["since_p"] if any(m["since"] for m in f["miners"]) else ""), table(t["min_h"], [
+        [f'<strong>{said(called(m, lang))}</strong>{" (" + t["head_tag"] + ")" if m["head"] else ""}<small>{said(what(m))}</small>',
+         (bar(m["error"] / worst, num(m["error"], 3)) if m["error"] is not None else "") + (f'<small>{said(since(m, t))}</small>' if m["since"] else ""), said(status(m, t)), Num(pct(m["weight"]) + (f'<small>{t["burned"]}</small>' if m["burned"] and m["weight"] else ""))] for m in f["miners"]], True))
     att = [m for m in f["miners"] if m["kind"] in ATTACKS]
     if att:
-        out.append(f'<h2>{e(t["att"])}</h2><p class=soft>{e(t["att_p"])}</p>' + table(t["att_h"], [
-            [f'<strong>{e(called(m, lang))}</strong><small>{e(t["kind"][m["kind"]])}</small>', e(t["won"] if m["weight"] else status(m, t)), pct(m["weight"])] for m in att]))
-    if len(F) > 1:
-        out.append(f'<h2>{e(t["hist"])}</h2>' + table(t["hist_h"], [
-            [Num(x["n"]), num(x["items"]), *(num(x[k], 3) if x[k] is not None else "" for k in ("head_error", "base_error"))] for x in reversed(F)]))
+        sec("attacks", t["att"], soft(t["att_p"]), table(t["att_h"], [
+            [f'<strong>{said(called(m, lang))}</strong><small>{said(t["kind"][m["kind"]])}</small>', said(t["won"] if m["weight"] else status(m, t)), pct(m["weight"])] for m in att], True))
     if f["week"] is not None:
-        sh = f' <small>{e(t["shifted"])}</small>' if f["rehearsal"] else ""
-        steps = [(t["seal"].format(w=f["week"], b=f["block"]), when(f["block_time"]) if f["block_time"] else ""),
+        sh = f' <small>{t["shifted"]}</small>' if f["rehearsal"] else ""
+        steps = [(t["seal"].format(w=f["week"], b=num(f["block"])), when(f["block_time"]) if f["block_time"] else ""),
                  (t["dl"].format(w=f["week"]), when(f["deadline_w"]) + sh), (t["pub"].format(n=f["n"]), f["date"].strftime("%Y-%m-%d")),
                  (t["beacon"].format(r=f["drand_round"]), when(f["beacon"])), (t["score"], when(f["due"]) + sh)]
-        out.append(f'<h2>{e(t["when"])}</h2>' + table(t["when_h"], [[e(a), Num(b)] for a, b in steps]))
+        sec("when", t["when"], "", table(t["when_h"], [[said(a), Num(b)] for a, b in steps]))
     if verify_url:
-        chain = f" --network test --netuid {netuid}" if netuid is not None and not f["rehearsal"] else ""
-        out.append(f'<h2>{e(t["check"])}</h2><p>{e(t["check_p"])}</p><code>python -m clearance.verify --url {e(verify_url)}{chain}</code>')
-    out.append(f'<p class=soft style="margin-top:48px;font-size:15px">{e(t["foot"])}</p>')
+        chain = f" \\\n  --network test --netuid {netuid}" if netuid is not None and not f["rehearsal"] else ""
+        sec("check", t["check"], "", f'<p class=lede>{said(t["check_p"])}</p><pre>python -m clearance.verify \\\n  --url {e(verify_url)}{chain}</pre>')
+    # The name is no link here: whoever puts these pages on a site makes it one, and looks for <strong>Clearance</strong>.
+    links = nav(lang, front)
+    bar_ = theme.rail(t["home"][0], links, hold=t["hold"], here={"en": "en.html", "pt": "index.html"}[lang])
+    sym = f'<a href="{t["home"][0]}" aria-label="{t["home"][1]}">{theme.symbol(theme.PAPER, theme.ROSE)}</a>' if len(links) > 2 else theme.symbol(theme.PAPER, theme.ROSE)
+    bar_ = re.sub(r'<a class="home".*?<strong>Clearance</strong></a>', lambda _: f'<span class="home">{sym}<strong>Clearance</strong></span>', bar_, count=1)
     return (f'<!DOCTYPE html>\n<html lang="{t["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{e(t["title"])}</title><style>{CSS}</style></head><body><main>{"".join(out)}</main></body></html>\n')
+            f'<title>{e(t["title"])}</title><meta name="description" content="{said(t["lede"])}"><meta name="theme-color" content="{theme.DEEP}"><link rel="icon" href="{theme.ICON}">'
+            f'<style>{theme.css("../static/")}{CSS}</style><script>{theme.HEAD_JS}</script></head><body><a class="skip" href="#main">{t["skip"]}</a>{bar_}'
+            f'<main id="main">{theme.top(t["h1"], said(t["lede"]), raw=f["rehearsal"])}{"".join(out)}</main>'
+            f'<footer class="foot onred"><div class="in">{theme.symbol(theme.PAPER, theme.ROSE)}<p>{said(t["foot"])}</p></div></footer><script>{theme.RISE_JS}</script></body></html>\n')
 
 
 def ledger(F: list[dict]) -> str:
@@ -306,8 +378,11 @@ def main():
         names = dict(zip(nm.p, nm.name))
     qi = QueueIndex(items)
     F = [facts(r, dates, items, qi, miners, copies, names if r is recs[-1] else {}, url) for r in recs]
+    todo = () if F[-1]["rehearsal"] else tuple((int(n), d) for n, d in sorted(dates.items()) if n > F[-1]["n"])
+    site = os.path.join(a.out, "..", "index.html")
+    front = open(site, encoding="utf-8").read() if os.path.exists(site) else ""
     os.makedirs(a.out, exist_ok=True)
-    for fn, body in (("index.html", page("pt", F, a.verify_url, a.netuid)), ("en.html", page("en", F, a.verify_url, a.netuid)), ("LEDGER.md", ledger(F))):
+    for fn, body in (("index.html", page("pt", F, a.verify_url, a.netuid, front, todo)), ("en.html", page("en", F, a.verify_url, a.netuid, front, todo)), ("LEDGER.md", ledger(F))):
         with open(os.path.join(a.out, fn), "w", encoding="utf-8") as fh:
             fh.write(body)
     print(json.dumps({"issues": [f["n"] for f in F], "out": a.out, "rehearsal": F[-1]["rehearsal"]}), flush=True)

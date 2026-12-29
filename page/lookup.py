@@ -29,13 +29,16 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, ".."), HERE]
-from build import REPO, load, shell  # noqa: E402
+from build import REPO, load, nav_en, shell  # noqa: E402
 from clearance.chain import Chain  # noqa: E402
 from clearance.deliver import describe  # noqa: E402
 from clearance.protocol.leaf import Leaf  # noqa: E402
 from clearance.protocol.merkle import verify_leaf  # noqa: E402
 from clearance.rpi.queue import QueueIndex, queue_hash  # noqa: E402
+from clearance.theme import lines  # noqa: E402
+from clearance.weave import UNDYED_GROUND  # noqa: E402
 from proof import HASH  # noqa: E402
+from pt import SHARED, nav as nav_pt  # noqa: E402
 
 KIND = {"none": 1, "xix": 2, "sob": 3, "other_refusal": 4, "suspend_noblock": 5, "xix_pending_only": 6}
 RECORD = np.dtype([("p", "<u4"), ("pos", "<u4"), ("pub", "<u2"), ("asked", "<u2"), ("end", "<u2"), ("flags", "u1")])
@@ -152,20 +155,36 @@ def data(a: argparse.Namespace) -> dict:
             "examples": examples, "round": newest["drand_round"], "dates": {"from": lo, "all": every.tolist()}, "counts": {"waiting": len(still), "opened": int(has.sum())}}
 
 
-CSS = """<style>
-#ask{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}#ask label{flex-basis:100%;color:var(--soft);font-size:15px;margin-bottom:-4px}
-input[type=text]{font:inherit;font-size:22px;letter-spacing:.04em;width:min(290px,100%);padding:10px 14px;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px;font-variant-numeric:tabular-nums}
-button,.file span{font:inherit;font-weight:650;font-size:16px;padding:10px 18px;border-radius:6px;border:1px solid var(--green);background:none;color:var(--green);cursor:pointer;margin:0 8px 8px 0;display:inline-block}#ask button{background:var(--green);color:var(--bg);margin:0}
-.try button{font-size:15px;padding:4px 10px;margin:0 4px 6px 0;font-weight:500;border-color:var(--line)}:focus-visible,.file input:focus-visible+span{outline:3px solid var(--bar);outline-offset:2px}.file input{position:absolute;opacity:0;width:1px;height:1px}
-#out{scroll-margin-top:12px}#out:not(:empty){border-top:1px solid var(--line);padding-top:34px;margin-top:30px}#out h3{margin-top:22px}#out ul:not(.marks){margin:0;padding-left:20px;max-width:66ch}#out li{margin:4px 0}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:16px 0}#out .box h3{margin:0 0 6px}.box p{margin:0 0 8px}.box p:last-child{margin-bottom:0}.box .big{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
-.yes{background:var(--livebg);border-color:transparent}.yes h3{color:var(--green)}.no{background:var(--amberbg);border-color:transparent}.no h3{color:var(--amber)}.box button{margin-top:6px}
-.marks{list-style:none;margin:8px 0;padding:0;max-width:760px}.marks li{padding:9px 0;border-top:1px solid var(--line)}.marks li:first-child{border-top:0}.marks small{display:block;color:var(--soft);font-size:14px}.marks .hit>b{color:var(--green)}.marks .hit>b::after{content:"\\2002\\2713"}
-td .marks{margin:0}td .marks li{padding:0 0 8px;border:0;margin:0}td .marks li:last-child{padding:0}details summary{cursor:pointer;color:var(--green);font-weight:650;margin:14px 0 4px}td details summary{margin:2px 0;font-weight:500;font-size:15px}
-@media(max-width:640px){#out thead{display:none}#out tr{display:grid;grid-template-columns:58px minmax(0,1fr);border-top:1px solid var(--line);padding:12px 0}#out td{border:0;padding:0 0 6px}#out td:nth-child(n+3){grid-column:2}}
-@media print{header,footer,.hero>:not(#out),.noprint,section:not(.hero){display:none!important}#out,.hero{padding:0!important;border:0!important;margin:0!important}tr{break-inside:avoid}body{background:#fff;color:#000}}
-</style>"""
+CSS = SHARED + """
+.hero .top{min-height:min(100svh,860px);--d:clamp(3rem,10.4vw,11.4rem)}.hero h1{max-width:none;margin-bottom:.36em}.hero .top>.in{min-width:0}.hero .top .tag{margin:0 0 16px}
+.try{margin:16px 0 0;max-width:none}.try span{margin-right:12px}.try button{font:500 1.02rem/1 var(--data);color:var(--paper);background:var(--deep);border:0;padding:0 12px;margin:0 6px 6px 0;min-height:44px;cursor:pointer}.try button:hover,.try button[aria-current]{background:var(--paper);color:var(--iron)}
+.under{margin-top:clamp(18px,2.4vw,38px)}.under p{max-width:36em;margin:0 0 .6em}.under p:last-child{margin:0}
+.asked .top{min-height:0;padding:calc(var(--rail) + 20px) 0 24px;--d:clamp(3rem,5.8vw,6.4rem)}.asked h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.asked .under,.asked .try span{display:none}.asked #app:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:10px 48px}.asked .nine{row-gap:9px}.asked .try{margin:0 0 -6px;width:17.5rem}
+#out{--edge:max(var(--m),calc(50vw - 800px + var(--m)));max-width:1600px;margin:0 auto;padding:0 var(--m);scroll-margin-top:-24px}#out:not(:empty){min-height:64svh;padding-top:clamp(30px,3.6vw,58px)}#out h2{overflow-wrap:anywhere}#out .who{margin:0}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em 1.6em}.side .who{margin-top:.9em!important}
+#out ul:not(.marks){margin:0;padding-left:1.1em;max-width:62ch}#out ul:not(.marks) li{margin:.5em 0}
+.deal,.state{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.deal{grid-template-rows:auto 1fr;margin-top:clamp(22px,2.6vw,40px)}.fall{grid-column:1/7;grid-row:1;overflow:hidden;margin-left:calc(var(--edge)*-1)}
+.cloth{--on:var(--paper);--ground:var(--deep);--figure:var(--brazil);background:var(--ground);color:var(--on);print-color-adjust:exact;-webkit-print-color-adjust:exact}.cloth.raw{--on:var(--iron);--ground:var(--raw);--figure:UNDYED}
+.cloth a{color:inherit}.cloth>div{padding:clamp(18px,2vw,32px) clamp(18px,2.4vw,40px) clamp(18px,2vw,32px) var(--edge)}.weft{position:relative;isolation:isolate;display:grid;align-content:space-between;min-height:clamp(210px,23vw,430px)}.weft svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cloth path{fill:var(--figure)}
+.weft p{margin:0;font:700 clamp(5.4rem,13.4vw,14rem)/.8 var(--display);letter-spacing:-.015em;margin-left:-.03em}.hem p{margin:0 0 .5em;max-width:36em}.hem p:last-child{margin:0}
+.paper{grid-column:8/13;grid-row:1/3;position:sticky;top:var(--rail);align-self:start;padding-top:clamp(18px,2vw,32px)}.big{font:640 clamp(2.1rem,4.1vw,4.5rem)/1 var(--display);letter-spacing:-.028em;margin:0 0 .45em;text-wrap:balance;max-width:none}.paper .big{margin-top:.62em}.paper .marks{margin-top:26px}.ours{grid-column:1/7;grid-row:2;padding-top:20px}
+.marks{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}.marks li{padding:11px 0 12px;border-top:1px solid var(--line);position:relative}.marks small{display:block;color:var(--soft)}.marks b{font-family:var(--display);font-weight:620;font-size:1.06em}ol.marks li{padding-left:2.6em}ol.marks li::before{counter-increment:n;content:counter(n);position:absolute;left:0;font:500 .92rem/1.75 var(--data);color:var(--soft)}
+.ours .hit{background:var(--brazil);color:var(--paper);margin:0 0 0 calc(var(--edge)*-1);padding-left:calc(var(--edge) + 2.6em);border-color:transparent}.ours .hit::before{left:var(--edge);color:inherit}.ours .hit small{color:inherit}.ours.raw .hit{background:var(--raw);color:var(--iron)}
+#out summary{cursor:pointer;font:600 1.06rem/1.25 var(--display);min-height:44px;display:flex;align-items:center;gap:12px;list-style:none}#out summary::-webkit-details-marker{display:none}#out summary::before{content:"+";font:500 1.5rem/1 var(--data);width:.8em}#out details[open]>summary::before{content:"\\2212"}
+.proof{grid-column:1/-1;background:var(--paper);border-top:2px solid var(--iron);margin-top:clamp(40px,5vw,84px);padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.proof>h3{grid-column:1/6;max-width:14em}.proof>div{grid-column:8/13}
+.state>*{grid-column:6/13}.state>.side{grid-column:1/6;grid-row:1/20;padding-right:8%}.state .swatch{width:min(200px,44%);margin-top:28px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.fact{border-top:2px solid var(--iron);padding:18px 0 30px}.fact h3{margin-bottom:.5em}.fact p:last-child{margin-bottom:0}
+.pace{position:relative;height:14px;margin:52px 0 46px;border-bottom:2px solid var(--iron);font:600 .92rem/1 var(--display);print-color-adjust:exact;-webkit-print-color-adjust:exact}.pace i,.pace u{position:absolute;left:0;top:0;height:14px}.pace i{background:var(--iron)}.pace u{border:2px solid var(--iron);border-bottom:0;height:24px;top:-10px}.pace b,.pace span{position:absolute;white-space:nowrap;font-weight:inherit}.pace b{top:-34px}.pace span{top:24px}
+button.go{border:0;cursor:pointer;min-height:44px;padding:0}.list{margin-top:clamp(28px,3vw,48px)}.list td b{font-family:var(--display);font-weight:620}.list td:first-child b{font:640 1.7rem/1 var(--display);letter-spacing:-.03em}.list .marks{margin:0}.list .marks li{border:0;padding-top:0;padding-bottom:9px}
+.file{display:inline-block;position:relative}.file input{position:absolute;opacity:0;width:1px;height:1px}.file input:focus-visible+.btn{outline:3px solid var(--brazil);outline-offset:3px}
+html.js .fall>.cloth{animation:drop 1.05s var(--out) both}html.js .paper,html.js .state>*{animation:up .8s var(--out) both}html.js .paper{animation-delay:.42s}
+@media(max-width:860px){.fall,.paper,.ours,.state>*,.state>.side{grid-column:1/-1;grid-row:auto}.fall,.ours .hit{margin-right:calc(var(--m)*-1)}.state>.side{padding:0;margin-bottom:26px}.paper{position:static;padding-top:26px}.proof{display:block}.proof h3{margin-bottom:.6em}
+.try span{display:block}.asked .top{padding:calc(var(--rail) + 16px) 0 12px}.asked .nine{--d:min(var(--full),5.6rem)!important}.big{font-size:clamp(2.1rem,6vw,3.6rem)}.asked .try{width:auto;max-width:100%;white-space:nowrap;overflow-x:auto;scrollbar-width:none}}
+@media(max-width:640px){#out thead{display:none}#out tr{display:grid;grid-template-columns:76px minmax(0,1fr);border-top:1px solid var(--line);padding:14px 0}#out td{border:0;padding:0 0 6px}#out td:nth-child(n+3){grid-column:2}}
+@page{margin:14mm}@media print{.hero>:not(#out),section:not(.hero),#out button,.list details:not([open]){display:none!important}#out,.hero{padding:0!important;margin:0!important;max-width:none;min-height:0!important;--edge:0px}html.js .hero *{animation:none!important}body{font-size:10pt;line-height:1.4;color:#000}tr,.fact,.marks li{break-inside:avoid}
+#out h2{font-size:19pt}.big{font-size:21pt}.fact{padding:10px 0 12px}.state .swatch{width:80px;margin-top:12px}.fall{margin:0}.cloth>div{padding-left:18px}.weft p{font-size:60pt}.ours .hit,.ours.raw .hit{background:none;color:inherit;padding-left:2.6em}
+.list{margin-top:14px;overflow:visible}.list table{font-size:9pt}.list td:nth-child(2){width:26%}.list td{padding:7px 14px 5px 0}.list td:first-child b{font-size:13pt}.list .marks li{padding:0 0 3px 1.9em}.list .marks small{display:inline;margin-left:.5em}}
+""".replace("UNDYED", UNDYED_GROUND)
 
 
 def page(M: dict, lang: str) -> str:
@@ -173,25 +192,31 @@ def page(M: dict, lang: str) -> str:
     t = lambda a, b: a if en else b      # noqa: E731
     tag = (f'<span class="tag replay">{t("Rehearsal on a private chain, public files", "Ensaio em uma rede privada, com arquivos públicos")}</span>' if M["rehearsal"] else
            f'<span class="tag live">{t("Live on Bittensor testnet, NetUID 756", "Ao vivo na rede de testes Bittensor, NetUID 756")}</span>')
-    buttons = "".join(f'<button type="button" data-try="{p}">{p}</button>' for p in M["examples"])
+    buttons = " ".join(f'<button type="button" data-try="{p}">{p}</button>' for p in M["examples"])
     note = t("We moved the calendar for this rehearsal, so it shows how the seal works and says nothing about accuracy.",
              "Neste ensaio, deslocamos o calendário. Ele mostra como o registro funciona e não diz nada sobre o acerto.") if M["rehearsal"] else ""
-    body = f"""{CSS}<section class="hero">{tag}<h1>{t("Look up an application", "Consulte um pedido de marca")}</h1>
-<p class="lede">{t("Type the number of a Brazilian trademark application. If INPI has decided it, you see the forecast we had sealed before the decision. If it is still waiting, you see when a decision is likely.",
-                   "Digite o número do pedido no INPI. Se já houve decisão, você vê a estimativa que tínhamos registrado antes dela. Se o pedido ainda aguarda, você vê quando a decisão deve sair.")}</p>
-{f"<p>{note}</p>" if note else ""}<noscript><p>{t("This page needs JavaScript.", "Esta página precisa de JavaScript.")}</p></noscript>
-<div id="app" hidden><form id="ask" autocomplete="off"><label for="number">{t("Application number, 9 digits", "Número do pedido, com 9 dígitos")}</label><input type="text" id="number" inputmode="numeric" maxlength="13"><button>{t("Look up", "Consultar")}</button></form>
-<p class="try soft">{t("Or try one of these, drawn by a public random number:", "Ou veja um destes, sorteados por um número aleatório público:")} {buttons}</p></div>
+    not_here = [
+        (t("The risk of a waiting application", "O risco de um pedido em andamento"),
+         t("A public list of weak applications would help fraudsters, who already write to applicants in Brazil.", "Uma lista pública de pedidos frágeis ajudaria golpistas, que já escrevem a titulares no Brasil.")),
+        (t("Who applied", "Quem é o titular"),
+         t("We show no applicant and no agent. INPI’s own search has them.", "Não mostramos titulares nem procuradores. A busca do próprio INPI mostra.")),
+        (t("Which number you typed", "Qual número você digitou"),
+         t("The page downloads one of 256 parts of the data and searches in your browser. We never learn the number.", "A página baixa uma de 256 partes dos dados e procura no seu navegador. Nós não ficamos sabendo o número.")),
+        (t("Legal advice", "Um parecer jurídico"),
+         t("The forecasts are statistics. The gazette and INPI’s own system are what counts.", "As estimativas são estatísticas. O que vale é a RPI e o sistema do INPI."))]
+    body = f"""<section class="hero"><div class="top onred"><div class="in"><h1>{lines(t("Look up an application", "Consulte um pedido de marca"))}</h1>
+<noscript><p class="lede">{t("This page needs JavaScript.", "Esta página precisa de JavaScript.")}</p></noscript>
+<div id="app" hidden><form class="nine" id="ask" autocomplete="off"><label for="number">{t("Application number, 9 digits", "Número do pedido, com 9 dígitos")}</label><input type="text" id="number" inputmode="numeric" maxlength="13"><button class="btn"><span>{t("Look up", "Consultar")}</span></button></form>
+<p class="try"><span>{t("Or try one of these, drawn by a public random number:", "Ou veja um destes, sorteados por um número aleatório público:")}</span> {buttons}</p></div>
+<div class="under">{tag}<p class="lede">{t("If Brazil’s trademark office, INPI, has decided it, you see the forecast we had sealed before the decision. If it is still waiting, you see when a decision is likely.",
+                   "Se o INPI já decidiu, você vê a estimativa que tínhamos registrado antes da decisão. Se o pedido ainda aguarda, você vê quando a decisão deve sair.")}</p>{f"<p>{note}</p>" if note else ""}</div></div></div>
 <div id="out" role="status"></div></section>
-<section><h2>{t("Did you get a list from us?", "Recebeu uma lista nossa?")}</h2>
-<p>{t("A firm can get the forecasts for its own applications as a file. Open it here: your browser checks every row against the seal and shows the list by risk. The file does not leave your computer.",
+<section class="sheet"><div class="in"><div class="side"><h2 data-rise>{t("Did you get a list from us?", "Recebeu uma lista nossa?")}</h2></div>
+<p class="lede" data-rise>{t("A firm can get the forecasts for its own applications as a file. Open it here: your browser checks every row against the seal and shows the list by risk. The file does not leave your computer.",
       "Um escritório pode receber as estimativas dos seus próprios pedidos em um arquivo. Abra-o aqui: seu navegador confere cada linha com o registro e mostra a lista por risco. O arquivo não sai do seu computador.")}</p>
-<label class="file"><input type="file" id="file" accept=".json,application/json"><span>{t("Open a list", "Abrir uma lista")}</span></label></section>
-<section><h2>{t("What this page does not tell you", "O que esta página não mostra")}</h2><div class="doubts">
-<div><h3>{t("The risk of a waiting application", "O risco de um pedido em andamento")}</h3><p>{t("A public list of weak applications would help fraudsters, who already write to applicants in Brazil.", "Uma lista pública de pedidos frágeis ajudaria golpistas, que já escrevem a titulares no Brasil.")}</p></div>
-<div><h3>{t("Who applied", "Quem é o titular")}</h3><p>{t("We show no applicant and no agent. INPI’s own search has them.", "Não mostramos titulares nem procuradores. A busca do próprio INPI mostra.")}</p></div>
-<div><h3>{t("Which number you typed", "Qual número você digitou")}</h3><p>{t("The page downloads one of 256 parts of the data and searches in your browser. We never learn the number.", "A página baixa uma de 256 partes dos dados e procura no seu navegador. Nós não ficamos sabendo o número.")}</p></div>
-<div><h3>{t("Legal advice", "Um parecer jurídico")}</h3><p>{t("The forecasts are statistics. The gazette and INPI’s own system are what counts.", "As estimativas são estatísticas. O que vale é a RPI e o sistema do INPI.")}</p></div></div></section>
+<p><label class="file"><input type="file" id="file" accept=".json,application/json"><span class="btn"><span>{t("Open a list", "Abrir uma lista")}</span></span></label></p></div></section>
+<section class="sheet"><div class="in"><div class="side"><h2 data-rise>{t("What this page does not tell you", "O que esta página não mostra")}</h2></div>
+<div class="nots">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in not_here)}</div></div></section>
 <script type="application/json" id="meta">{json.dumps(M, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>
 <script>(function(){{var K=[],H0=[];{HASH}
 {open(os.path.join(HERE, "lookup.js"), encoding="utf-8").read()}}})();</script>"""
@@ -199,9 +224,10 @@ def page(M: dict, lang: str) -> str:
 <p>Is something here wrong, or about you? <a href="{REPO}/issues">Open an issue</a>: we correct it, and we remove a name within seven days if you ask.</p>""",
              f"""<p>Feito com dados públicos do INPI e sem vínculo com o INPI. Nunca cobramos nem procuramos titulares de marcas.</p>
 <p>Encontrou um erro, ou algo sobre você? <a href="{REPO}/issues">Avise-nos</a>: nós corrigimos, e retiramos um nome em até sete dias se você pedir.</p>""")
-    nav = [("Home", "index.html"), ("Try the proof", "check.html"), ("Code", REPO), ("Português", "pt/consulta.html")] if en else [("Início", "./"), ("Código", REPO), ("English", "../lookup.html")]
+    nav, here = ([*nav_en(True)[:-1], ("Português", "pt/consulta.html")], "lookup.html") if en else (nav_pt("../lookup.html", True, REPO), "consulta.html")
     out = shell("en" if en else "pt-BR", t("Clearance: look up a trademark application", "Clearance: consulte um pedido de marca"),
-                t("What we had sealed about a Brazilian trademark application before INPI decided it, with the proof.", "O que tínhamos registrado sobre um pedido de marca antes da decisão do INPI, com a prova."), nav, body, foot)
+                t("What we had sealed about a Brazilian trademark application before INPI decided it, with the proof.", "O que tínhamos registrado sobre um pedido de marca antes da decisão do INPI, com a prova."), nav, body, foot,
+                head=f"<style>{CSS}</style>", full=True, here=here)
     return out.replace('<link rel="icon"', '<meta name="robots" content="noindex"><link rel="icon"', 1)
 
 
