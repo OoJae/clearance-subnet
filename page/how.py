@@ -44,9 +44,9 @@ def digits(root: str) -> str:
 
 
 def mirrored(root: str) -> str:
-    """The first square at full strength, its three reflections pale, and the two folds."""
+    """The square and its three reflections, with the two folds, and a frame around the first."""
     return (f'<svg viewBox="0 0 320 320" role="img" aria-label="The same square with its three mirror images"><path fill="{GROUND}" d="M0 0h320v320H0z"/><path fill="{FIGURE}" d="{squares(cells(root))}"/>'
-            f'<path fill="{theme.PAPER}" opacity=".5" d="M160 0h160v320H0V160h160z"/><path fill="{theme.PAPER}" d="M159 0h2v320h-2zM0 159h320v2H0z"/></svg>')
+            f'<path fill="{theme.PAPER}" d="M159 0h2v320h-2zM0 159h320v2H0z"/><path fill="none" stroke="{theme.IRON}" stroke-width="6" d="M3 3h154v154H3z"/></svg>')
 
 
 def body(N: dict, L: dict, M: dict, B) -> str:
@@ -60,7 +60,7 @@ def body(N: dict, L: dict, M: dict, B) -> str:
 <p>The job here: forecast which trademark applications in Brazil will be blocked by an earlier mark, and by which one. We are subnet {L["netuid"]} on Bittensor’s test network, where the coin has no money value.</p></div></section>"""
 
     cloth = f"""<section class="sheet" id="cloth"><div class="in"><div class="side"><h2 data-rise>How a seal becomes a cloth</h2></div>
-<p class="lede" data-rise>The pattern on a red cloth is a real seal, put on chain before the decisions. Undyed cloth marks what was never sealed: a replay, or a week to come.</p>
+<p class="lede" data-rise>The pattern on a red cloth is a real seal, put on chain before the decisions. Undyed cloth marks everything else: a replay, a rehearsal on our private chain, or a week to come.</p>
 <p>It starts with one row, like this one. It is from our replay, so it lies on undyed cloth.</p>
 <div class="wideart"><div class="thread" data-rise><p><small>Application</small><b>{ex["p"]}</b></p><p class="risk"><small>Risk</small><b>{100 * ex["risk"]:.0f}%</b></p>
 <div class="ranks"><small>Ten earlier marks, the most likely one first</small><ol aria-hidden="true">{"".join(f"<li>{k}</li>" for k in range(1, 11))}</ol></div></div></div>
@@ -72,11 +72,11 @@ def body(N: dict, L: dict, M: dict, B) -> str:
 <figure data-rise style="--i:2">{swatch(root, f"The finished cloth of our model’s table for week {seal['week']}")}<figcaption><b>Round the corners</b>We choose nothing. Another table gives another cloth, and two equal fingerprints give the same one.</figcaption></figure></div>
 <div class="acts" style="margin-top:2.4rem">{theme.button("check.html", "Try to change a sealed forecast")}</div></div></div></section>"""
 
-    S = [("Seal", "Every week, by Saturday 03:00 UTC", "<p>Each miner builds a table with one row per waiting application. Only its fingerprint goes on chain: a Merkle root, bound to the miner’s own key. So a copied seal fails, and nobody can read the forecasts.</p>"),
+    S = [("Seal", "Every week, by Saturday 03:00 UTC", "<p>Each miner builds a table with one row per waiting application. Only its fingerprint, a Merkle root, goes on chain, so nobody can read the forecasts. The fingerprint is bound to the miner’s own key, so a copied seal fails.</p>"),
          ("Draw", "In a later week, Wednesday 12:00 UTC", "<p>The gazette comes out on Tuesday. The day after, a public random number, from the drand network, picks which of the last 12 weekly tables is graded for each decided application. Nobody knows it in advance, so a miner has to keep every table good. The first table is from 22 December, so the full draw of 12 starts in March.</p>"),
          ("Reveal", "By that Saturday, 03:00 UTC", "<p>The miner opens that one row and proves that it was in the sealed table. A missing row gets the worst score, so hiding never helps. Rows of undecided applications stay closed.</p>"),
          ("Score", "The same Saturday, after 03:00 UTC", "<p>The error has two parts: how far off the probability was, and how high the cited marks were ranked. Lower is better. If a miner’s address does not answer, the validator waits up to six hours for it.</p>"),
-         ("Crown", "With the scores", "<p>A challenger needs at least 3% less error than the leader. The lead must survive leaving out any large agent, any large applicant, or the challenger’s two best classes. The leader gets all the weight.</p>")]
+         ("Crown", "With the scores", "<p>A challenger needs at least 3% less error than the leader. The lead must survive leaving out any large trademark firm, any large applicant, or the challenger’s two best classes. The leader gets all the weight.</p>")]
     steps = f"""<section class="sheet" id="steps"><div class="in"><div class="side"><h2 data-rise>Five steps, every week</h2></div>
 <p class="lede" data-rise>The table that is sealed this week is first graded on next week’s decisions.</p><p>When Tuesday is a holiday in Brazil, the gazette comes a day or two later, and all the times move with it.</p>
 <div class="wideart"><ol class="steps">{"".join(f"<li data-rise><h3>{h}<small>{w}</small></h3><div>{x}</div></li>" for h, w, x in S)}</ol></div></div></section>"""
@@ -85,7 +85,7 @@ def body(N: dict, L: dict, M: dict, B) -> str:
 <p class="lede" data-rise>Between two good models, luck alone can decide a week. So a challenger must beat the leader clearly, and in more than one corner of the data.</p>
 <div class="gap3" data-rise>The leader’s error<i aria-hidden="true"></i><i aria-hidden="true" style="--v:{100 * LEAD:.0f}"></i>The most that a challenger may have, drawn to scale</div>
 <p>The lead must still be 3% after we leave out, one after the other:</p>
-<ul class="outs"><li>each of the 20 largest trademark agents</li><li>each of the 20 largest applicants</li><li>each class of goods</li><li>the two classes in which the challenger gains most, together</li></ul>
+<ul class="outs"><li>each of the 20 largest trademark firms</li><li>each of the 20 largest applicants</li><li>each class of goods</li><li>the two classes in which the challenger gains most, together</li></ul>
 <p>Somebody might know one firm’s or one class’s results early. That alone should not win the crown. Three large classes known in advance still can: <a href="evidence.html#attacks">see every attack</a>.</p>
 <p>The test must also be sure that the lead is not luck, so a small lead can take several weeks to win. In 960 simulated tests between equally good miners, luck never won.</p></div></section>"""
 

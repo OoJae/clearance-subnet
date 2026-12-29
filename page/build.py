@@ -1,6 +1,6 @@
 """Build the project page: plain static files, no outside fonts, scripts or trackers. The look is in clearance/theme.py.
 
-    python page/build.py --out OUT [--bundle BUNDLE_DIR --results-url results/]
+    python page/build.py --out OUT [--bundle BUNDLE_DIR]
 
 Reads page/replay_numbers.json (page/replay_numbers.py), page/live.json (page/live.py), page/miners.json and, if
 present, page/similarity.json. With --bundle, a directory written by clearance.bundle --archive, the page also shows
@@ -63,9 +63,11 @@ def nav_en(scored: bool) -> list[tuple[str, str]]:
             ("Look up", "lookup.html"), ("For judges", f"{REPO}/blob/main/docs/JUDGES.md"), ("Português", "pt/")]
 
 
-FOOT = f"""<p>Built from public data of Brazil’s INPI, with no link to INPI. The forecasts are statistics, not legal advice. This site names no applicant and shows no risk for an application that is still waiting. We never contact trademark owners and never charge them.</p>
+LINKS = f'''<p class="links"><a href="{REPO}">Code</a> <a href="{MIRROR}">Published reveals</a> <a href="{REPO}/blob/main/docs/MINER.md">Miner guide</a> <a href="pitch.html">Pitch</a> <a href="check.html">Try the proof</a></p>'''
+LINKS_PT = f'''<p class="links"><a href="{REPO}">Código</a> <a href="{MIRROR}">Linhas abertas</a> <a href="../evidence.html">Evidências (em inglês)</a> <a href="../check.html">Testar a prova (em inglês)</a></p>'''
+FOOT = f"""<p>Built from public data of Brazil’s INPI, with no link to INPI. The forecasts are statistics, not legal advice. This site shows the names of marks, as the gazette prints them. It never says who applied, and it shows no risk for an application that is still waiting. We never contact trademark owners and never charge them.</p>
 <p>Is something here wrong, or about you? <a href="{REPO}/issues">Open an issue</a> and we will correct it or take it down.</p>
-<p class="links"><a href="{REPO}">Code</a> <a href="{MIRROR}">Published reveals</a> <a href="{REPO}/blob/main/docs/MINER.md">Miner guide</a> <a href="pitch.html">Pitch</a> <a href="check.html">Try the proof</a></p>"""
+{LINKS}"""
 
 
 def shell(lang: str, title: str, desc: str, nav: list[tuple[str, str]], body: str, foot: str, head: str = "", full: bool = False, here: str = "") -> str:
@@ -91,8 +93,8 @@ def static(out: str):
 
 
 def examples(N: dict, lang: str) -> str:
-    word = {"en": {"none": "Not blocked", "xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "yes": "Yes, ranked {r}", "no": "No", "na": "Does not apply", "person": "(a person’s name)", "cls": "class"},
-            "pt": {"none": "Sem conflito", "xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "yes": "Sim, em {r}º lugar", "no": "Não", "na": "Não se aplica", "person": "(nome de pessoa)", "cls": "classe"}}[lang]
+    word = {"en": {"none": "Approved", "xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "yes": "Yes, ranked {r}", "no": "No", "na": "Does not apply", "person": "(a person’s name)", "cls": "class"},
+            "pt": {"none": "Deferido", "xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "yes": "Sim, em {r}º lugar", "no": "Não", "na": "Não se aplica", "person": "(nome de pessoa)", "cls": "classe"}}[lang]
     head = {"en": ["Application", "Forecast risk", "Decision", "Cited mark on our list?"], "pt": ["Pedido", "Risco previsto", "Decisão", "A marca citada estava na lista?"]}[lang]
     rows = []
     for r in N["examples"]["rows"]:
@@ -126,9 +128,9 @@ def live_block(F: list[dict], L: dict, lang: str, results: str) -> str:
     M = load("miners.json")
     who = lambda hk: e(M.get(hk, {}).get("name", {}).get(lang, hk[:8]))      # noqa: E731
     if F:
-        head = {"en": ["Gazette issue", "Decisions", "Leader", "Leader’s error", "Exact-name error"], "pt": ["RPI", "Decisões", "Melhor modelo", "Erro do melhor modelo", "Erro do nome idêntico"]}[lang]
+        head = {"en": ["Gazette issue", "Decisions", "Leader", "Leader’s error", "Exact-name error"], "pt": ["RPI", "Decisões", "Líder", "Erro do líder", "Erro da busca por nome idêntico"]}[lang]
         num = lambda x, k=0: (f"{x:,.{k}f}" if lang == "en" else f"{x:,.{k}f}".replace(",", "_").replace(".", ",").replace("_", "."))      # noqa: E731
-        rows = [[str(f["n"]) + (" (rehearsal)" if f["rehearsal"] else ""), num(f["items"]), e(next((m["name"][lang] if isinstance(m["name"], dict) else m["name"] for m in f["miners"] if m["head"]), "")),
+        rows = [[str(f["n"]) + ({"en": " (rehearsal)", "pt": " (ensaio)"}[lang] if f["rehearsal"] else ""), num(f["items"]), e(next((m["name"][lang] if isinstance(m["name"], dict) else m["name"] for m in f["miners"] if m["head"]), "")),
                  num(f["head_error"], 3) if f["head_error"] is not None else "", num(f["base_error"], 3) if f["base_error"] is not None else ""] for f in reversed(F)]
         more = {"en": "Every miner, every attack and the calibration of each week", "pt": "Todos os participantes e o acerto por faixa de risco"}[lang]
         return table(head, rows, (0, 1, 3, 4)) + f'<p><a href="{results}">{more}</a></p>'

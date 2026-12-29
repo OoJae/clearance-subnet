@@ -55,23 +55,26 @@ lay($('now'),out,ok&&D.dyed);$('pair').className=ok?'pair':'pair off';$('back').
 function fill(){var r=D.rows[cur];$('risk').dataset.was=$('risk').value=(r.prob/10).toFixed(1);var o=$('marks');o.textContent='';r.marks.forEach(function(m,i){var l=document.createElement('label'),t=document.createElement('span'),n=document.createElement('input'),hit=r.cited.indexOf(m)>=0;t.textContent='No. '+(i+1)+(hit?', cited':'');n.dataset.was=n.value=('00000000'+m).slice(-9);n.type='text';n.inputMode='numeric';n.maxLength=9;l.className=hit?'cell hit':'cell';l.append(t,n);o.append(l)});$('what').textContent=r.what;show()}
 D.rows.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent='Application '+r.p+', '+r.short;$('pick').append(o)});lay($('was'),D.root,D.dyed);
 $('pick').onchange=function(){cur=+this.value;fill()};$('form').addEventListener('input',function(x){if(x.target.id!=='pick')show()});$('form').addEventListener('submit',function(x){x.preventDefault()});$('back').onclick=fill;
-$('change').onclick=function(){fill();var n=document.querySelector('#marks input'),w=n.dataset.was;do{turn=turn%9+1;n.value=w.slice(0,8)+(+w[8]+turn)%10}while(read().bad);show()};fill();$('app').hidden=false})();
+$('change').onclick=function(){fill();var n=document.querySelector('#marks input'),w=n.dataset.was;do{turn=turn%9+1;n.value=w.slice(0,8)+(+w[8]+turn)%10}while(read().bad);show();
+// On a low screen the two cloths lie below the fold: bring them in, but no further than needed.
+var q=$('pair'),still=document.documentElement.classList.contains('held')||matchMedia('(prefers-reduced-motion:reduce)').matches;if(q.getBoundingClientRect().bottom>innerHeight)q.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})};fill();$('app').hidden=false})();
 """
 CSS = """
 .top{min-height:clamp(340px,42svh,480px);padding:calc(var(--rail) + 40px) 0 40px}.top .lede{text-wrap:pretty}.top .tag{margin:1.5rem 0 0}.top .tag.live{background:var(--paper);color:var(--brazil)}
+@media(min-width:761px){.top.raw,.top.onred{background:none;color:var(--iron);min-height:0;padding:calc(var(--rail) + 26px) 0 0}.top .leaf{margin:0;padding:0;width:auto}.top h1{max-width:none;font-size:clamp(2.6rem,4.6vw,4.8rem);margin-bottom:.2em}.top .ln{display:inline-block;vertical-align:top}.top.raw .leaf,.top.onred>.in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}.top h1{grid-column:1/-1}.top .tag{margin:0 0 .4em}.top .tag.live{background:var(--brazil);color:var(--paper)}.top .tag.replay{background:var(--raw)}.loom .ask{padding-top:26px!important}}
 .loom{display:grid;grid-template-columns:minmax(0,1fr)}.loom>.in{width:100%}.loom p{margin:0}
 .ask{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;padding-top:clamp(26px,2.9vw,46px)!important;align-items:end}.pick{grid-column:1/5}.ask .acts{grid-column:5/9;margin:0;flex-wrap:nowrap}.note{grid-column:9/13;grid-row:1/3;align-self:start}#what{grid-column:1/9;max-width:none}
-.pick label,.cell span{font:600 .92rem/1.2 var(--display)}.pick select{display:block;width:100%;min-height:56px;margin-top:8px;padding:0 14px;font:500 1.02rem/1.2 var(--display);color:var(--ink);background:var(--paper);border:2px solid var(--iron);border-radius:0}
+.pick label,.cell span{font:600 .92rem/1.2 var(--display)}.pick select{display:block;width:100%;min-height:56px;margin-top:8px;padding:0 44px 0 16px;font:500 1.02rem/1.2 var(--display);color:var(--ink);-webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,var(--iron) 0) right 24px center/8px 8px no-repeat,linear-gradient(-45deg,transparent 50%,var(--iron) 0) right 16px center/8px 8px no-repeat,var(--paper);border:2px solid var(--iron);border-radius:0}
 button.go{border:0;border-radius:0;min-height:44px;cursor:pointer;white-space:nowrap}button.go:disabled{opacity:.5;cursor:default;animation:none}
 .row{grid-column:1/-1;border:0;margin:14px 0 0;padding:0;min-width:0}.row legend{padding:0 0 10px;font-size:.95em}.cells{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,10fr);padding:2px 0 0 2px}#marks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}
-.cell{display:block;border:2px solid var(--iron);margin:-2px 0 0 -2px;padding:9px 0 0 11px;cursor:text;position:relative}.cell span{display:block;color:var(--soft);white-space:nowrap}.cell input{display:block;width:100%;min-height:40px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 1rem/1 var(--data)}.cell input:focus{outline:0}.cell:focus-within{outline:3px solid var(--brazil);outline-offset:0;z-index:1}
+.cell{display:block;border:2px solid var(--iron);margin:-2px 0 0 -2px;padding:9px 0 0 11px;cursor:text;position:relative}.cell span{display:block;color:var(--soft);white-space:nowrap}.cell input{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 1rem/1 var(--data)}.cell input:focus{outline:0}.cell:focus-within{outline:3px solid var(--brazil);outline-offset:0;z-index:1}
 .cell.hit span{color:var(--ink)}.cell.moved{background:var(--iron);color:var(--paper)}.cell.moved span,.cell.moved input{color:inherit}
 .said{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 40px;padding-top:26px!important;padding-bottom:18px!important}#verdict{font:640 clamp(1.7rem,2.7vw,2.9rem)/1.04 var(--display);letter-spacing:-.022em;max-width:none}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:clamp(280px,41svh,600px);margin-bottom:var(--drop);--drop:clamp(16px,2.4vw,40px)}.pair>div{position:relative;transition:transform .72s var(--out)}.pair.off>div+div{transform:translateY(var(--drop))}
 .pair>div>b{position:absolute;top:0;left:max(var(--m),calc(50vw - 800px + var(--m)));padding:9px 14px 10px;background:var(--paper);font:600 1rem/1.1 var(--display)}.pair>div+div>b{left:auto;right:max(var(--m),calc(50vw - 800px + var(--m)))}
 .cloth{position:absolute;inset:0;overflow:hidden}.cloth i,.cloth b{position:absolute;inset:0;overflow:hidden}.cloth b{background:0 0/auto 100% repeat-x;-webkit-print-color-adjust:exact;print-color-adjust:exact}#was b{background-position:100% 0}
 .new{animation:pick .72s steps(32) both}.new b{animation:stay .72s steps(32) both}@keyframes pick{from{transform:translateY(-100%)}}@keyframes stay{from{transform:translateY(100%)}}
-.prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px!important}.prints>*+*{padding-left:0}.prints .mono{display:block;font-size:.92rem;line-height:1.5;margin-top:4px;min-height:3em}.prints mark{background:var(--iron);color:var(--paper)}
+.prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px!important}.prints>*+*{padding-left:0}.prints .mono{display:block;font-size:.92rem;line-height:1.5;margin-top:4px;min-height:3em;max-width:100%}.prints mark{background:var(--iron);color:var(--paper)}
 .did{list-style:none;margin:0 0 1.4em;padding:0}.did li{border-top:2px solid var(--iron);padding:18px 0 22px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:6px 24px}.did p{margin:0}
 @media(max-width:1320px){.prints .mono{width:32.6ch;word-break:break-all}}
 @media(max-width:1240px){.cells{grid-template-columns:minmax(0,1fr) minmax(0,5fr)}#marks{grid-template-columns:repeat(5,minmax(0,1fr))}.pick,#what{grid-column:1/7}.ask .acts{grid-column:7/13}#what,.note{grid-column:1/-1;grid-row:auto}.note{order:1;max-width:none}}
@@ -82,7 +85,7 @@ button.go{border:0;border-radius:0;min-height:44px;cursor:pointer;white-space:no
 @media print{.pair{break-inside:avoid}}
 """
 RAW_LIGHT = "#d8d5d0"      # the light raw cloth of the landing page: at this size the pattern must be readable from a distance
-KIND = {"none": ("not blocked", "Decision in the gazette: not blocked by an earlier mark."),
+KIND = {"none": ("approved", "Decision in the gazette: approved."),
         "xix": ("refused", "Decision in the gazette: refused over an earlier mark. {}"),
         "sob": ("suspended", "Decision in the gazette: suspended over an earlier mark. {}")}
 
@@ -114,7 +117,7 @@ def rows(bundle: str, issue: int, hotkey: str, arch: dict) -> tuple[list[dict], 
                 "p": r.p, "i": x["i"], "path": x["path"], "prob": lf.p_conflict, "marks": list(lf.earlier), "short": KIND[r.label_kind][0],
                 "what": KIND[r.label_kind][1].format(found), "cited": [int(m) for m in r.label if m.isdigit()] if r.label_kind != "none" else []}))
     out = [r for _, r in sorted(out, key=lambda x: x[0])]
-    return [r for r in out if r["short"] != "not blocked"][:3] + [r for r in out if r["short"] == "not blocked"][:3], [week, root, size, block]
+    return [r for r in out if r["short"] != "approved"][:3] + [r for r in out if r["short"] == "approved"][:3], [week, root, size, block]
 
 
 def main():
@@ -134,7 +137,7 @@ def main():
     where = (f"on our private rehearsal chain, block {block:,}" if rehearsal else
              f'on Bittensor testnet, <a href="https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Ftest.finney.opentensor.ai#/explorer/query/{block}">block {block:,}</a>')
     tag = ('<span class="tag replay">Rehearsal on a private chain, public files</span>' if rehearsal else '<span class="tag live">Live on Bittensor testnet, NetUID 756</span>')
-    note = (f"This row comes from our last rehearsal, on real gazette data. We moved the calendar by {round(arch['deadline_shift_days'])} days for it, so it shows how the seal works and says nothing about accuracy." if rehearsal else
+    note = (f"This row comes from our last rehearsal, on real gazette data. We sealed it after the decision was already published, with the calendar moved by {round(arch['deadline_shift_days'])} days. It shows how the seal works and says nothing about accuracy." if rehearsal else
             f"This is a real row from the table for gazette issue {week}, sealed before issue {issue} was published. The office decided the application in issue {issue}, so the row is now open.")
     folder = "rehearsal-2919" if rehearsal else "verify"
     first = theme.top(("Try to change", "a sealed forecast."), "A miner seals one fingerprint for its whole table, drawn here as cloth. Change any number in the row: your browser weaves it again, and the pattern no longer fits.", tag, raw=rehearsal)
@@ -150,8 +153,8 @@ def main():
 <li><h3>Hash the row</h3><p>The application number, the risk and the marks become a few bytes, and SHA-256 turns them into one hash.</p></li>
 <li><h3>Climb</h3><p>It joins that hash with {len(R[0]["path"])} others from the proof, one level at a time, up to the top of the tree over all {size:,} rows.</p></li>
 <li><h3>Bind</h3><p>It hashes the top together with the miner’s public key. A copier who seals the same fingerprint under another key fails here.</p></li></ol>
-<p class="soft">Six rows are on this page: the first three blocked and the first three not blocked, in an order set by a public random number (drand round {arch["drand_round"]}), among the rows that name marks. It runs in your browser and sends nothing.</p></div></section>
-<section class="sheet"><div class="in"><div class="side"><h2 data-rise>You do not have to trust this page</h2></div><p class="lede">The same check on every row, every miner and every score, from the public files:</p>
+<p class="soft">Six rows are on this page: the first three blocked and the first three approved, in an order set by a public random number (drand round {arch["drand_round"]}), among the rows that name marks. It runs in your browser and sends nothing.</p></div></section>
+<section class="sheet"><div class="in"><div class="side"><h2 data-rise>You do not have to trust this page</h2></div><p class="lede">The same check on every row, every miner and every score, from the public files. You need git and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>:</p>
 <pre>git clone {REPO} &amp;&amp; cd clearance-subnet
 uv run --isolated --no-project --python 3.12 --with numpy --with pandas --with pyarrow \\
     python -m clearance.verify --url {RAW}/{folder}</pre>

@@ -52,42 +52,44 @@ NAV = {"en": [("How it works", "../how.html", "how.html"), ("Evidence", "../evid
               ("Código", REPO, "evidence.html"), ("English", "en.html", "")]}
 T = {
     "pt": {
-        "lang": "pt-BR", "home": ("../pt/index.html", "Página principal"), "hold": "Sem movimento", "skip": "Ir para o texto", "h1": ("Todas as semanas,", "com acertos e erros."), "title": "Clearance: previsões seladas de decisões de marcas",
-        "lede": "Toda semana, modelos concorrentes preveem quais pedidos de marca o INPI vai recusar por conflito com marca anterior. As previsões são seladas antes das decisões. Depois, a própria Revista da Propriedade Industrial (RPI) dá a nota.",
+        "lang": "pt-BR", "home": ("../pt/index.html", "Página principal"), "hold": "Sem movimento", "skip": "Ir para o texto", "h1": ("Todas as semanas,", "com acertos e erros."), "title": "Clearance: estimativas lacradas de decisões de marcas",
+        "lede": "Toda semana, modelos concorrentes estimam quais pedidos de marca o INPI vai indeferir ou sobrestar por causa de uma marca anterior. As estimativas são lacradas antes das decisões. Depois, a própria Revista da Propriedade Industrial (RPI) dá a nota.",
         "rehearsal": "Ensaio. Estes números vêm de uma rede de teste privada, com prazos deslocados e decisões já publicadas. Eles mostram como a página funciona, não um resultado ao vivo.",
         "tag": "Ao vivo na rede de testes Bittensor, NetUID {n}", "tag0": "Ensaio em uma rede privada",
         "weeks": "Um tecido para cada semana avaliada",
-        "weeks_p": "Cada tecido é a tabela selada mais recente do líder que valeu para aquela semana. O líder continua líder até que outro participante prove um erro claramente menor. O desenho vem da impressão digital da tabela: outra tabela dá outro tecido.",
-        "red": "O tecido vermelho foi mesmo selado em uma rede pública.", "grey": "O tecido cinza é de um ensaio.", "plain": "O tecido liso é uma semana que ainda vem.",
+        "weeks_p": "Cada tecido é a tabela lacrada mais recente do líder que valeu para aquela semana. O líder continua líder até que outro participante prove um erro claramente menor. O desenho vem da impressão digital da tabela: outra tabela dá outro tecido.",
+        "red": "O tecido vermelho foi mesmo lacrado em uma rede pública.", "grey": "O tecido cinza é de um ensaio.", "plain": "O tecido liso é uma semana que ainda vem.",
         "head": "{items} decisões conferidas", "err": "As barras mostram o erro médio por decisão: quanto menor, melhor.", "exact": "Comparação por nome idêntico",
-        "cloth": "Tecido feito com a impressão digital {r}", "cap": "Tabela da semana {w}, selada no bloco {b}", "print": "Impressão digital {r}…",
+        "cloth": "Tecido feito com a impressão digital {r}", "cap": "Tabela da semana {w}, lacrada no bloco {b}", "print": "Impressão digital {r}…",
         "todo": "Ainda por vir", "todo_p": "Esta RPI já saiu. As notas saem a partir de {d} UTC.", "newest": "Daqui em diante, só a semana mais recente: RPI\u00a0{n}.",
-        "sub": "O melhor modelo errou {gain} menos que a comparação por nome idêntico.",
-        "sub0": "{conf} desses pedidos foram recusados ou suspensos por marca anterior.",
-        "cal": "O risco previsto se confirma?", "cal_p": "Pedidos agrupados pelo risco que o melhor modelo selou para cada um. Se o modelo é honesto, as duas porcentagens ficam próximas.",
-        "cal_h": ["Risco selado", "Pedidos", "Previsão média", "Recusados ou suspensos"], "cal_k": "A barra é o que aconteceu. O traço é o que foi previsto.", "to": "{a} a {b}%", "over": "{a}% ou mais",
-        "gone": "O arquivo com as previsões do líder não está mais disponível como foi avaliado. Por isso esta página não mostra essas previsões.",
-        "top": "Os dez pedidos de maior risco", "top_p": "Sempre os dez maiores riscos da semana, acertando ou errando.", "top_k": "Recusados ou suspensos por marca anterior: {k}\u00a0de\u00a0{n}.",
-        "top_h": ["Pedido", "Risco selado", "Decisão", "Marca citada estava na lista?"],
-        "dec": {"xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "other": "Sem conflito apontado"},
+        "sub": "O líder errou {gain} menos que a comparação por nome idêntico.",
+        "sub0": "{conf} desses pedidos foram indeferidos ou sobrestados por causa de uma marca anterior.",
+        "cal": "O risco estimado se confirma?", "cal_p": "Pedidos agrupados pelo risco que o líder estimou para cada um. Se o modelo é honesto, as duas porcentagens ficam próximas.",
+        "cal_h": ["Risco lacrado", "Pedidos", "Estimativa média", "Indeferidos ou sobrestados"], "cal_k": "A barra é o que aconteceu. O traço é o que foi estimado.", "to": "{a} a {b}%", "over": "{a}% ou mais",
+        "gone": "O arquivo com as estimativas do líder não está mais disponível como foi avaliado. Por isso esta página não mostra essas estimativas.",
+        "top": "Os dez pedidos de maior risco", "top_p": "Sempre os dez maiores riscos da semana, acertando ou errando.", "top_k": "Indeferidos ou sobrestados por marca anterior: {k}\u00a0de\u00a0{n}.",
+        "top_h": ["Pedido", "Risco lacrado", "Decisão", "Marca citada estava na lista?"],
+        "dec": {"xix": "Indeferido por marca anterior", "sob": "Sobrestado por marca anterior", "other": "Deferido"},
         "rank": "Sim, em {r}º lugar", "norank": "Não", "na": "Não se aplica", "class": "classe",
-        "min": "Quem participou", "min_p": "Erro médio por decisão: quanto menor, melhor. Previsão inválida recebe o pior erro possível.",
+        "min": "Quem participou", "min_p": "Erro médio por decisão: quanto menor, melhor. Estimativa inválida recebe o pior erro possível.",
         "min_h": ["Participante", "Erro médio", "Situação", "Peso"], "since": "{n} decisões, desde a semana {w}",
-        "since_p": "As semanas antes do primeiro selo no prazo não contam. Quem perde uma semana recomeça no selo seguinte, exceto o líder.",
+        "since_p": "As semanas antes do primeiro lacre no prazo não contam. Quem perde uma semana recomeça no lacre seguinte, exceto o líder.",
         "att": "Tentativas de fraude", "att_p": "Estes participantes são nossos. Eles atacam de propósito, para mostrar em público o que as regras barram.",
         "att_h": ["Ataque", "O que barrou", "Peso recebido"],
         "kind": {"owner": "Referência do dono: nome idêntico na mesma classe. Não recebe peso de mineração.", "r1": "Modelo de referência: busca por semelhança e classificação treinada.",
-                 "copy": "Copia o selo do líder minutos depois de ele aparecer.", "late": "Espera a RPI e só então sela a resposta perfeita.",
-                 "none": "Diz sempre “sem conflito”.", "idle": "Registrado, mas não selou nada.", "miner": "Participante independente."},
-        "gate": {"ok": "Previsões válidas", "G1_late": "Selado depois do prazo", "G2_queue": "Lista de pedidos errada", "G3_proof": "A prova não confere para esta chave",
-                 "G3_copy": "Selo repetido de outro participante", "G3_unbound": "Selo sem vínculo com a chave", "G4_leaf": "Previsão malformada", "missing_reveal": "Não revelou a previsão",
-                 "no_commitment": "Nada selado", "no_week": "Fora do prazo do sorteio"},
-        "beaten": "Válido, mas não supera o líder", "head_tag": "líder", "burned": "queimado: ninguém recebe", "won": "Este ataque recebeu peso nesta semana",
-        "when": "Linha do tempo", "when_h": ["Etapa", "Quando (UTC)"], "seal": "Previsões da semana {w} seladas pelo líder, no bloco {b}", "dl": "Prazo final para selar a semana {w}",
-        "pub": "RPI {n} publicada com as decisões", "beacon": "Sorteio público (drand, rodada {r}) escolhe a semana avaliada", "score": "Fim do prazo para revelar; cálculo das notas",
+                 "copy": "Copia o lacre do líder minutos depois de ele aparecer.", "late": "Espera a RPI e só então lacra a resposta perfeita.",
+                 "none": "Diz sempre “sem conflito”.", "idle": "Inscrito, mas não lacrou nada.", "miner": "Participante independente."},
+        "gate": {"ok": "Estimativas válidas", "G1_late": "Lacrado depois do prazo", "G2_queue": "Lista de pedidos errada", "G3_proof": "A prova não confere para esta chave",
+                 "G3_copy": "Lacre repetido de outro participante", "G3_unbound": "Lacre sem vínculo com a chave", "G4_leaf": "Estimativa malformada", "missing_reveal": "Não abriu a estimativa",
+                 "no_commitment": "Nada lacrado", "no_week": "Fora do prazo do sorteio"},
+        "beaten": "Válido, mas não supera o líder", "head_tag": "líder", "tests": "Uma das nossas chaves de teste.", "burned": "nenhum participante recebe: a rede passa esta parte ao validador, que é nosso", "ours": "chave nossa: a rede queima este pagamento", "won": "Este ataque recebeu peso nesta semana",
+        "when": "Linha do tempo", "when_h": ["Etapa", "Quando (UTC)"], "seal": "Estimativas da semana {w} lacradas pelo líder, no bloco {b}", "dl": "Prazo final para lacrar a semana {w}",
+        "pub": "RPI {n} publicada com as decisões", "beacon": "Sorteio público (drand, rodada {r}) escolhe a semana avaliada", "score": "Fim do prazo para abrir as linhas; cálculo das notas",
         "shifted": "prazo deslocado no ensaio",
-        "check": "Confira você mesmo", "check_p": "O comando abaixo baixa os arquivos públicos, refaz todas as notas e os pesos e compara com os resultados que o validador publicou.",
-        "foot": "Feito somente com dados públicos do INPI, sem vínculo com o INPI. As previsões são estatísticas e não substituem a análise de um profissional.",
+        "check": "Confira você mesmo", "check_p": "Em um Mac ou Linux com git e uv (docs.astral.sh/uv), estes comandos baixam os arquivos públicos, refazem todas as notas e os pesos e comparam com os resultados que o validador publicou. A última linha precisa mostrar \"problems\": 0.",
+        "chain": "Para comparar também com a rede, instale antes o projeto e acrescente:",
+        "foot": "Feito somente com dados públicos do INPI, sem vínculo com o INPI. As estimativas são estatísticas e não substituem a análise de um profissional.",
+        "links": [("Código", REPO), ("Evidências (em inglês)", "../evidence.html"), ("Testar a prova (em inglês)", "../check.html")],
         "num": lambda x, k=0: f"{x:,.{k}f}".replace(",", "\0").replace(".", ",").replace("\0", "."), "date": lambda d: d.strftime("%d/%m/%Y"),
     },
     "en": {
@@ -101,14 +103,14 @@ T = {
         "head": "{items} decisions checked", "err": "The bars show the average error per decision: lower is better.", "exact": "Exact name matching",
         "cloth": "Cloth drawn from the fingerprint {r}", "cap": "Table of week {w}, sealed in block {b}", "print": "Fingerprint {r}…",
         "todo": "Still to come", "todo_p": "This gazette is out. Its scores are due from {d} UTC.", "newest": "From here on, only the newest week: RPI\u00a0{n}.",
-        "sub": "The best model made {gain} less error than exact name matching.",
+        "sub": "The leader made {gain} less error than exact name matching.",
         "sub0": "{conf} of these applications were refused or suspended over an earlier mark.",
-        "cal": "Does the forecast risk come true?", "cal_p": "Applications grouped by the risk the best model sealed for each. If the model is honest, the two percentages stay close.",
+        "cal": "Does the forecast risk come true?", "cal_p": "Applications grouped by the risk that the leader sealed for each. If the model is honest, the two percentages stay close.",
         "cal_h": ["Sealed risk", "Applications", "Average forecast", "Refused or suspended"], "cal_k": "The bar is what happened. The line is what was forecast.", "to": "{a} to {b}%", "over": "{a}% or more",
         "gone": "The file with the leader's forecasts is no longer available as it was scored, so this page does not show those forecasts.",
         "top": "The ten riskiest applications", "top_p": "Always the ten highest risks of the week, right or wrong.", "top_k": "Refused or suspended over an earlier mark: {k}\u00a0of\u00a0{n}.",
         "top_h": ["Application", "Sealed risk", "Decision", "Was the cited mark on the list?"],
-        "dec": {"xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "other": "No conflict found"},
+        "dec": {"xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark", "other": "Approved"},
         "rank": "Yes, ranked {r}", "norank": "No", "na": "Does not apply", "class": "class",
         "min": "Who took part", "min_p": "Average error per decision: lower is better. An invalid forecast gets the worst possible error.",
         "min_h": ["Miner", "Average error", "Status", "Weight"], "since": "{n} decisions, since week {w}",
@@ -121,12 +123,14 @@ T = {
         "gate": {"ok": "Valid forecasts", "G1_late": "Sealed after the deadline", "G2_queue": "Wrong list of applications", "G3_proof": "The proof does not match this key",
                  "G3_copy": "Seal repeated from another miner", "G3_unbound": "Seal not bound to a key", "G4_leaf": "Malformed forecast", "missing_reveal": "Forecast not revealed",
                  "no_commitment": "Nothing sealed", "no_week": "No table could cover it"},
-        "beaten": "Valid, but does not beat the leader", "head_tag": "leader", "burned": "burned: paid to nobody", "won": "This attack received weight this week",
+        "beaten": "Valid, but does not beat the leader", "head_tag": "leader", "tests": "One of our own test keys.", "burned": "no miner is paid: the chain gives this share to the validator, which is ours", "ours": "our own key: the chain burns this pay", "won": "This attack received weight this week",
         "when": "Timeline", "when_h": ["Step", "When (UTC)"], "seal": "Week {w} forecasts sealed by the leader, in block {b}", "dl": "Deadline for sealing week {w}",
         "pub": "RPI {n} published with the decisions", "beacon": "Public draw (drand, round {r}) picks the week that is scored", "score": "Reveals due; scores computed",
         "shifted": "deadline shifted in the rehearsal",
-        "check": "Check it yourself", "check_p": "This command downloads the public files, recomputes every score and weight, and compares them with the results that the validator published.",
+        "check": "Check it yourself", "check_p": "On a Mac or Linux computer with git and uv (docs.astral.sh/uv), these commands download the public files, recompute every score and weight, and compare them with the results that the validator published. The last line must say \"problems\": 0.",
+        "chain": "To compare them with the chain as well, install the project first and add:",
         "foot": "Built only from INPI's public data, with no link to INPI. Forecasts are statistical and do not replace professional advice.",
+        "links": [("Code", REPO), ("Miner guide", f"{REPO}/blob/main/docs/MINER.md"), ("Pitch", "../pitch.html"), ("Try the proof", "../check.html")],
         "num": lambda x, k=0: f"{x:,.{k}f}", "date": lambda d: d.strftime("%-d %B %Y"),
     },
 }
@@ -313,10 +317,10 @@ def page(lang: str, F: list[dict], verify_url: str, netuid: int | None, front: s
              pct(r["p"] / 1000), said(t["dec"][r["kind"]]) if r["y"] else f'<span class=soft>{said(t["dec"][r["kind"]])}</span>',
              f'<span class=soft>{t["na"]}</span>' if not r["y"] else t["norank"] if not r["rank"] or r["rank"] != r["rank"] else said(t["rank"].format(r=int(r["rank"])))] for r in f["top"]]))
     worst = max((m["error"] or 0 for m in f["miners"]), default=1) or 1
-    what = lambda m: "" if (k := t["kind"].get(m["kind"], "")).rstrip(".") == called(m, lang) else k      # noqa: E731    not the same words twice
+    what = lambda m: "" if (k := (t["tests"] if f["rehearsal"] and m["kind"] == "miner" else t["kind"].get(m["kind"], ""))).rstrip(".") == called(m, lang) else k      # noqa: E731    not the same words twice
     sec("miners", t["min"], ("" if f["bands"] else newest) + soft(t["min_p"], t["since_p"] if any(m["since"] for m in f["miners"]) else ""), table(t["min_h"], [
         [f'<strong>{said(called(m, lang))}</strong>{" (" + t["head_tag"] + ")" if m["head"] else ""}<small>{said(what(m))}</small>',
-         (bar(m["error"] / worst, num(m["error"], 3)) if m["error"] is not None else "") + (f'<small>{said(since(m, t))}</small>' if m["since"] else ""), said(status(m, t)), Num(pct(m["weight"]) + (f'<small>{t["burned"]}</small>' if m["burned"] and m["weight"] else ""))] for m in f["miners"]], True))
+         (bar(m["error"] / worst, num(m["error"], 3)) if m["error"] is not None else "") + (f'<small>{said(since(m, t))}</small>' if m["since"] else ""), said(status(m, t)), Num(pct(m["weight"]) + (f'<small>{t[paid]}</small>' if m["weight"] and (paid := "burned" if m["burned"] else "ours" if m["kind"] in ("r1", *ATTACKS) and not f["rehearsal"] else "") else ""))] for m in f["miners"]], True))
     att = [m for m in f["miners"] if m["kind"] in ATTACKS]
     if att:
         sec("attacks", t["att"], soft(t["att_p"]), table(t["att_h"], [
@@ -328,18 +332,21 @@ def page(lang: str, F: list[dict], verify_url: str, netuid: int | None, front: s
                  (t["beacon"].format(r=f["drand_round"]), when(f["beacon"])), (t["score"], when(f["due"]) + sh)]
         sec("when", t["when"], "", table(t["when_h"], [[said(a), Num(b)] for a, b in steps]))
     if verify_url:
-        chain = f" \\\n  --network test --netuid {netuid}" if netuid is not None and not f["rehearsal"] else ""
-        sec("check", t["check"], "", f'<p class=lede>{said(t["check_p"])}</p><pre>python -m clearance.verify \\\n  --url {e(verify_url)}{chain}</pre>')
+        more = f'<p>{said(t["chain"])} <code>--network test --netuid {netuid}</code></p>' if netuid is not None and not f["rehearsal"] else ""
+        sec("check", t["check"], "", f'<p class=lede>{said(t["check_p"])}</p><pre>git clone {REPO} &amp;&amp; cd clearance-subnet\n'
+            f'uv run --isolated --no-project --python 3.12 --with numpy --with pandas --with pyarrow \\\n    python -m clearance.verify --url {e(verify_url)}</pre>{more}')
     # The name is no link here: whoever puts these pages on a site makes it one, and looks for <strong>Clearance</strong>.
     links = nav(lang, front)
     bar_ = theme.rail(t["home"][0], links, hold=t["hold"], here={"en": "en.html", "pt": "index.html"}[lang])
     sym = f'<a href="{t["home"][0]}" aria-label="{t["home"][1]}">{theme.symbol(theme.PAPER, theme.ROSE)}</a>' if len(links) > 2 else theme.symbol(theme.PAPER, theme.ROSE)
     bar_ = re.sub(r'<a class="home".*?<strong>Clearance</strong></a>', lambda _: f'<span class="home">{sym}<strong>Clearance</strong></span>', bar_, count=1)
+    more = "".join(f'<a href="{u}">{name}</a> ' for name, u in t["links"] if u.removeprefix("../") in front or u.startswith("https:")) if front else ""
+    more = f'<p class="links">{more}</p>' if more else ""
     return (f'<!DOCTYPE html>\n<html lang="{t["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{e(t["title"])}</title><meta name="description" content="{said(t["lede"])}"><meta name="theme-color" content="{theme.DEEP}"><link rel="icon" href="{theme.ICON}">'
             f'<style>{theme.css("../static/")}{CSS}</style><script>{theme.HEAD_JS}</script></head><body><a class="skip" href="#main">{t["skip"]}</a>{bar_}'
             f'<main id="main">{theme.top(t["h1"], said(t["lede"]), raw=f["rehearsal"])}{"".join(out)}</main>'
-            f'<footer class="foot onred"><div class="in">{theme.symbol(theme.PAPER, theme.ROSE)}<p>{said(t["foot"])}</p></div></footer><script>{theme.RISE_JS}</script></body></html>\n')
+            f'<footer class="foot onred"><div class="in">{theme.symbol(theme.PAPER, theme.ROSE)}<p>{said(t["foot"])}</p>{more}</div></footer><script>{theme.RISE_JS}</script></body></html>\n')
 
 
 def ledger(F: list[dict]) -> str:
@@ -379,9 +386,9 @@ def main():
     qi = QueueIndex(items)
     F = [facts(r, dates, items, qi, miners, copies, names if r is recs[-1] else {}, url) for r in recs]
     todo = () if F[-1]["rehearsal"] else tuple((int(n), d) for n, d in sorted(dates.items()) if n > F[-1]["n"])
+    os.makedirs(a.out, exist_ok=True)      # first, or OUT/.. leads nowhere
     site = os.path.join(a.out, "..", "index.html")
     front = open(site, encoding="utf-8").read() if os.path.exists(site) else ""
-    os.makedirs(a.out, exist_ok=True)
     for fn, body in (("index.html", page("pt", F, a.verify_url, a.netuid, front, todo)), ("en.html", page("en", F, a.verify_url, a.netuid, front, todo)), ("LEDGER.md", ledger(F))):
         with open(os.path.join(a.out, fn), "w", encoding="utf-8") as fh:
             fh.write(body)

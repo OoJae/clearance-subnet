@@ -11,9 +11,9 @@ await p.goto(url);
 const roots = await p.evaluate(() => JSON.parse(document.querySelector('script[type=module]').textContent.match(/\{"left".*?\}/)[0]));
 // The bands that open the other pages: the same cloth, dyed, and raw for the page of the replay.
 const band = { gap: 6, fold: 1, light: .2, band: .6, bw: 2.4, cy: .5 }, chapters = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i, i, ['wide', 1600, 1000], ['tall', 780, 1688]]);
-const wide = ['wide', 2000, 860], tall = ['tall', 780, 1040], raw = { ...band, fold: .12, dye: 0, key: 1.2, low: 1.1, shine: .3, band: .25 }, bands = [
+const wide = ['wide', 2000, 860], tall = ['tall', 780, 1040], raw = { ...band, fold: .45, dye: 0, key: 1.2, low: 1.1, shine: .4, band: .4 }, bands = [
   ['red', { ...band, view: 5.6, cx: -6, bx: -5.2, text: [.5, .8, 1, 1.4] }, wide], ['red', { ...band, view: 2.7, cx: -6.2, bx: -5.9, text: [.9, 1.4, 1, 1.4] }, tall],
-  ['raw', { ...raw, view: 7.4, cx: -7, bx: -5 }, wide], ['raw', { ...raw, view: 3, cx: -6.6, bx: -6 }, tall]];
+  ['raw', { ...raw, view: 5.6, cx: -6, bx: -4.6 }, wide], ['raw', { ...raw, view: 2.7, cx: -6.2, bx: -5.3 }, tall]];
 for (const [file, i, ...sizes] of [...chapters, ...bands]) for (const [name, w, h] of sizes) {
   const png = await p.evaluate(async ([i, w, h, roots]) => {
     window.__s ||= (await import('./static/story.js')).start(document.querySelector('.story'), roots, { capture: true });

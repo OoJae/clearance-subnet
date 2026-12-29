@@ -67,7 +67,7 @@ float figure(vec2 t){return texture(uFig,vec2((t.x-10.)/416.,(t.y-29.5)/352.)).r
 bool top(vec2 c,float fig){float k=mod(c.x*3.+c.y,8.);return fig>.5?k>.5:k<.5;}
 float gg(vec3 T,vec3 H,float n){float d=dot(T,H);return pow(max(0.,1.-d*d),n);}
 void main(){
-  vec2 t=vT; float cover=1.; vec2 hv=t-uHole.xy; float r=length(hv/vec2(1.,1.)), R=uHole.z;
+  vec2 t=vT; float cover=1.; vec2 hv=t-uHole.xy; float r=length(hv), R=uHole.z;
   if(R>0.){ float k=R*.55+1.2; cover=clamp((r-R)/max(fwidth(r),1e-5)+.5,0.,1.); if(cover<=0.)discard; float rs=max(r-R,0.)+R-R*exp(-max(r-R,0.)/k); t=uHole.xy+hv/max(r,1e-4)*rs; }
   vec2 px=fwidth(vT); float fw=max(px.x,px.y);
   float yarn=1.-smoothstep(.10,.36,fw);                       // single threads show only when they are several pixels wide

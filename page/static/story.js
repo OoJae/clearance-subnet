@@ -9,7 +9,7 @@ const spot = Cloth.spot({ gap: 8, hx: 426.5, hy: 380.5 });
 export const SCENES = [
   { wide: { view: 7.6, cx: -.76, gap: .42, light: .2, band: .8, bx: -1.9, bw: 2.9 }, tall: { view: 3.3, cx: -1.19, gap: .2, light: .2, band: .75, bx: -1.5, bw: 1.6 }, slit: 1, text: [.36, .62, .74, .98], textTall: [.9, 1.3, .76, .98] },
   { wide: { view: 8.4, gap: 4.9, light: .25, band: .5, bx: -3, bw: 3 }, tall: { view: 3.4, gap: 2.88, light: .25, band: .3, bx: -1.6, bw: 2 }, slit: 1 },
-  { wide: { fold: .05, view: 15.4, gap: 8, cx: -11.62, cy: .38, light: .2, low: .25, band: .8, bx: -8.6, bw: 2.9, shade: .5 }, tall: { fold: .05, shade: .5, view: 11.6, gap: 8, cx: -8.2, light: .2, low: .25, band: .7, bx: -9.6, bw: 3 }, pin: [H / 200, a => .208 * a], drift: { bx: 5 } },
+  { wide: { fold: .05, view: 17.4, gap: 8, cx: -11.84, cy: .38, light: .2, low: .25, band: .8, bx: -8.6, bw: 2.9, shade: .5 }, tall: { fold: .05, shade: .5, view: 11.6, gap: 8, cx: -8.2, light: .2, low: .25, band: .7, bx: -9.6, bw: 3 }, pin: [H / 200, a => .208 * a], drift: { bx: 5 } },
   { wide: { fold: 0, view: .36, gap: 8, cx: spot.cx - .074, cy: spot.cy, hole: 6.7, light: .25 }, tall: { fold: 0, view: .165, gap: 8, cx: spot.cx, hole: 5.6, light: .25 }, pin: [spot.cy, a => .275 + Math.max(0, a - .48) * .3], text: [.44, .56, 1, 1.4], textTall: [1, 1.4, .5, .66] },
   { wide: { fold: .34, view: 6.9, gap: 8, cx: -7.75, dye: 0, light: .2, key: .86, shine: .6, band: .55, bx: -9.6, bw: 3 }, tall: { fold: .34, view: 3.2, gap: 8, cx: -7.4, dye: 0, light: .2, band: .4, bx: -8, bw: 2 } },
   { wide: { view: 7.2, cx: -.86, gap: .216, lock: 1, light: .24, band: .8, bx: -2.4, bw: 2.6 }, tall: { view: 3.3, cx: -1.19, gap: .099, lock: 1, light: .22, band: .7, bx: -1.4, bw: 1.6 }, slit: 1, text: [.40, .60, 1, 1.4], textTall: [.9, 1.3, 1, 1.4] },
@@ -47,6 +47,7 @@ export function start(story, roots, { capture = false } = {}) {
   let w, h, top, step, dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 1.8), shown = null, goal = 0, active = -1, seen = true, frame = 0, t0 = 0, time = 0, last = 0, slow = 0, count = 0;
   const point = { x: 0, y: 0, on: 0, px: 0, py: 0, p: 0 }, held = () => root.classList.contains('held');
   const measure = () => {
+    if (!capture && innerHeight < (innerWidth < 761 ? 640 : 620)) return stop();      // the words need this much room; page/home.py asks the same
     const b = canvas.parentNode.getBoundingClientRect(), s = story.getBoundingClientRect();
     top = s.top + scrollY; step = chapters[0].offsetHeight; w = Math.round(b.width); h = Math.round(b.height); cloth.size(w, h, dpr); wake();
   };
@@ -76,16 +77,18 @@ export function start(story, roots, { capture = false } = {}) {
     if (seen && !document.hidden && (!held() || shown !== want)) frame = requestAnimationFrame(paint);
   };
   const wake = () => { if (!frame && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(paint); } };
-  const stop = () => { cancelAnimationFrame(frame); seen = false; root.classList.remove('live'); };
+  // the still pictures take over; they are taller than the scenes, so the reader's place is found again
+  const stop = () => { const i = Math.round(goal), inside = scrollY < top + step * SCENES.length; cancelAnimationFrame(frame); seen = false; root.classList.remove('live'); if (inside && i) chapters[i].scrollIntoView({ behavior: 'instant' }); };
   if (capture) { measure(); cancelAnimationFrame(frame); seen = false; return { cloth, still(i, W, H) { cloth.size(W, H, 1); const { state, text } = typeof i === 'number' ? pose(i, W / H) : { state: { ...i }, text: i.text || NONE }; state.sway = 1; cloth.draw(state, 0, text); return canvas.toDataURL('image/png'); } }; }
   new ResizeObserver(() => { const b = canvas.parentNode; if (Math.round(b.clientWidth) !== w || Math.abs(b.clientHeight - h) > 1 || chapters[0].offsetHeight !== step) measure(); }).observe(canvas.parentNode);
-  new IntersectionObserver(l => { seen = l[0].isIntersecting && root.classList.contains('live'); wake(); }, { rootMargin: '80px' }).observe(story);
+  // out of sight the scene stops at once, and its words go with it: a jump may leave it in the middle of a move
+  new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting && root.classList.contains('live'); if (seen) return wake(); cancelAnimationFrame(frame); frame = 0; read(); shown = goal; words(); }, { rootMargin: '80px' }).observe(story);
   addEventListener('scroll', wake, { passive: true }); addEventListener('held', wake); addEventListener('pageshow', measure); document.addEventListener('visibilitychange', wake);
   if (matchMedia('(hover:hover)').matches) { story.addEventListener('pointermove', k => { point.x = k.clientX / innerWidth; point.y = k.clientY / innerHeight; point.on = 1; }, { passive: true }); story.addEventListener('pointerleave', () => { point.on = 0; }); }
   canvas.addEventListener('webglcontextlost', k => { k.preventDefault(); stop(); });
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', k => { if (k.matches) stop(); });
   // a link inside a chapter that is out of sight brings its chapter along when it gets the focus
-  story.addEventListener('focusin', k => { const i = chapters.indexOf(k.target.closest('.ch')); if (i >= 0 && i !== active) scrollTo({ top: top + i * step + 1, behavior: 'instant' }); });
+  story.addEventListener('focusin', k => { const i = chapters.indexOf(k.target.closest('.ch')); if (i >= 0 && i !== active && root.classList.contains('live')) scrollTo({ top: top + i * step + 1, behavior: 'instant' }); });
   t0 = performance.now(); measure(); read(); shown = goal; words();
   return { cloth, measure };
 }

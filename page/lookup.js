@@ -92,6 +92,8 @@ var out = document.getElementById('out'), tries = [].slice.call(document.querySe
 function say() {
   out.parentNode.classList.add('asked'); out.textContent = '';
   [].slice.call(arguments).forEach(function add(c) { if (Array.isArray(c)) c.forEach(add); else if (c != null && c !== false) out.append(c) });
+  var head = out.querySelector('h2'), sum = out.querySelector(head ? '.big' : 'p');      // a screen reader hears the gist, not the whole answer
+  document.getElementById('heard').textContent = [head, sum].map(function (n) { return n ? n.textContent : '' }).filter(Boolean).join('. ');
 }
 function side(title) { return h('div', { class: 'side' }, h('h2', null, title), [].slice.call(arguments, 1)) }
 function state() { return h('div', { class: 'state' }, [].slice.call(arguments)) }      // paper only: the heading left, the rest right
@@ -118,6 +120,7 @@ function lookup(text) {
   var s = text.replace(/[\s.\-]/g, ''), me = ++asked;
   scrollTo(0, 0);
   tries.forEach(function (b) { if (b.dataset.try === s) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') });
+  field.setAttribute('aria-invalid', !/^\d{9}$/.test(s) || +s === 0);
   if (!/^\d{9}$/.test(s) || +s === 0) return say(state(side(t('That is not an application number', 'Esse não é um número de pedido')),
     fact('', p(t('An application number has 9 digits, for example ', 'O número do pedido tem 9 dígitos, por exemplo '), h('span', { class: 'mono' }, M.examples[0] || '930000000'), '.'))));
   history.replaceState(null, '', '#' + s);
@@ -152,7 +155,7 @@ function decided(s, r, d) {
   var x = d.r[s], hk = M.issues[r.end], seal = known(hk, x[1]), path = [], raw = atob(x[3]), lf = unleaf(x[2]);
   for (var i = 0; i < raw.length; i += 32) path.push(hex(raw.slice(i, i + 32).split('').map(function (c) { return c.charCodeAt(0) })));
   var ok = !!lf && !!seal && lf.p === s && sealOf(x[2], x[0], seal.n, path, hk, seal.bound) === seal.root;
-  if (!ok) return say(state(side(t('Application ', 'Pedido ') + s), fact('', big(t('This row does not match its seal', 'Esta linha não confere com o registro')), p(t('So we show nothing from it. Please tell us.', 'Por isso não mostramos nada dela. Por favor, avise-nos.')))));
+  if (!ok) return say(state(side(t('Application ', 'Pedido ') + s), fact('', big(t('This row does not match its seal', 'Esta linha não confere com o lacre')), p(t('So we show nothing from it. Please tell us.', 'Por isso não mostramos nada dela. Por favor, avise-nos.')))));
   var me = named(d.m, s), cited = x[4], hits = cited.filter(function (c) { return lf.marks.indexOf(c) >= 0 }), blocked = r.kind === 2 || r.kind === 3;
   var receipt = { format: 'clearance-list/1', network: M.rehearsal ? null : 'test', netuid: M.rehearsal ? null : 756, hotkey: hk, week: x[1], n: seal.n, root: seal.root, bound: seal.bound,
     block: seal.block, sealed_at: null, rows: [{ p: s, i: x[0], leaf: x[2], path: path, decided: { issue: r.end, kind: Object.keys(KIND)[r.kind - 1], cited: cited } }], not_in_table: [], marks: {} };
@@ -160,10 +163,10 @@ function decided(s, r, d) {
   say(h('div', { class: 'head' }, h('h2', null, nameOf(me)), h('p', { class: 'who' }, t('Application ', 'Pedido '), h('span', { class: 'mono' }, s), classes(me) ? ', ' + classes(me) : '')),
     h('div', { class: 'deal' },
       h('div', { class: 'fall' }, h('div', { class: 'cloth' + RAW },      // before the decision it is cloth
-        h('div', { class: 'weft' }, weave(seal.root, { preserveAspectRatio: 'xMidYMid slice' }), h('h3', null, t('What we had sealed', 'O que tínhamos registrado')), h('p', null, pct(lf.risk, 1))),
+        h('div', { class: 'weft' }, weave(seal.root, { preserveAspectRatio: 'xMidYMid slice' }), h('h3', null, t('What we had sealed', 'O que tínhamos lacrado')), h('p', null, pct(lf.risk, 1))),
         h('div', { class: 'hem' }, p(lf.marks.length ? t('risk of a conflict with an earlier mark. The average is ' + pct(M.average) + '.', 'de risco de conflito com marca anterior. A média é ' + pct(M.average) + '.') :
           t('This is the default. We had made no forecast of its own for this application.', 'Este é o valor padrão. Não tínhamos feito uma estimativa própria para este pedido.')),
-          p(t('Sealed after ' + gazette(x[1]) + ', in ', 'Registrado após a ' + gazette(x[1]) + ', no '), blockLink(seal.block), '.'),
+          p(t('Sealed after ' + gazette(x[1]) + ', in ', 'Lacrado após a ' + gazette(x[1]) + ', no '), blockLink(seal.block), '.'),
           M.rehearsal && p(t('This was a rehearsal, so the cloth is not dyed.', 'Como foi um ensaio, o tecido não foi tingido.'))))),
       h('div', { class: 'paper' }, h('h3', null, t('What INPI decided', 'O que o INPI decidiu')), big(cap(KINDS[r.kind][L])),      // after it, paper
         blocked && p(!lf.marks.length ? t('We had listed no marks for it.', 'Não tínhamos listado nenhuma marca para ele.') : !hits.length ? t('The cited mark was not on our list.', 'A marca citada não estava na nossa lista.') :
@@ -173,9 +176,9 @@ function decided(s, r, d) {
           var i = lf.marks.indexOf(c); return h('li', null, markLine(c, me, d.m, i >= 0 ? t('number ' + (i + 1) + ' on our list', i + 1 + 'º lugar na nossa lista') : lf.marks.length ? t('not on our list', 'fora da nossa lista') : '')) }))) : null),
       lf.marks.length ? h('details', { class: 'ours' + RAW, open: blocked ? '' : null }, h('summary', null, t('The ' + lf.marks.length + ' marks we had listed, most likely first', 'As ' + lf.marks.length + ' marcas que tínhamos listado, da mais provável para a menos')),
         h('ol', { class: 'marks' }, lf.marks.map(function (c) { var hit = cited.indexOf(c) >= 0; return h('li', { class: hit ? 'hit' : null }, markLine(c, me, d.m, hit ? t('cited by the examiner', 'citada pelo examinador') : '')) }))) : null,
-      h('div', { class: 'proof' }, h('h3', null, t('Your browser checked it: this row was in the sealed table', 'Seu navegador conferiu: esta linha estava na tabela registrada')), h('div', null,
-        p(t('Row ' + num(x[0] + 1) + ' of ' + num(seal.n) + '. The ' + path.length + ' hashes of its proof lead to the seal ', 'Linha ' + num(x[0] + 1) + ' de ' + num(seal.n) + '. Os ' + path.length + ' códigos da prova levam ao registro '), h('span', { class: 'mono' }, seal.root), '.',
-          t(' The pattern on the cloth is that seal.', ' O desenho do tecido é feito com esse código.')),
+      h('div', { class: 'proof' }, h('h3', null, t('Your browser checked it: this row was in the sealed table', 'Seu navegador conferiu: esta linha estava na tabela lacrada')), h('div', null,
+        p(t('Row ' + num(x[0] + 1) + ' of ' + num(seal.n) + '. The ' + path.length + ' hashes of its proof lead to the seal ', 'Linha ' + num(x[0] + 1) + ' de ' + num(seal.n) + '. Os ' + path.length + ' códigos da prova levam ao lacre '), h('span', { class: 'mono' }, seal.root), '.',
+          t(' The pattern on the cloth is that seal.', ' O desenho do tecido é feito com esse lacre.')),
         save(t('Save the proof', 'Salvar a prova'), 'clearance-' + s + '.json', JSON.stringify(receipt), 'application/json')))));
 }
 
@@ -205,10 +208,10 @@ function waiting(s, r) {
   if (r.opposed) body.push(fact(t('Somebody has opposed it', 'Há oposição a este pedido'), p(t('We make no forecast of our own for opposed applications.', 'Não fazemos estimativa própria para pedidos com oposição.'))));
   say(state(side(t('Application ' + s + ' is still waiting', 'O pedido ' + s + ' ainda aguarda decisão'),
     h('p', { class: 'who' }, t('Published for opposition in ' + gazette(r.pub) + '. Status up to ' + gazette(M.last) + '.', 'Publicado para oposição na ' + gazette(r.pub) + '. Situação até a ' + gazette(M.last) + '.'))), body,
-    r.pos !== 4294967295 && fact(t('Our row for it is sealed, and it stays closed for now', 'Nossa linha para ele está registrada e continua fechada'),
-      p(t('It is row ' + num(r.pos + 1) + ' of ' + num(M.table.n) + ' in the table sealed in ', 'É a linha ' + num(r.pos + 1) + ' de ' + num(M.table.n) + ' na tabela registrada no '), blockLink(M.table.block), '.'),
-      p(t('We do not show the risk of a waiting application here. A public list of weak applications would help the fraudsters who write to applicants. A firm can get the list of its own applications.',
-        'Não mostramos aqui o risco de um pedido em andamento. Uma lista pública de pedidos frágeis ajudaria os golpistas que escrevem a titulares. Um escritório pode receber a lista dos seus próprios pedidos.')))));
+    r.pos !== 4294967295 && fact(t('Our row for it is sealed, and it stays closed for now', 'Nossa linha para ele está lacrada e continua fechada'),
+      p(t('It is row ' + num(r.pos + 1) + ' of ' + num(M.table.n) + ' in the table sealed in ', 'É a linha ' + num(r.pos + 1) + ' de ' + num(M.table.n) + ' na tabela lacrada no '), blockLink(M.table.block), '.'),
+      p(t('We do not show the risk of a waiting application here. A public list of weak applications would help the fraudsters who write to applicants. A firm can get such a list only for its own applications, after we confirm who is asking.',
+        'Não mostramos aqui o risco de um pedido em andamento. Uma lista pública de pedidos frágeis ajudaria os golpistas que escrevem a titulares. Um escritório só pode receber a lista dos seus próprios pedidos, depois de confirmarmos quem está pedindo.')))));
 }
 
 // ---------------------------------------------------------------- a list from us
@@ -231,9 +234,9 @@ function openList(d) {
     seen[r.p] = 1; rows.push({ p: r.p, risk: lf.risk, marks: lf.marks, own: Array.isArray(r.own) ? r.own : [], decided: r.decided && KIND[r.decided.kind] && whole(r.decided.issue) && Array.isArray(r.decided.cited) ? r.decided : null });
   });
   if (!d.rows.length) return bad(t('It holds no application.', 'Ele não tem nenhum pedido.'));
-  if (wrong) return bad(t(wrong + ' of its ' + d.rows.length + (wrong === 1 ? ' rows does' : ' rows do') + ' not match the seal. The file was changed or damaged, so we show nothing from it.', wrong + ' das ' + d.rows.length + (wrong === 1 ? ' linhas não confere' : ' linhas não conferem') + ' com o registro. O arquivo foi alterado ou está danificado, e por isso não mostramos nada dele.'));
+  if (wrong) return bad(t(wrong + ' of its ' + d.rows.length + (wrong === 1 ? ' rows does' : ' rows do') + ' not match the seal. The file was changed or damaged, so we show nothing from it.', wrong + ' das ' + d.rows.length + (wrong === 1 ? ' linhas não confere' : ' linhas não conferem') + ' com o lacre. O arquivo foi alterado ou está danificado, e por isso não mostramos nada dele.'));
   var k = known(d.hotkey, d.week), same = !!k && k.root === d.root && k.n === d.n && k.bound === d.bound, own = rows.filter(function (r) { return r.marks.length }), rest = rows.length - own.length;
-  if (!same && !d.bound) return bad(t('Its seal is not one that this page knows.', 'O registro dele não é um dos que esta página conhece.'));
+  if (!same && !d.bound) return bad(t('Its seal is not one that this page knows.', 'O lacre dele não é um dos que esta página conhece.'));
   own.sort(function (a, b) { return b.risk - a.risk || (a.p < b.p ? -1 : 1) });
   var some = own.some(function (r) { return r.decided }), kind = function (r) { return r.decided ? KINDS[KIND[r.decided.kind]][L] : '' };
   var csv = [[t('risk', 'risco'), t('application', 'pedido'), t('mark', 'marca'), t('class', 'classe'), t('decision', 'decisão'), t('earlier marks', 'marcas anteriores')]].concat(own.map(function (r) {
@@ -247,8 +250,8 @@ function openList(d) {
         more.length ? h('details', null, h('summary', null, t('more', 'mais')), h('ol', { class: 'marks' }, more.map(li))) : null));
   }
   say(state(side(t(num(rows.length) + (rows.length === 1 ? ' application, forecast made after ' : ' applications, forecasts made after '), num(rows.length) + (rows.length === 1 ? ' pedido, estimativa feita após a ' : ' pedidos, estimativas feitas após a ')) + gazette(d.week), same && weave(d.root, { class: 'swatch cloth' + RAW })),
-    fact(same ? t('Every row matches the seal', 'Todas as linhas conferem com o registro') : t('Every row matches the seal in the file, but this page does not know that seal', 'Todas as linhas conferem com o registro do arquivo, mas esta página não conhece esse registro'),
-      same ? p(t('These forecasts were in the table sealed in ', 'Estas estimativas estavam na tabela registrada no '), blockLink(k.block), t('. Nobody has changed them since.', '. Ninguém as alterou desde então.')) :
+    fact(same ? t('Every row matches the seal', 'Todas as linhas conferem com o lacre') : t('Every row matches the seal in the file, but this page does not know that seal', 'Todas as linhas conferem com o lacre do arquivo, mas esta página não conhece esse lacre'),
+      same ? p(t('These forecasts were in the table sealed in ', 'Estas estimativas estavam na tabela lacrada no '), blockLink(k.block), t('. Nobody has changed them since.', '. Ninguém as alterou desde então.')) :
         p(t('Ask the chain: ', 'Consulte a rede: '), h('span', { class: 'mono' }, 'python -m clearance.deliver check ' + t('list', 'lista') + '.json --network test --netuid 756')),
       soft(t('The file stayed on your computer.', 'O arquivo não saiu do seu computador.'))),
     fact(t('How to read the risk', 'Como ler o risco'), p(t('The risk is the chance of a refusal or a suspension over an earlier mark. The average is ' + pct(M.average) + '. It is a statistic and does not replace a lawyer’s reading.', 'O risco é a chance de indeferimento ou sobrestamento por marca anterior. A média é ' + pct(M.average) + '. É estatística e não substitui a análise de um profissional.')),
@@ -269,7 +272,7 @@ function read(file) {
 // ---------------------------------------------------------------- the form
 var field = document.getElementById('number');
 document.getElementById('ask').addEventListener('submit', function (x) { x.preventDefault(); if (matchMedia('(pointer:coarse)').matches) field.blur(); lookup(field.value) });      // the keyboard would hide the answer
-field.addEventListener('input', function () { var c = field.value.replace(/[\s.\-]/g, ''); if (c !== field.value) field.value = c });      // 939.979.837 fills the nine places too
+field.addEventListener('input', function () { field.removeAttribute('aria-invalid'); var c = field.value.replace(/[\s.\-]/g, ''); if (c !== field.value) field.value = c });      // 939.979.837 fills the nine places too
 document.getElementById('file').addEventListener('change', function () { read(this.files[0]); this.value = '' });
 tries.forEach(function (b) { b.addEventListener('click', function () { field.value = b.dataset.try; lookup(b.dataset.try) }) });
 function fromHash() { var s = location.hash.slice(1); if (/^\d{9}$/.test(s)) { field.value = s; lookup(s) } }

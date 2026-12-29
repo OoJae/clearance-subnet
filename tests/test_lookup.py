@@ -96,10 +96,17 @@ def test_a_row_that_does_not_open_the_seal_stops_the_build(world):
 
 
 def test_a_name_is_left_out_on_request(world, monkeypatch):
-    monkeypatch.setattr(lookup, "load", lambda name, default=None: ["900000001"] if name == "hide.json" else {"conflict_rate": .23})
+    real = lookup.load
+    monkeypatch.setattr(lookup, "load", lambda name, default=None: ["900000001"] if name == "hide.json" else real(name, default))
     lookup.data(world.args)
     text = b"".join(files(world.out).values())
     assert b"Cited mark" not in text and b"Other mark" in text
+
+
+def test_the_page_says_we_so_it_shows_our_model_whoever_leads(world):
+    with open(os.path.join(world.bundle, "archive", f"issue{N}.json"), "w", encoding="utf-8") as f:
+        json.dump({**world.rec, "head": "SOMEBODY"}, f)
+    assert set(lookup.data(world.args)["issues"].values()) == {HK}
 
 
 def test_the_page_is_safe_and_hidden_from_search_engines(world):

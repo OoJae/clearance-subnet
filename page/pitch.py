@@ -9,7 +9,7 @@ import argparse
 import json
 import os
 
-from build import FIRST_ISSUE, REPO, bars, e, load, p0, results_due, scored, table
+from build import FIRST_ISSUE, REPO, WORDS, bars, e, load, p0, results_due, scored, table
 from clearance import theme
 from clearance.weave import swatch
 
@@ -29,11 +29,11 @@ h1{font-size:67px;line-height:1;max-width:9.4em;margin:0 0 26px}h2{font-size:50p
 .wrap{margin:0;overflow:visible}table{font-size:23px;line-height:1.32}th{font-size:18px;padding:0 24px 10px 0}td{padding:13px 24px 14px 0}td:first-child{font:600 23px/1.25 var(--display);letter-spacing:-.008em;text-wrap:balance}td{text-wrap:pretty}.big table,.big td:first-child{font-size:27px}.big td{padding-block:17px 18px}.after{margin-top:28px;gap:48px}.after p{margin:0}
 .cloths{display:grid;grid-template-columns:repeat(3,var(--w)) minmax(0,1fr);gap:22px}.cloths b{display:block;font:640 22px/1.12 var(--display);letter-spacing:-.012em;margin:14px 0 6px}.cloths small{display:block;font:500 15.5px/1.45 var(--data)}.due{margin-left:14px;display:grid;gap:10px;align-self:start;min-height:var(--w)}.due li{padding:10px 0 4px;font-size:19px;line-height:1.3;border-top:2px solid var(--iron)}.due li.raw{background:var(--raw);border:0;padding:14px 18px;display:grid;align-content:center}.due b{margin:2px 0 4px}
 .back h2{font-size:76px}.back ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}.back li{border-top:2px solid;padding-top:14px;font:600 27px/1.16 var(--display);letter-spacing:-.014em;text-wrap:pretty}
-.if .half{width:704px}.if li{border-top:2px solid;padding:15px 0 17px;font:600 29px/1.12 var(--display);letter-spacing:-.016em;text-wrap:balance}.if .tag{right:auto;left:52px;top:62px}
+.if .half{width:704px}.if li{border-top:2px solid;padding:15px 0 17px;font:600 29px/1.12 var(--display);letter-spacing:-.016em;text-wrap:balance}.if .tag{right:auto;left:52px;top:62px;background:var(--paper)}
 @media print{html{background:none}body{zoom:1!important}main{padding:0!important}section{margin:0}}
 """
 # On a screen the slide fills the window; on paper it keeps its own size.
-JS = """(function(){var r=document.documentElement,s=[].slice.call(document.querySelectorAll('section'));function fit(){var z=Math.min(r.clientWidth/1280,innerHeight/720);document.body.style.zoom=z;document.querySelector('main').style.padding=Math.max(0,(innerHeight/z-720)/2)+'px 0'}fit();addEventListener('resize',fit);
+JS = """(function(){var r=document.documentElement,s=[].slice.call(document.querySelectorAll('section'));function fit(){var z=Math.min(r.clientWidth/1280,innerHeight/720);document.body.style.zoom=z;document.querySelector('main').style.padding=(innerHeight>r.clientWidth?0:Math.max(0,(innerHeight/z-720)/2))+'px 0'}fit();addEventListener('resize',fit);
 addEventListener('keydown',function(k){var d={ArrowRight:1,ArrowDown:1,' ':1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[k.key];if(!d||k.metaKey||k.ctrlKey||k.altKey)return;k.preventDefault();
 var far=s.map(function(x){var q=x.getBoundingClientRect();return Math.abs(q.top+q.bottom-innerHeight)}),i=far.indexOf(Math.min.apply(null,far));s[Math.max(0,Math.min(s.length-1,i+d))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})})})();"""
 
@@ -62,6 +62,8 @@ def main():
         live = [["2027-01-02 03:00 UTC", f"First live score, gazette {FIRST_ISSUE}", ""], ["2027-01-09 and 16", "Second and third live scores", ""]]
     elif F[-1]["n"] + 1 in due:
         live.append([due[F[-1]["n"] + 1], f'Next live score, gazette {F[-1]["n"] + 1}', ""])
+    n21 = sum(s["week"] == 2921 for s in L["seals"])
+    n21 = WORDS.get(n21, str(n21))
     look = [("Exact name search", N["r0"]["any_of_ten"], p0(N["r0"]["any_of_ten"]))]
     if S:
         look.append(("Ordinary similarity search", S["value"], p0(S["value"])))
@@ -70,20 +72,20 @@ def main():
         ("onred first", f"""{still("0", "0 100%")}<div class="name">{theme.symbol(theme.PAPER, theme.ROSE)}Clearance</div><h1>Trademark refusals, forecast before the decision and graded after it</h1><p style="max-width:25em">A Bittensor subnet whose answer key is written by a government office.</p>
 <p class="small" style="margin:0;max-width:none">Testnet NetUID 756. 2026 Bittensor Global Hackathon, Track 1. OoJae</p>"""),
         ("", "<h2>A trademark firm learns about a refusal when it is too late to prepare</h2>" + facts([
-            ("132,455", "trademark applications were refused in Brazil in January to November 2026. That is 22% of its decisions."),
+            ("132,455", "trademark applications were refused in Brazil in January to November 2026. That is 22% of all its decisions, for any reason."),
             ("17 months", "is about how long an application waits from filing to its first decision."),
             ("489", "representatives file 100 or more applications a year. They find out which of their files were refused when the gazette comes out.")])),
         ("", f"""<div class="half"><h2>Which files to check first, and which mark will block them</h2><p>Each week, for the applications closest to a decision: the risk of a conflict, and the ten earlier marks the examiner is most likely to cite.</p>
 <p class="soft small">This row is from a replay of past decisions, so its cloth is not dyed. A public random number picked the ten examples it comes from.</p></div>
 <div class="right" style="width:620px">{still("raw", cut="tall")}<div class="slip raw" style="margin:0 96px 0 48px"><p>Our forecast, one row of the weekly table</p><b>{100 * ex["risk"]:.0f}% risk of a conflict</b><p>{e(ex["name"])}<br>Application {ex["p"]}, class {ex["cls"]}</p></div>
 <div class="slip" style="margin:28px 48px 0 96px"><p>Published in the gazette</p><b>Refused over an earlier mark</b><p>The cited mark was number {ex["rank"]} on our list</p></div></div>"""),
-        ("", f"""<span class="tag replay">Replay of {N["decisions"]:,} decisions over two years</span><h2>It sorts the risk, and it names the marks</h2><div class="two"><div><p>Of every 100 applications, this many were blocked by an earlier mark:</p>
-<div class="hung">{"".join(f'<div><i style="--v:{100 * v:.1f}"></i><b>{100 * v:.0f}</b><span>{x}</span></div>' for x, v in (("in the 10% rated riskiest", t[0]), ("of all applications", N["conflict_rate"]), ("in the 10% rated safest", t[-1])))}</div></div>
+        ("", f"""<span class="tag replay">Replay of {N["decisions"]:,} decisions over two years</span><h2>It sorts the risk, and it names the marks</h2><div class="two"><div><p>Of every 100 applications, this many were blocked by an earlier mark, which means refused or suspended:</p>
+<div class="hung">{"".join(f'<div><i style="--v:{100 * v:.1f}"></i><b>{100 * v:.0f}</b><span>{x}</span></div>' for x, v in (("in the 10% rated riskiest", t[0]), (f"of all {N['decisions']:,}", N["conflict_rate"]), ("in the 10% rated safest", t[-1])))}</div></div>
 <div><p>When one was blocked, how often a cited mark was among the ten listed:</p>{bars(look, 0.6)}</div></div>"""),
         ("", """<div class="half" style="width:560px"><h2 style="font-size:46px">Nobody in the subnet writes the answer key</h2>""" + facts([
             ("Seal", "Every miner’s weekly table is fingerprinted on chain by Saturday 03:00 UTC."), ("Draw", "When the office decides a case, a public random beacon picks which of the last 12 tables is graded."),
             ("Reveal", "The miner opens that one row and proves it was in the table. Hiding it gets the worst score."), ("Score", "Honest probabilities and the best ranking give the lowest expected error."),
-            ("Crown", "A challenger needs 3% less error, and the lead must survive leaving out any large agent, any large applicant or its two best classes.")], "steps")
+            ("Crown", "A challenger needs 3% less error, and the lead must survive leaving out any large trademark firm, any large applicant or its two best classes.")], "steps")
          + f"""</div><div class="right onred" style="width:600px">{still("3", "98% 50%")}<p class="eye">What was decided is printed in the gazette</p></div>"""),
         ("", f"""<span class="tag replay">Replay of the full protocol, 104 weeks</span><h2>Eight attacks, none crowned</h2>{table(["Attack", "Result"], [
 ["Copy the leader on a second key", "0 of 99 weekly tests won"], ["Know every outcome in the largest goods class in advance", "0 of 99. It would have passed 96 without our class rule"],
@@ -93,17 +95,17 @@ def main():
             ("Outsiders can beat us.", "The best model takes all the weight, whoever wrote it, and ours is only the first to beat. The open model in our repository is a starting point for miners."),
             ("Nobody has to trust us.", "The seals, the draw and the scores are public, and one command recomputes every weight."),
             ("The answer key is free and never ends.", "Thousands of newly graded cases come out every Tuesday."), ("It runs on laptops.", "No GPU, for miners or for validators.")], "words")),
-        ("", f"""<span class="tag live">Live on testnet, NetUID 756</span><h2>What is on chain today</h2><div class="cloths" style="--w:{236 if len(live) < 3 else 196}px">{cloth(0, "The baseline seals week 2920")}{cloth(1, "Our model seals week 2920")}{cloth(5, "The first outside miner seals week 2920")}
+        ("", f"""<span class="tag live">Live on testnet, NetUID 756</span><h2>The first seals on chain</h2><div class="cloths" style="--w:{236 if len(live) < 3 else 196}px">{cloth(0, "The baseline seals week 2920")}{cloth(1, "Our model seals week 2920")}{cloth(5, "The first outside miner seals week 2920")}
 <ul class="due">{"".join(f'<li{"" if x else " class=raw"}><small>{w}</small><b>{what}</b>{x or "to come"}</li>' for w, what, x in live)}</ul></div>
-<p class="small soft" style="margin:22px 0 0;max-width:none">The outside miner is a swap with another hackathon team. January tests forecasts made one to three weeks ahead. The full 12-week draw starts in March.</p>"""),
+<p class="small soft" style="margin:22px 0 0;max-width:none">{n21} tables are sealed for week 2921 so far. The outside miner is a swap with another hackathon team. January tests forecasts made one to three weeks ahead. The full 12-week draw starts in March.</p>"""),
         ("big", f"""<h2>First buyers: the 489 heavy filers</h2>{table(["", "What it does", "What it does not show"], [
-["INPI’s own form", "Shows similar marks at filing, free", "A probability or a track record"], ["TrademarkIQ Signal", "Sells a risk score for Brazil", "We found no published test result"],
+["INPI’s own form", "Shows similar marks at filing, free", "A probability or a track record"], ["TrademarkIQ Signal", "Sells a risk score for Brazil, and says that it was tested on past decisions", "We found no published result"],
 ["Monitoring tools", "Send alerts from the gazette", "A forecast"]])}<div class="two after"><p>We test R$ 500 a month per firm. That price is our assumption. About 50 firms would cover the costs without emissions.</p>
 <p>Five firms get an offer of a free report on 7 January. <b>Nobody has told us yet that they would pay.</b></p></div>"""),
         ("onred back", f"""{still("6")}<h2>What you should doubt</h2><ul><li>70% of the rows our model sealed for week 2920 carry a default, not a forecast of their own.</li><li>28% of its first-ranked marks had already lapsed or been refused for good.</li>
 <li>We run the only validator and five of the six registered keys.</li><li>We tested files close to a decision. We do not know how well this works on the day of filing.</li><li>One country, one office, one founder.</li></ul>"""),
         ("if", f"""<div class="half"><h2>We launch on mainnet only if</h2><ul><li>three firms sign a letter of interest, and one pays for a pilot</li><li>two miners we do not control beat the baseline</li>
-<li>eight weeks of live scores are public</li><li>an outsider has tried to break the scoring rules</li></ul><p style="margin:20px 0 8px">Until then we are looking for an outside validator, better miners and five pilot firms.</p><p style="margin:0"><a href="{REPO}">{REPO.removeprefix("https://")}</a></p></div>
+<li>eight weeks of live scores are public</li><li>an outside reviewer has tried to break the final scoring rules</li></ul><p style="margin:20px 0 8px">Until then we are looking for an outside validator, better miners and five pilot firms.</p><p style="margin:0"><a href="{REPO}">{REPO.removeprefix("https://")}</a></p></div>
 <div class="right" style="width:432px">{still("raw", cut="tall")}<span class="tag replay">Still to come</span></div>"""),
     ]
     body = "".join(f'<section class="{c}">{h}<span class="n">{i} / {len(slides)}</span></section>' for i, (c, h) in enumerate(slides, 1))

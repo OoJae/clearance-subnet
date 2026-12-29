@@ -12,13 +12,13 @@ from clearance import theme
 
 e = html.escape
 DRAND = "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/"
-KIND = {"none": "Not blocked", "xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark"}
+KIND = {"none": "Approved", "xix": "Refused over an earlier mark", "sob": "Suspended over an earlier mark"}
 COUNT = ("None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten")
 
 # From docs/audit_results/protocol_replay_ledger.md and the README's table of the replay.
 ATTACKS = [
     ["Copy the leader’s table on a second key", "Never beats the leader: 0 of 99 weekly tests"],
-    ["Know one large agent’s outcomes in advance", "0 of 99"],
+    ["Know every outcome of one large trademark firm in advance", "0 of 99"],
     ["Know every outcome in the largest goods class in advance", "0 of 99. Without the rule that leaves classes out, it would have passed 96"],
     ["Hide the rows it got wrong", "4,994 hidden rows got the worst score"],
     ["Seal after the decisions are out", "Every row rejected"],
@@ -77,7 +77,7 @@ def luck(N: dict, B) -> str:
         return "None of the ten was blocked."
     said = (f"{COUNT[len(hit)]} of the ten were blocked, and a cited mark was on our list every time. That is luck: the average is {mean}." if found == len(hit) > 1 else
             f"{COUNT[len(hit)]} of the ten {'was' if len(hit) == 1 else 'were'} blocked, and a cited mark was on our list {found} times. The average is {mean}.")
-    return said + (" The one that we rated riskiest was not blocked." if rows[0]["kind"] == "none" else "")
+    return said + (" The one that we rated riskiest was approved." if rows[0]["kind"] == "none" else "")
 
 
 def verdict(W: list[dict]) -> str:
@@ -102,7 +102,7 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
     kinds = [m["kind"] for m in M.values()]
     ours, bad = sum(k != "miner" for k in kinds), sum(k in ("copy", "late", "none") for k in kinds)
     leads = bool(W) and any(m["head"] and m["kind"] == "r1" for m in W[-1]["miners"])
-    p0 = B.p0
+    p0, weeks = B.p0, N["issues"][1] - N["issues"][0] + 1
 
     live = f"""<section class="sheet" id="live"><div class="in"><div class="side"><span class="tag live">Live on Bittensor testnet, NetUID 756</span><h2 data-rise>Scored live</h2></div>
 <p class="lede" data-rise>{verdict(W)}</p>{B.live_block(W, L, "en", "results/en.html")}<p class="soft">Lower is better. Every accuracy number below this line is a replay of past decisions.</p></div></section>""" if W else ""
@@ -111,10 +111,11 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
 <p class="lede" data-rise>A public random number picked these from the last week of the replay, gazette issue {ex["issue"]}. What we forecast is on the cloth. What the government decided is on the paper.</p>
 <p>{luck(N, B)}</p><p><a class="go" href="{DRAND}{ex["drand_round"]}">See the random number, drand round {ex["drand_round"]}</a></p>{ten(N, B)}</div></section>"""
 
-    first = f"""<section class="sheet" id="accuracy"><div class="in"><div class="side"><span class="tag replay">Replay, not live results</span><h2 data-rise>It shows what to check first</h2></div>
-<p class="lede" data-rise>We replayed {N["decisions"]:,} real decisions from {N["issues"][1] - N["issues"][0] + 1} weekly gazettes. The model saw only what was public before each decision. Then we sorted them by our risk, and cut them into ten equal parts.</p>
+    first = f"""<section class="sheet" id="accuracy"><div class="in"><div class="side"><span class="tag replay">Replay, not live results</span><h2 data-rise>Risk and outcome, tenth by tenth</h2></div>
+<p class="lede" data-rise>We replayed {N["decisions"]:,} real decisions, {N["decisions"] // weeks} drawn at random from each of {weeks} weekly gazettes. The model saw only what was public before each decision. Then we sorted them by our risk, and cut them into ten equal parts.</p>
 <div class="tenths" data-rise><ol aria-label="Refused or suspended over an earlier mark, of every 100, from the riskiest tenth to the safest">{"".join(f'<li><i style="--v:{100 * v:.1f};--i:{i}"></i><b>{100 * v:.0f}</b></li>' for i, v in enumerate(t))}</ol><p><span>Rated riskiest</span><span>Rated safest</span></p></div>
-<p>The numbers say how many of every 100 were refused or suspended over an earlier mark: {100 * t[0]:.0f} in the riskiest tenth, {100 * t[-1]:.0f} in the safest, {100 * N["conflict_rate"]:.0f} among all applications.</p>
+<p>The numbers say how many of every 100 were refused or suspended over an earlier mark: {100 * t[0]:.0f} in the riskiest tenth, {100 * t[-1]:.0f} in the safest, {100 * N["conflict_rate"]:.0f} among all {N["decisions"]:,}.</p>
+<p>We counted approvals, and refusals and suspensions over an earlier mark. Opposed applications and refusals for other reasons are left out.</p>
 <p>It rarely says “this will be refused”: only {100 * N["above_half"]:.1f}% of its forecasts are above 50%. Checking the riskiest fifth finds {p0(N["riskiest_fifth_finds"])} of all conflicts, so {p0(1 - N["riskiest_fifth_finds"])} are outside it.</p></div></section>"""
 
     look = [("Exact name search", N["r0"]["any_of_ten"], p0(N["r0"]["any_of_ten"]))] + ([("Ordinary similarity search", S["value"], p0(S["value"]))] if S else []) + [
@@ -122,14 +123,14 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
     fair = f"""<h3 class="on">How we tested the similarity search</h3>
 <p>It is our own test of a plain letter comparison: names that share the most three-letter pieces, inside the same goods class, among marks filed earlier. We ran it on {S["n"]:,} of these conflicts. On the same ones, our open model had {p0(S["open_model"]["any_of_ten"])} and exact names {p0(S["exact_name"]["any_of_ten"])}.</p>
 <p>The {p0(S["value"])} flatters it: it left out ended marks with a status list that was made later. Without that help it had {p0(S["every_mark"]["any_of_ten"])}. <a href="{blob}/audit/similarity_baseline.py">Read the script</a></p>""" if S else ""
-    names = f"""<section class="sheet" id="marks"><div class="in"><div class="side"><h2 data-rise>It names the marks that block them</h2></div>
+    names = f"""<section class="sheet" id="marks"><div class="in"><div class="side"><h2 data-rise>How often the cited mark was on our list</h2></div>
 <p class="lede" data-rise>When an application was blocked, how often was a mark that the examiner cited among the ten we listed?</p>{B.bars(look, .75)}
 <p>The cited mark was in first place in {p0(N["r1"]["first"])} of cases. The open model is in <a href="{blob}/clearance/miner/forecast_r1.py">our repository</a>, as a starting point for miners.</p>{fair}</div></section>"""
 
     D = [("Most rows carry a default", "In the table our model sealed for week 2920, 30% of the rows hold a forecast of their own. The other 70% carry one default probability and no marks, because they are opposed (19%, never scored) or were too far from a decision (51%). When the office decides one of those early, the default is graded, and that costs us."),
          ("Some listed marks are dead", "In that same table, 28% of the marks in first place had already lapsed or been refused for good. Examiners do not cite those. Leaving them out lowers the open model’s error by almost 3% in the replay, so it is a good first step for a new miner."),
          ("January tests short forecasts", "A decision can be graded on any of the last 12 weekly tables, but the first table is from 22 December. The January results test forecasts made one to three weeks ahead. They say nothing about accuracy at the time of filing."),
-         ("Somebody could know early", "A person inside the trademark office could mine. Once 12 tables exist, knowing next week’s decisions helps with about 8% of the graded rows. In January there are only one to three tables, so this defence is weak until March."),
+         ("Somebody could know early", "A person inside the trademark office could mine. The draw is our defence: early knowledge only improves the newest table, and once 12 tables exist, the draw picks that one for about 8% of the decisions. In January there are only one to three tables to draw from, so this defence is weak until March."),
          ("We run most of it", f'We own the only validator, and {COUNT[ours].lower()} of the {COUNT[len(kinds)].lower()} registered keys are ours. {COUNT[bad]} of those attack the subnet on purpose. You do not have to believe our scores: <a href="index.html#check">recompute them</a>. <a href="{blob}/docs/OWNER.md">What the owner can and cannot do</a>'),
          ("Our own model leads" if leads else "Our own model may lead", ("It leads today, so the weight goes to it." if leads else "If it wins the crown, the weight goes to it.") + " The chain burns miner pay for keys under the owner’s wallet, and we will publish what we see on chain. Any outsider with at least 3% less error takes the crown."),
          ("No firm uses it yet", f'We have not found anyone who has asked for a refusal forecast, and nobody has told us they would pay. We are offering free reports to Brazilian trademark firms to find out. We launch on mainnet only if firms use it: <a href="{blob}/docs/GO_TO_MARKET.md">our launch conditions</a>.')]
@@ -137,7 +138,7 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
 <div class="list-of">{"".join(f"<div data-rise><h3>{h}</h3><p>{x}</p></div>" for h, x in D)}</div></div></section>"""
 
     seen = 'and the <a href="results/en.html">results page</a> shows how they did' if W else "and their results will appear with the first scored week"
-    attacks = f"""<section class="sheet" id="attacks"><div class="in"><div class="side"><span class="tag replay">Replay of the full protocol, {N["issues"][1] - N["issues"][0] + 1} weeks</span><h2 data-rise>{COUNT[len(ATTACKS)]} ways to cheat, none crowned</h2></div>
+    attacks = f"""<section class="sheet" id="attacks"><div class="in"><div class="side"><span class="tag replay">Replay of the full protocol, {weeks} weeks</span><h2 data-rise>What each attack achieved</h2></div>
 {B.table(["Attack", "What happened"], ATTACKS)}<p>{COUNT[bad]} attackers also run live on testnet, {seen}.</p>
 <h3 class="on">One attack still works</h3><p>A miner who knew three large classes in advance did win in our tests, in 5 of 8.</p>
 <p>Two smaller limits: a newcomer can drop a bad first week by sealing it again after the deadline. And in our simulations, a leader’s second key kept out a miner who was only 3.5% better. All three are in <a href="{B.REPO}#design-decisions">the design notes</a>.</p></div></section>

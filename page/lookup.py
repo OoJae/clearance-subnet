@@ -29,7 +29,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, ".."), HERE]
-from build import REPO, load, nav_en, shell  # noqa: E402
+from build import LINKS, LINKS_PT, REPO, load, nav_en, shell  # noqa: E402
 from clearance.chain import Chain  # noqa: E402
 from clearance.deliver import describe  # noqa: E402
 from clearance.protocol.leaf import Leaf  # noqa: E402
@@ -86,7 +86,9 @@ def data(a: argparse.Namespace) -> dict:
     adir = os.path.join(a.bundle, "archive")
     recs = [json.load(open(os.path.join(adir, f), encoding="utf-8")) for f in sorted(os.listdir(adir)) if f.startswith("issue")]
     newest = recs[-1]
-    hotkey, rehearsal, first = a.hotkey or newest["head"], bool(newest.get("deadline_shift_days")), int(newest["genesis_week"])
+    rehearsal, first = bool(newest.get("deadline_shift_days")), int(newest["genesis_week"])
+    # the page says "we", so on chain it shows our own model, whoever leads
+    hotkey = a.hotkey or (newest["head"] if rehearsal else next(k for k, m in load("miners.json").items() if m["kind"] == "r1"))
     tables = os.path.join(a.data, "tables")
     dates = pd.read_parquet(os.path.join(tables, "issues.parquet")).set_index("n").date.astype(str).str[:10]
     last, scored = int(dates.index.max()), int(newest["issue"])
@@ -156,16 +158,16 @@ def data(a: argparse.Namespace) -> dict:
 
 
 CSS = SHARED + """
-.hero .top{min-height:min(100svh,860px);--d:clamp(3rem,10.4vw,11.4rem)}.hero h1{max-width:none;margin-bottom:.36em}.hero .top>.in{min-width:0}.hero .top .tag{margin:0 0 16px}
+.hero .top{min-height:min(100svh,860px);--d:clamp(3rem,7.2vw,8rem)}.hero h1{max-width:none;margin-bottom:.36em}.hero .top>.in{min-width:0}.hero .top .tag{margin:0 0 16px}
 .try{margin:16px 0 0;max-width:none}.try span{margin-right:12px}.try button{font:500 1.02rem/1 var(--data);color:var(--paper);background:var(--deep);border:0;padding:0 12px;margin:0 6px 6px 0;min-height:44px;cursor:pointer}.try button:hover,.try button[aria-current]{background:var(--paper);color:var(--iron)}
 .under{margin-top:clamp(18px,2.4vw,38px)}.under p{max-width:36em;margin:0 0 .6em}.under p:last-child{margin:0}
-.asked .top{min-height:0;padding:calc(var(--rail) + 20px) 0 24px;--d:clamp(3rem,5.8vw,6.4rem)}.asked h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.asked .under,.asked .try span{display:none}.asked #app:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:10px 48px}.asked .nine{row-gap:9px}.asked .try{margin:0 0 -6px;width:17.5rem}
+.asked .top{min-height:0;padding:calc(var(--rail) + 20px) 0 24px;--d:clamp(3rem,5.8vw,6.4rem)}.asked h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.asked .under,.asked .try span{display:none}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.asked #app:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:10px 48px}.asked .nine{row-gap:9px}.asked .try{margin:0 0 -6px;width:17.5rem}
 #out{--edge:max(var(--m),calc(50vw - 800px + var(--m)));max-width:1600px;margin:0 auto;padding:0 var(--m);scroll-margin-top:-24px}#out:not(:empty){min-height:64svh;padding-top:clamp(30px,3.6vw,58px)}#out h2{overflow-wrap:anywhere}#out .who{margin:0}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em 1.6em}.side .who{margin-top:.9em!important}
 #out ul:not(.marks){margin:0;padding-left:1.1em;max-width:62ch}#out ul:not(.marks) li{margin:.5em 0}
 .deal,.state{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .deal{grid-template-rows:auto 1fr;margin-top:clamp(22px,2.6vw,40px)}.fall{grid-column:1/7;grid-row:1;overflow:hidden;margin-left:calc(var(--edge)*-1)}
 .cloth{--on:var(--paper);--ground:var(--deep);--figure:var(--brazil);background:var(--ground);color:var(--on);print-color-adjust:exact;-webkit-print-color-adjust:exact}.cloth.raw{--on:var(--iron);--ground:var(--raw);--figure:UNDYED}
-.cloth a{color:inherit}.cloth>div{padding:clamp(18px,2vw,32px) clamp(18px,2.4vw,40px) clamp(18px,2vw,32px) var(--edge)}.weft{position:relative;isolation:isolate;display:grid;align-content:space-between;min-height:clamp(210px,23vw,430px)}.weft svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cloth path{fill:var(--figure)}
+.cloth a{color:inherit}.cloth:not(.raw) :focus-visible{outline-color:var(--rose)}.cloth>div{padding:clamp(18px,2vw,32px) clamp(18px,2.4vw,40px) clamp(18px,2vw,32px) var(--edge)}.weft{position:relative;isolation:isolate;display:grid;align-content:space-between;min-height:clamp(210px,23vw,430px)}.weft svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cloth path{fill:var(--figure)}
 .weft p{margin:0;font:700 clamp(5.4rem,13.4vw,14rem)/.8 var(--display);letter-spacing:-.015em;margin-left:-.03em}.hem p{margin:0 0 .5em;max-width:36em}.hem p:last-child{margin:0}
 .paper{grid-column:8/13;grid-row:1/3;position:sticky;top:var(--rail);align-self:start;padding-top:clamp(18px,2vw,32px)}.big{font:640 clamp(2.1rem,4.1vw,4.5rem)/1 var(--display);letter-spacing:-.028em;margin:0 0 .45em;text-wrap:balance;max-width:none}.paper .big{margin-top:.62em}.paper .marks{margin-top:26px}.ours{grid-column:1/7;grid-row:2;padding-top:20px}
 .marks{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}.marks li{padding:11px 0 12px;border-top:1px solid var(--line);position:relative}.marks small{display:block;color:var(--soft)}.marks b{font-family:var(--display);font-weight:620;font-size:1.06em}ol.marks li{padding-left:2.6em}ol.marks li::before{counter-increment:n;content:counter(n);position:absolute;left:0;font:500 .92rem/1.75 var(--data);color:var(--soft)}
@@ -193,8 +195,9 @@ def page(M: dict, lang: str) -> str:
     tag = (f'<span class="tag replay">{t("Rehearsal on a private chain, public files", "Ensaio em uma rede privada, com arquivos públicos")}</span>' if M["rehearsal"] else
            f'<span class="tag live">{t("Live on Bittensor testnet, NetUID 756", "Ao vivo na rede de testes Bittensor, NetUID 756")}</span>')
     buttons = " ".join(f'<button type="button" data-try="{p}">{p}</button>' for p in M["examples"])
-    note = t("We moved the calendar for this rehearsal, so it shows how the seal works and says nothing about accuracy.",
-             "Neste ensaio, deslocamos o calendário. Ele mostra como o registro funciona e não diz nada sobre o acerto.") if M["rehearsal"] else ""
+    note = t("In this rehearsal we sealed after the decisions were already published, so it shows how the seal works and says nothing about accuracy.",
+             "Neste ensaio, a tabela foi lacrada depois de as decisões já terem saído. Ele mostra como a conferência funciona e não diz nada sobre o acerto.") if M["rehearsal"] else ""
+    first = "" if M["rehearsal"] else t(" before the decision", " antes da decisão")
     not_here = [
         (t("The risk of a waiting application", "O risco de um pedido em andamento"),
          t("A public list of weak applications would help fraudsters, who already write to applicants in Brazil.", "Uma lista pública de pedidos frágeis ajudaria golpistas, que já escrevem a titulares no Brasil.")),
@@ -208,12 +211,12 @@ def page(M: dict, lang: str) -> str:
 <noscript><p class="lede">{t("This page needs JavaScript.", "Esta página precisa de JavaScript.")}</p></noscript>
 <div id="app" hidden><form class="nine" id="ask" autocomplete="off"><label for="number">{t("Application number, 9 digits", "Número do pedido, com 9 dígitos")}</label><input type="text" id="number" inputmode="numeric" maxlength="13"><button class="btn"><span>{t("Look up", "Consultar")}</span></button></form>
 <p class="try"><span>{t("Or try one of these, drawn by a public random number:", "Ou veja um destes, sorteados por um número aleatório público:")}</span> {buttons}</p></div>
-<div class="under">{tag}<p class="lede">{t("If Brazil’s trademark office, INPI, has decided it, you see the forecast we had sealed before the decision. If it is still waiting, you see when a decision is likely.",
-                   "Se o INPI já decidiu, você vê a estimativa que tínhamos registrado antes da decisão. Se o pedido ainda aguarda, você vê quando a decisão deve sair.")}</p>{f"<p>{note}</p>" if note else ""}</div></div></div>
-<div id="out" role="status"></div></section>
+<div class="under">{tag}<p class="lede">{t(f"If Brazil’s trademark office, INPI, has decided it, you see the forecast we had sealed{first}. If it is still waiting, you see when a decision is likely.",
+                   f"Se o INPI já decidiu, você vê a estimativa que tínhamos lacrado{first}. Se o pedido ainda aguarda, você vê quando a decisão deve sair.")}</p>{f"<p>{note}</p>" if note else ""}</div></div></div>
+<div id="out"></div><p id="heard" role="status" class="heard"></p></section>
 <section class="sheet"><div class="in"><div class="side"><h2 data-rise>{t("Did you get a list from us?", "Recebeu uma lista nossa?")}</h2></div>
-<p class="lede" data-rise>{t("A firm can get the forecasts for its own applications as a file. Open it here: your browser checks every row against the seal and shows the list by risk. The file does not leave your computer.",
-      "Um escritório pode receber as estimativas dos seus próprios pedidos em um arquivo. Abra-o aqui: seu navegador confere cada linha com o registro e mostra a lista por risco. O arquivo não sai do seu computador.")}</p>
+<p class="lede" data-rise>{t("We are offering this to a few trademark firms first. A firm gets only its own applications, after we confirm that the person who asks works there. If you have such a file, open it here: your browser checks every row against the seal and shows the list by risk. The file does not leave your computer.",
+      "Por enquanto, oferecemos isso a poucos escritórios. Cada um recebe só os seus próprios pedidos, depois de confirmarmos que a pessoa trabalha ali. Se você tem esse arquivo, abra-o aqui: seu navegador confere cada linha com o lacre e mostra a lista por risco. O arquivo não sai do seu computador.")}</p>
 <p><label class="file"><input type="file" id="file" accept=".json,application/json"><span class="btn"><span>{t("Open a list", "Abrir uma lista")}</span></span></label></p></div></section>
 <section class="sheet"><div class="in"><div class="side"><h2 data-rise>{t("What this page does not tell you", "O que esta página não mostra")}</h2></div>
 <div class="nots">{"".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in not_here)}</div></div></section>
@@ -221,12 +224,14 @@ def page(M: dict, lang: str) -> str:
 <script>(function(){{var K=[],H0=[];{HASH}
 {open(os.path.join(HERE, "lookup.js"), encoding="utf-8").read()}}})();</script>"""
     foot = t(f"""<p>Built from public data of Brazil’s INPI, with no link to INPI. We never contact trademark owners and never charge them.</p>
-<p>Is something here wrong, or about you? <a href="{REPO}/issues">Open an issue</a>: we correct it, and we remove a name within seven days if you ask.</p>""",
+<p>Is something here wrong, or about you? <a href="{REPO}/issues">Open an issue</a>: we correct it, and we remove a name within seven days if you ask.</p>
+{LINKS}""",
              f"""<p>Feito com dados públicos do INPI e sem vínculo com o INPI. Nunca cobramos nem procuramos titulares de marcas.</p>
-<p>Encontrou um erro, ou algo sobre você? <a href="{REPO}/issues">Avise-nos</a>: nós corrigimos, e retiramos um nome em até sete dias se você pedir.</p>""")
+<p>Encontrou um erro, ou algo sobre você? <a href="{REPO}/issues">Avise-nos</a>: nós corrigimos, e retiramos um nome em até sete dias se você pedir.</p>
+{LINKS_PT}""")
     nav, here = ([*nav_en(True)[:-1], ("Português", "pt/consulta.html")], "lookup.html") if en else (nav_pt("../lookup.html", True, REPO), "consulta.html")
     out = shell("en" if en else "pt-BR", t("Clearance: look up a trademark application", "Clearance: consulte um pedido de marca"),
-                t("What we had sealed about a Brazilian trademark application before INPI decided it, with the proof.", "O que tínhamos registrado sobre um pedido de marca antes da decisão do INPI, com a prova."), nav, body, foot,
+                t("What we had sealed about a Brazilian trademark application before INPI decided it, with the proof.", "O que tínhamos lacrado sobre um pedido de marca antes da decisão do INPI, com a prova."), nav, body, foot,
                 head=f"<style>{CSS}</style>", full=True, here=here)
     return out.replace('<link rel="icon"', '<meta name="robots" content="noindex"><link rel="icon"', 1)
 
@@ -237,7 +242,7 @@ def main():
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--data", required=True)
     ap.add_argument("--reveals", default=None, help="a copy of the public reveals repository, for a miner whose files the bundle does not keep")
-    ap.add_argument("--hotkey", default=None, help="whose forecasts to show (default: the leader's)")
+    ap.add_argument("--hotkey", default=None, help="whose forecasts to show (default: our own model's, in a rehearsal the leader's)")
     ap.add_argument("--network", default="test")
     ap.add_argument("--netuid", type=int, default=None, help="read the seal of the newest table from the chain")
     a = ap.parse_args()

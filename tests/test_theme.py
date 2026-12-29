@@ -16,12 +16,12 @@ from clearance import report, theme, weave
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "page")
 NEEDS = ("replay_numbers.json", "live.json", "miners.json", "static/stills/0-wide.webp", "static/fonts/gabarito.woff2")
 ELSEWHERE = {"check.html": "proof.py", "pitch.html": "pitch.py", "lookup.html": "lookup.py", "pt/consulta.html": "lookup.py"}      # written by other scripts
-CARD, CODE, SLIP = "#FFFFFF", "#DFE2E7", "#D8D5D0"      # --card and --code of the theme, and the forecast's slip on the landing page
+CODE, SLIP = "#DFE2E7", "#D8D5D0"      # --code of the theme, and the forecast's slip on the landing page
 # text, background, and where the two meet
 PAIRS = [(theme.IRON, theme.PAPER, "body text"), (theme.WEAK, theme.PAPER, "quiet text"), (theme.BRAZIL, theme.PAPER, "links"), (theme.IRON, theme.RAW, "replay tag, raw band"),
          (theme.IRON, weave.UNDYED_GROUND, "raw band, on the darker threads"), (theme.PAPER, theme.BRAZIL, "buttons, live tag, dyed cloth"), (theme.PAPER, theme.DEEP, "bar, footer, dyed cloth"),
-         (theme.ROSE, theme.DEEP, "marks on the bar"), (theme.IRON, theme.ROSE, "a button on red, pointed at"), (theme.PAPER, theme.IRON, "text on iron"), (theme.IRON, CARD, "fields"),
-         (theme.WEAK, CARD, "quiet text in fields"), (theme.BRAZIL, CARD, "links in fields"), (theme.IRON, CODE, "commands"), (theme.IRON, SLIP, "the forecast's slip")]
+         (theme.ROSE, theme.DEEP, "marks on the bar"), (theme.IRON, theme.ROSE, "a button on red, pointed at"), (theme.PAPER, theme.IRON, "text on iron"), 
+         (theme.IRON, CODE, "commands"), (theme.IRON, SLIP, "the forecast's slip")]
 TOO_WEAK = [(theme.BRAZIL, theme.RAW), (theme.WEAK, theme.RAW)]      # so neither links nor quiet text may stand on raw cloth
 VOID = {"meta", "link", "img", "br", "source", "input", "hr"}
 
@@ -98,7 +98,7 @@ def test_text_can_be_read():
     assert not bad
     assert all(contrast(a, b) < 4.5 for a, b in TOO_WEAK)      # when this fails, the rule against them can go
     root = dict(re.findall(r"--(\w+):(#\w+)", theme.TOKENS))
-    assert root["card"].upper() == "#FFF" and root["code"].upper() == CODE and not re.search(r"#[0-9a-fA-F]{3,8}\b", report.CSS)
+    assert root["code"].upper() == CODE and not re.search(r"#[0-9a-fA-F]{3,8}\b", report.CSS)
 
 
 def test_every_page_finds_its_files(site):
@@ -147,7 +147,7 @@ def test_the_landing_page_says_what_the_replay_says(site):
     r0, r1, fifth, rate, tenth = N["r0"]["any_of_ten"], N["r1"]["any_of_ten"], N["riskiest_fifth_finds"], N["conflict_rate"], N["blocked_by_tenth"]
     look = [p0(r0), *([p0(S["value"])] if S else []), p0(r1)]
     sourced = {*look, p0(rate), p0(ex["risk"]), p0(fifth), p0(1 - fifth), f"{100 * N['above_half']:.1f}%"}
-    assert set(re.findall(r"\d+(?:\.\d+)?%", text)) == sourced | {"3%", "50%"}      # those two are the crown margin and the word "above"
+    assert set(re.findall(r"\d+(?:\.\d+)?%", text)) == sourced | {"3%", "50%", "70%"}      # the crown margin, the word "above", and the default rows of our week-2920 table
     assert re.findall(r"<i style=\"--v:([\d.]+)", s) == [f"{100 * v:.1f}" for v in (tenth[0], rate, tenth[-1])]
     assert re.findall(r"<b>(\d+)</b><span>", s) == [f"{100 * v:.0f}" for v in (tenth[0], rate, tenth[-1])]
     assert re.findall(r"</i><b>(\d+%)</b>", s) == look
