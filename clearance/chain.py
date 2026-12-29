@@ -178,6 +178,17 @@ class Chain:
     def hotkeys(self) -> dict[str, int]:
         return {hk: uid for uid, hk in enumerate(self.metagraph()["hotkeys"])}
 
+    def validator_weights(self, hotkey: str) -> dict:
+        """What the chain holds of one validator now: its "shares" by miner hotkey, which add up to 1 ({} when it has set
+        none), and how many newer weights it has "pending": committed, and not opened by the chain yet."""
+        hotkeys = self.metagraph()["hotkeys"]
+        rows = self.sub.read("weights", netuid=self.netuid) or {}
+        row = next((r for u, r in rows.items() if hotkeys[int(u):int(u) + 1] == [hotkey]), {})
+        total = sum(row.values())
+        commits = self.sub.read("timelocked_weight_commits", netuid=self.netuid) or {}
+        return {"shares": {hotkeys[int(u)]: w / total for u, w in row.items() if w > 0 and int(u) < len(hotkeys)},
+                "pending": sum(c["hotkey"] == hotkey for epoch in commits.values() for c in epoch)}
+
     def set_weights(self, wallet, uids: list[int], weights_u16: list[int]):
         """wallet: anything the SDK accepts (a Wallet, a "coldkey/hotkey" name, or a keyed dev wallet).
         Signed by the hotkey; plaintext or timelocked commit-reveal is picked from the subnet's settings."""

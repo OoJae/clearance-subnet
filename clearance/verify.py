@@ -23,6 +23,8 @@ replays those files in issue order through a fresh crown state and checks, per i
   score        re-fetching each miner's reveals from its mirror and re-scoring gives the same per-miner
                errors and gate outcomes
   weights      the crown test replayed from the genesis issue gives the same head and the same weights
+  on_chain     (with --netuid) the chain holds these weights for the validator. Only the newest issue can be compared,
+               because the chain keeps no older weights
 It needs nothing from the validator beyond those files: the gazette archive, drand, the chain and the
 miners' mirrors are all public.
 
@@ -34,7 +36,7 @@ showing later what it held back, but when the forecasts that did win a crown are
 
 Three things rest on the validator's word: that a forecast it scored as missing really was missing on the day, that one
 it counted was there in time, and when it looked, because any block after the deadline will do. Where a mirror proves
-more now, its line says so. And the chain is not asked which weights the validator set.
+more now, its line says so.
 
 Exit status 0: nothing contradicts the archive. 1: something does. 2: no result, because your own connection, drand
 or the chain does not answer, because the published files do not belong together, or because the gazette archive that
@@ -272,6 +274,35 @@ def check_seals(r: dict, miners: list[MinerInputs], node: Node, dates: pd.Series
     check(n, "left_out", False if left_out else None if unknown else True, {"seals": left_out} if left_out else why(unknown))
 
 
+def check_on_chain(recs: list[dict], validator: str, node: Node, dates: pd.Series, check: Checks) -> None:
+    """The newest archived weights against those the chain holds for the validator now. New weights are committed first and
+    opened by the chain later, and for that long the last issue's are still there: that is unchecked, not a problem. A day
+    after the deadline with nothing on the way, it is one."""
+    n = int(recs[-1]["issue"])
+    (mg, e1), (held, e2) = node.ask("metagraph"), node.ask("validator_weights", validator)
+    if e1 or e2:
+        return check(n, "on_chain", None, {"validator": validator, "error": e1 or e2})
+
+    def expected(r: dict) -> dict[str, float]:
+        """What the validator sends for an issue: a uid that has changed hands since is a stranger's, and its share is burned."""
+        now, was, total, out = mg["hotkeys"], {int(u): hk for hk, u in r["uid_of"].items()}, sum(r["weights"]) or 1, Counter()
+        for u, w in zip(r["uids"], r["weights"]):
+            u = u if now[u:u + 1] == [was.get(u)] else int(r["burn_uid"])
+            out[now[u] if u < len(now) else "nobody"] += w / total
+        return {hk: w for hk, w in out.items() if w}
+
+    def same(a: dict, b: dict) -> bool:
+        return all(abs(a.get(k, 0) - b.get(k, 0)) < 1e-4 for k in a.keys() | b.keys())         # the chain rounds to 1/65535
+    want, has, about = expected(recs[-1]), held["shares"], {"validator": validator}
+    if same(want, has):
+        return check(n, "on_chain", True, about)
+    older = next((int(r["issue"]) for r in reversed(recs[:-1]) if has and same(expected(r), has)), None)
+    note = f"the chain still holds the weights of issue {older}" if older else "the chain holds other weights" if has else "the chain holds no weights of this validator"
+    waits = held["pending"] or time.time() < archive.deadline_ts(dates[n]) + DAY
+    note += ". Newer ones are committed, and the chain has not opened them yet" if held["pending"] else ""
+    check(n, "on_chain", None if waits and (older or not has) else False, {**about, "recomputed": want, "on_chain": has, "note": note})
+
+
 class Mirrors:
     """Reads the miners' files again, in a limited time that no miner can use up alone."""
 
@@ -406,6 +437,9 @@ def replay(a: argparse.Namespace, tmp: str, check: Checks) -> int:
         check(n, "head", state.head == r["head"] or wrong, {"recomputed": state.head, "archived": r["head"]})
         check(n, "weights", (uids, wts) == (r["uids"], r["weights"]) or wrong,
               {"recomputed": [uids, wts], "archived": [r["uids"], r["weights"]]})
+    if node is not None and not rehearsal_shift(recs[-1]):
+        node.until = start + total
+        check_on_chain(recs, a.validator or min(owners, default=""), node, dates, check)
     return len(recs)
 
 
@@ -416,6 +450,7 @@ def main():
     ap.add_argument("--archive", default=None, help="the validator's archive dir of issue<N>.json files")
     ap.add_argument("--network", default="test")
     ap.add_argument("--netuid", type=int, default=None, help="also check registrations and commitments against the chain")
+    ap.add_argument("--validator", default=None, help="whose weights on chain to compare: a hotkey (default: the subnet owner's in the archive)")
     ap.add_argument("--minutes", type=float, default=30.0, help="the longest wait for the chain and the miners' mirrors")
     a = ap.parse_args()
     if bool(a.url) == bool(a.data and a.archive):

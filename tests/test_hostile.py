@@ -260,6 +260,7 @@ class Node:
         self.hotkeys, self.seals, self.times, self.down, self.keeps, self.now = list(hotkeys), {}, {}, set(), 0, None
         self.members = {}                     # block -> the hotkeys registered then
         self.past = []                        # (hotkey, channel, since which block, its seal or None)
+        self.weights = {}                     # validator uid -> {miner uid: weight}
 
     def at(self, block):
         view = copy.copy(self)
@@ -278,6 +279,8 @@ class Node:
                     "owner_hotkey": "owner", "owner_coldkey": "cold owner"}
         if what == "timestamp":
             return {"block": self.now, "unix": self.times.get(self.now) or max(t for b, t in self.times.items() if b < self.now)}
+        if what in ("weights", "timelocked_weight_commits"):
+            return self.weights if what == "weights" else {}
         k = (kw["hotkey_ss58"], kw["channel"])
         got = self.seals.get(k) if self.now is None else next((s for *who, since, s in reversed(self.past) if tuple(who) == k and since <= self.now), None)
         return got and SimpleNamespace(data=got[0], block=got[1])
@@ -337,7 +340,8 @@ class World:
         monkeypatch.setattr(verify, "internet_ok", lambda: True)
         monkeypatch.setattr(run.time, "sleep", lambda s: None)
         monkeypatch.setattr(Chain, "sub", property(lambda _: self.node))
-        monkeypatch.setattr(Chain, "set_weights", lambda _, wallet, uids, wts: self.weights.append(dict(zip(uids, wts))) or {"dry_run": True})
+        monkeypatch.setattr(Chain, "set_weights", lambda _, wallet, uids, wts: self.weights.append(dict(zip(uids, wts)))
+                            or self.node.weights.update({0: self.weights[-1]}) or {"dry_run": True})
 
     def leaf(self, skill):
         """A forecast that is right about a conflict with probability `skill`."""
@@ -889,6 +893,10 @@ def test_verify_shows_the_settings(world, capsys):
     assert len(v.poll()) == 2
     url, path = world.publish(), os.path.join(world.D, "validator", "archive", f"issue{N + 1}.json")
     assert world.verify(capsys, "--network", "test") == (0, {}, {"issues": 2, "problems": 0})
+    assert next(x["ok"] for x in world.lines if x["check"] == "on_chain") is True
+    honest, world.node.weights = world.node.weights, {0: {0: 1, 1: 1}}                                # the validator told the chain something else
+    assert world.verify(capsys, "--network", "test")[:2] == (1, {"on_chain": False})
+    world.node.weights = honest
     line = next(x for x in world.lines if x["check"] == "settings")["detail"]
     assert line == {"genesis_week": G, "deadline_shift_days": 0.0, "owner_hotkeys": ["owner"], "burn_uid": 0}
     honest = world.archived(N + 1)
@@ -1089,3 +1097,35 @@ def test_the_page_never_shows_a_file_that_was_not_scored(world, tmp_path):
     en, pt = report.page("en", [alone], "", None), report.page("pt", [alone], "", None)
     assert "no longer available as it was scored" in en and "do líder não está mais" in pt and report.T["en"]["cal"] not in en
     assert report.T["en"]["cal"] in report.page("en", [whole], "", None) and "no longer available" not in report.page("en", [whole], "", None)
+
+
+# ---------------------------------------------------------------- the weights on chain
+def test_the_weights_on_chain_are_compared_with_the_newest_issue(monkeypatch, capsys):
+    rec = lambda n, best: {"issue": n, "uid_of": {"owner": 0, "a": 1, "b": 2}, "uids": [0, best], "weights": [6554, 58981], "burn_uid": 0}      # noqa: E731
+    recs, dates = [rec(110, 1), rec(111, 2)], pd.Series({110: "2024-01-11", 111: "2024-01-18"})
+    a, b, day = {0: 6554, 1: 58981}, {0: .1000076, 2: .8999924}, archive.deadline_ts("2024-01-18") + 86400
+    chain = {"metagraph": {"block": 9, "hotkeys": ["owner", "a", "b"], "coldkeys": [], "owner_hotkey": "owner", "owner_coldkey": "c"}}
+    monkeypatch.setattr(Chain, "sub", property(lambda _: SimpleNamespace(read=lambda what, **kw: chain[what])))
+
+    def told(weights, commits=(), now=day + 1):
+        chain.update(weights=weights, timelocked_weight_commits={7: [{"hotkey": hk} for hk in commits]})
+        monkeypatch.setattr(verify.time, "time", lambda: now)
+        verify.check_on_chain(recs, "owner", verify.Node(Chain("test", 1)), dates, verify.Checks())
+        line = json.loads(capsys.readouterr().out)
+        return line["ok"], line.get("detail", {}).get("note", "")
+    assert told({0: b}) == told({0: {"0": 6554, "2": 58981}}) == (True, "")
+    assert told({0: a}, commits=["owner"])[0] is None and "issue 110" in told({0: a}, commits=["owner"])[1]          # the new ones are on their way
+    assert told({0: a}, commits=["b"])[0] is False                                                                    # somebody else's are, not ours
+    assert told({0: a}, now=day - 1)[0] is None and told({0: a})[0] is False
+    assert told({}, commits=["owner"])[0] is None and told({}, now=day - 1)[0] is None and told({1: b})[0] is False    # none of ours
+    assert told({0: {0: 1, 1: 1}}, commits=["owner"])[0] is False                                                     # weights of no issue at all
+    chain["metagraph"]["hotkeys"] = ["owner", "a", "stranger"]
+    assert told({0: {0: 1.0}})[0] is True and told({0: b})[0] is False                                                # its share is burned
+
+
+def test_a_chain_that_does_not_show_weights_is_no_problem(world, capsys):
+    node = verify.Node(Chain("test", 1))
+    world.node.hotkeys = ["owner"]
+    world.node.down = {"weights"}
+    verify.check_on_chain([{"issue": N, "uid_of": {"owner": 0}, "uids": [0], "weights": [65535], "burn_uid": 0}], "owner", node, world.dates, verify.Checks())
+    assert json.loads(capsys.readouterr().out)["ok"] is None
