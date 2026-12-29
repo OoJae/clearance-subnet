@@ -207,16 +207,16 @@ def en(N: dict, L: dict, S: dict | None, F: list[dict]) -> str:
 ["Swift Bot Labs", "Knowing two goods classes in advance could win", "The challenger’s two best classes are left out together (26 December)"]])}
 <p>From the first live score on, the scoring rules stay as they are. If one ever has to change, we will announce the gazette issue it starts from first.</p></section>
 
-<section id="check"><h2>Check it yourself</h2><p><a href="check.html"><strong>Try to change a sealed forecast</strong></a> in your browser: one digit is enough to break the proof.</p><p>For everything at once, on a Mac or Linux computer with git and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, this downloads the public files, recomputes every score, the crown and the weights, and compares them with what the validator published.</p>
+<section id="check"><h2>Check it yourself</h2><p><a href="lookup.html"><strong>Look up an application</strong></a> by its number: what we had sealed, next to what INPI decided. If it is still waiting, you see when a decision is likely.</p><p><a href="check.html"><strong>Try to change a sealed forecast</strong></a> in your browser: one digit is enough to break the proof.</p><p>For everything at once, on a Mac or Linux computer with git and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, this downloads the public files, recomputes every score, the crown and the weights, and compares them with what the validator published.</p>
 <pre>git clone {REPO} &amp;&amp; cd clearance-subnet
 uv run --isolated --no-project --python 3.12 --with numpy --with pandas --with pyarrow \\
     python -m clearance.verify --url {RAW}/{"verify" if F and not F[-1]["rehearsal"] else "rehearsal-2919"}</pre>
 <p>{"The last line must say <code>&quot;problems&quot;: 0</code>." if F and not F[-1]["rehearsal"] else "Until the first live issue is scored, this checks our last rehearsal, on a private chain. The last line must say <code>&quot;problems&quot;: 0</code>."}</p>
 <p>Want to mine? The <a href="{REPO}/blob/main/docs/MINER.md">miner guide</a> goes from a 112 MB download to a tested forecaster in about half an hour, on a normal laptop.</p></section>"""
-    foot = """<p>Built from public data of Brazil’s INPI, with no link to INPI. The forecasts are statistics, not legal advice. This site lists no applicants and no waiting cases. We never contact trademark owners and never charge them.</p>
+    foot = """<p>Built from public data of Brazil’s INPI, with no link to INPI. The forecasts are statistics, not legal advice. This site names no applicant and shows no risk for an application that is still waiting. We never contact trademark owners and never charge them.</p>
 <p>Is something here wrong, or about you? <a href=""" + f'"{REPO}/issues">Open an issue</a> and we will correct it or take it down.</p>'
     return shell("en", "Clearance: sealed forecasts of trademark refusals", "A Bittensor subnet that forecasts Brazilian trademark refusals before the decision and is graded by the official gazette.",
-                 [("Accuracy", "#accuracy"), ("Doubts", "#doubts"), ("Live", "#live"), ("Try the proof", "check.html"), ("Pitch", "pitch.html"), ("For judges", f"{REPO}/blob/main/docs/JUDGES.md"), ("Code", REPO), ("Português", "pt/")], body, foot)
+                 [("Accuracy", "#accuracy"), ("Doubts", "#doubts"), ("Live", "#live"), ("Look up", "lookup.html"), ("Try the proof", "check.html"), ("Pitch", "pitch.html"), ("For judges", f"{REPO}/blob/main/docs/JUDGES.md"), ("Code", REPO), ("Português", "pt/")], body, foot)
 
 
 def pt(N: dict, L: dict, S: dict | None, F: list[dict]) -> str:
@@ -243,6 +243,7 @@ def pt(N: dict, L: dict, S: dict | None, F: list[dict]) -> str:
 <p>Em {pc(N["r1"]["first"])} dos casos, a marca citada estava em primeiro lugar. O modelo público, no <a href="{REPO}">repositório</a>, é um ponto de partida para quem quiser participar.</p></section>
 
 <section><h2>Dez decisões sorteadas</h2><p>Um número aleatório público escolheu estes pedidos na RPI {N["examples"]["issue"]}. Nós não escolhemos os exemplos. Os três indeferidos tinham a marca citada na lista, mas isso foi sorte: a média é de {pc(N["r1"]["any_of_ten"])}.</p>
+<p><a href="consulta.html"><strong>Consulte outro pedido pelo número</strong></a>. Se ele ainda aguarda, você vê quando a decisão deve sair.</p>
 {examples(N, "pt")}</section>
 {f'<section><h2>Resultados semana a semana</h2>{live_block(F, L, "pt", "../results/index.html")}</section>' if F else ""}
 <section><h2>Para que serve, e para que não serve</h2><div class="doubts">
@@ -253,10 +254,10 @@ def pt(N: dict, L: dict, S: dict | None, F: list[dict]) -> str:
 
 <section><h2>Como garantimos que a estimativa veio antes</h2><p>A cada semana, publicamos um código que identifica o arquivo com todas as estimativas. Se uma única linha mudasse depois, o código mudaria também. Quando a RPI publica as decisões, abrimos as linhas dos pedidos decididos, e qualquer pessoa pode conferir. As outras linhas continuam fechadas.</p>
 <p>O programa e os resultados são públicos. <a href="../">Detalhes técnicos, em inglês</a></p></section>"""
-    foot = f"""<p>Projeto de código aberto, feito com dados públicos do INPI e sem vínculo com o INPI. Não mostramos nomes de titulares nem pedidos ainda em andamento. Nunca cobramos nem procuramos titulares de marcas.</p>
+    foot = f"""<p>Projeto de código aberto, feito com dados públicos do INPI e sem vínculo com o INPI. Não mostramos nomes de titulares nem o risco de pedidos ainda em andamento. Nunca cobramos nem procuramos titulares de marcas.</p>
 <p>Encontrou um erro, ou algo sobre você? <a href="{REPO}/issues">Avise-nos</a>, e nós corrigimos ou retiramos.</p>"""
     return shell("pt-BR", "Clearance: estimativa de risco para pedidos de marca", "Estimativas de risco de indeferimento por marca anterior, registradas antes da decisão e conferidas na RPI.",
-                 [("English", "../"), ("Código", REPO)], body, foot)
+                 [("Consultar um pedido", "consulta.html"), ("English", "../"), ("Código", REPO)], body, foot)
 
 
 def main():

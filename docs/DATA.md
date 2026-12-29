@@ -18,10 +18,11 @@ Until this is clear, the site, the reports and the data packs are free. Before t
 | We publish | We leave out |
 |---|---|
 | Forecasts for applications that were already decided, with proofs | Forecasts for applications that are still waiting |
-| Mark names, classes, dates and citations in the miners' starter pack, all from the gazette | Applicants, agents and addresses |
+| Mark names, classes, dates and citations, all from INPI: in the miners' starter pack, and on the [lookup page](https://oojae.github.io/clearance-subnet/lookup.html) for applications that were decided | Applicants, agents and addresses |
+| For a waiting application that you look up by its number: when it was published, whether it was opposed or got a question from INPI, how long such applications usually wait, and its row number in our sealed table | Its risk, and the marks that could block it |
 | Average accuracy by risk group | A public ranking of waiting applications by risk |
 
-A list of waiting applications at risk would help fraudsters, who already target applicants in Brazil. So we do not publish one. A firm can get a report about its own applications, after we confirm that the person who asks works there.
+A list of waiting applications at risk would help fraudsters, who already target applicants in Brazil. So we do not publish one. A firm can get a report about its own applications, after we confirm that the person who asks works there. The lookup page never learns which number you type, and a list that a firm opens there stays on its own computer.
 
 ## If something here is about you
 
