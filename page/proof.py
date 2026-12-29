@@ -23,10 +23,8 @@ from build import RAW, REPO, shell  # noqa: E402
 from clearance.protocol.leaf import Leaf  # noqa: E402
 from clearance.protocol.merkle import verify_leaf  # noqa: E402
 
-JS = r"""
-(function(){
-var K=[],H0=[],D=JSON.parse(document.getElementById('data').textContent),$=function(i){return document.getElementById(i)};
-(function(){var n=2,c=0;function f(x){return(x-Math.floor(x))*4294967296|0}while(c<64){var p=true;for(var i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){if(c<8)H0[c]=f(Math.pow(n,1/2));K[c++]=f(Math.pow(n,1/3))}n++}})();
+# SHA-256 and the RFC 9162 proof check in plain JavaScript, shared with lookup.py. The page around it declares K and H0.
+HASH = r"""(function(){var n=2,c=0;function f(x){return(x-Math.floor(x))*4294967296|0}while(c<64){var p=true;for(var i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){if(c<8)H0[c]=f(Math.pow(n,1/2));K[c++]=f(Math.pow(n,1/3))}n++}})();
 function sha(b){var l=b.length,m=b.slice();m.push(128);while(m.length%64!==56)m.push(0);var L=l*8;for(var i=7;i>=0;i--)m.push(Math.floor(L/Math.pow(256,i))&255);var h=H0.slice(),w=new Array(64);
 for(var o=0;o<m.length;o+=64){for(var t=0;t<64;t++){if(t<16)w[t]=(m[o+4*t]<<24)|(m[o+4*t+1]<<16)|(m[o+4*t+2]<<8)|m[o+4*t+3];else{var a=w[t-15],c=w[t-2];w[t]=(w[t-16]+((a>>>7|a<<25)^(a>>>18|a<<14)^(a>>>3))+w[t-7]+((c>>>17|c<<15)^(c>>>19|c<<13)^(c>>>10)))|0}}
 var s=h.slice();for(t=0;t<64;t++){var e=s[4],x=s[0],T=(s[7]+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&s[5])^(~e&s[6]))+K[t]+w[t])|0,U=(((x>>>2|x<<30)^(x>>>13|x<<19)^(x>>>22|x<<10))+((x&s[1])^(x&s[2])^(s[1]&s[2])))|0;s=[(T+U)|0,s[0],s[1],s[2],(s[3]+T)|0,s[4],s[5],s[6]]}
@@ -35,7 +33,11 @@ function hex(b){return b.map(function(x){return(x<16?'0':'')+x.toString(16)}).jo
 function txt(s){return s.split('').map(function(c){return c.charCodeAt(0)})}function u32(n){return[n>>>24&255,n>>>16&255,n>>>8&255,n&255]}
 function leaf(p,prob,marks){return txt('CL1').concat(u32(p),[prob>>8&255,prob&255,marks.length],[].concat.apply([],marks.map(u32)))}
 function climb(h,i,size,path){var f=i,s=size-1;for(var k=0;k<path.length;k++){var q=un(path[k]);if(s===0)return null;if((f&1)||f===s){h=sha([1].concat(q,h));if(!(f&1))while(!(f&1)&&f!==0){f>>=1;s>>=1}}else h=sha([1].concat(h,q));f>>=1;s>>=1}return s===0?h:null}
-function seal(p,prob,marks,r){var h=climb(sha([0].concat(leaf(p,prob,marks))),r.i,D.size,r.path);return h&&hex(sha(txt('clearance/bind/v1').concat(h,txt(D.hotkey))))}
+"""
+JS = r"""
+(function(){
+var K=[],H0=[],D=JSON.parse(document.getElementById('data').textContent),$=function(i){return document.getElementById(i)};
+""" + HASH + r"""function seal(p,prob,marks,r){var h=climb(sha([0].concat(leaf(p,prob,marks))),r.i,D.size,r.path);return h&&hex(sha(txt('clearance/bind/v1').concat(h,txt(D.hotkey))))}
 window.clearanceSeal=seal;var cur=0;
 function read(){var v=$('risk').value.trim().replace(',','.'),prob=Math.round(parseFloat(v)*10),bad=!/^\d+(\.\d)?$/.test(v)||prob>1000,m=[];document.querySelectorAll('#marks input').forEach(function(x){var s=x.value.trim();if(!/^\d{1,9}$/.test(s)||+s===0)bad=true;else m.push(+s)});
 if(new Set(m).size!==m.length)bad=true;return{prob:prob,marks:m,bad:bad}}
