@@ -26,7 +26,7 @@ We run no miner on 756 from any other wallet. The chain cannot check that, so it
 ## What the owner can do
 
 - **Still earn.** The owner's wallet receives the owner's cut (18%) and the validator's share. While no miner leads, the chain also gives the miners' share to the validator. On testnet this has no money value.
-- **Set wrong weights.** The only validator is ours, so nobody would outvote it. The check above would show it: it recomputes what the weights should be. It does not yet read which weights the validator set on chain, so compare those yourself.
+- **Set wrong weights.** The only validator is ours, so nobody would outvote it. The check above would show it: with `--network test --netuid 756` it recomputes the newest weights and compares them with those that the validator has on chain.
 - **Change the rules.** The code and the chain settings are ours. Our rule: no change to scoring, crown or pay after the first live score on 2 January 2027 without announcing the gazette issue it starts from first.
 - **Stop the subnet.** It runs on one computer. If that stops, no new week is scored, but everything already published stays checkable.
 - **Lose a race it should lose.** Our model has no protection. An outside miner with at least 3% less error takes the crown and all the weight.
@@ -35,6 +35,5 @@ We run no miner on 756 from any other wallet. The chain cannot check that, so it
 
 1. At least one validator that we do not control.
 2. Our reference model is open source and unpaid.
-3. The weekly check also compares the recomputed weights with those on chain.
-4. A second person who can run the owner's programs.
-5. An outside review of the scoring rules. Two outsiders have already found three holes in them, and we fixed all three before the first live score: see [design decisions](../README.md#design-decisions).
+3. A second person who can run the owner's programs.
+4. An outside review of the scoring rules. Two outsiders have already found three holes in them, and we fixed all three before the first live score: see [design decisions](../README.md#design-decisions).

@@ -111,6 +111,7 @@ The replay needs the parsed gazette tables and the audit predictions (see [docs/
 | [`clearance/miner/publish.py`](clearance/miner/publish.py) | Commit and push reveals to a git mirror ([clearance-reveals](https://github.com/OoJae/clearance-reveals)) |
 | [`clearance/validator/`](clearance/validator/) | Gates and scoring, the crown state machine, and the weekly live cycle (`run.py`) |
 | [`clearance/verify.py`](clearance/verify.py) | Recompute every archived score, crown and weight from the gazette, drand, the mirrors and the chain |
+| [`clearance/deliver.py`](clearance/deliver.py) | A firm's own rows from a sealed table, each with its proof, and the check of such a file |
 | [`clearance/chain.py`](clearance/chain.py) | bittensor 11.3 adapter: channel commitments (16 rotating channels), weights, drand; dry-run by default |
 | [`clearance/bundle.py`](clearance/bundle.py) | A small archive without names, enough to check a validator on any machine: 1.5 MB, plus the leaders' proven forecasts |
 | [`clearance/starter.py`](clearance/starter.py), [`examples/`](examples/) | Starter pack and an example forecaster for new miners ([guide](docs/MINER.md)) |

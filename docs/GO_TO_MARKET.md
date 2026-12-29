@@ -58,7 +58,7 @@ We plan to publish how many we wrote to, how many answered and how many said no.
 
 ## From the winning miner to the customer
 
-A firm's list comes from a table that was sealed that week and can be drawn for grading. So the customer can check later that the forecast they received is the one in the sealed table. On testnet we can show this only for our own miner. On mainnet, handing over the lists for paying firms becomes a duty of the leader: no delivery, no crown. That rule is a plan, and it is not built yet.
+A firm's list comes from a table that was sealed that week and can be drawn for grading. So the customer can check that the forecast they received is the one in the sealed table: each row comes with its proof, and [`clearance.deliver`](../clearance/deliver.py) makes the file and checks it against the chain. Any miner can use it for its own table. On testnet we do this only for our own miner. On mainnet, handing over the lists for paying firms becomes a duty of the leader: no delivery, no crown. That rule is a plan, and it is not built yet.
 
 ## Why a subnet and not a company
 

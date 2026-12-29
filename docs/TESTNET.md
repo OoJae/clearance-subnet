@@ -202,13 +202,16 @@ your own connection, drand or the chain does not answer, or a new issue is being
   does not fit in is `null`.
 
 Add `--network test --netuid 756` (and bittensor) to check against the chain who was registered, every commitment
-with its time, and that no seal was left out. This is not for the rehearsal, which ran on a private chain.
+with its time, that no seal was left out, and that the validator has set the weights that the newest issue calls for.
+New weights are committed first, and the chain opens them within two and a half hours: until then that line,
+`on_chain`, says `null`. This is not for the rehearsal, which ran on a private chain. GitHub runs this check every
+Sunday, on its own computers ([the runs](https://github.com/OoJae/clearance-subnet/actions)).
 
 **What this does not prove.** The validator may say that a forecast was missing when it was there on the day, or
 count one that came late. If a miner's address proves more now than was scored, its line says so. The validator also
-says itself at which block it looked at the chain, and any block after the deadline will do. The command compares the
-weights with the ones in the validator's own files, not with the chain. With `--url`, everything from the gazette
-comes from the publisher too: the decisions, the list of waiting applications, and the dates on which the deadlines
+says itself at which block it looked at the chain, and any block after the deadline will do. Only the newest weights
+can be compared with the chain, which keeps no older ones. With `--url`, everything from the gazette comes from the
+publisher too: the decisions, the list of waiting applications, and the dates on which the deadlines
 rest. Each `drand_round` line shows the date as `gazette_date`: compare it with INPI's. With your own gazette archive
 (section 4) and a clone of the reveals repository beside this one, nothing of this comes from the publisher:
 

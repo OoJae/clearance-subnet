@@ -1,4 +1,5 @@
 # The same answers on every platform: the tests, and the one-command check of a published validator archive.
+# Every Sunday, also the live weeks: scored again from public files and compared with the testnet, on GitHub's computers.
 # macOS runs only when the workflow is started by hand: its hosted runners often never start, and one missing runner
 # marks the whole push as failed.
 name: checks
@@ -6,6 +7,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 0"
 permissions:
   contents: read
 jobs:
@@ -24,7 +27,30 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install numpy pandas pyarrow
       - run: python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/rehearsal-2919
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      URL: https://raw.githubusercontent.com/OoJae/clearance-reveals/main/verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: published
+        run: |
+          code=$(curl -s --retry 3 -o /dev/null -w '%{http_code}' "$URL/bundle.json")
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 404 ]; then echo "::notice::No live week is published yet"; elif [ "$code" != 200 ]; then exit 1; fi
+      - if: steps.published.outputs.code == '200'
+        run: python -m pip install -e .
+      - if: steps.published.outputs.code == '200'
+        run: |      # exit status 2 means no result, for example because the chain did not answer: that is worth a second try
+          check() { python -m clearance.verify --url "$URL" --network test --netuid 756; }
+          check || { [ $? = 2 ] && sleep 600 && check; }
   tests:
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
