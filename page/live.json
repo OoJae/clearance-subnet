@@ -1,7 +1,7 @@
 {
  "netuid": 756,
- "read_at_block": 8752859,
- "read_at": "2026-12-27 13:35",
+ "read_at_block": 8768703,
+ "read_at": "2026-12-29 18:25",
  "seals": [
   {
    "week": 2920,
@@ -14,6 +14,16 @@
    "rows": 648717
   },
   {
+   "week": 2921,
+   "uid": 0,
+   "hotkey": "5DnnzjstBnfBDfKXS1sgohsyqWyRM5KqHbCVY7cKx25FGEsc",
+   "kind": "owner",
+   "block": 8768134,
+   "time": "2026-12-29 16:31",
+   "root": "3a4dc71675efdb059d3ac8858b4ec346d261b32d857958f9fee865e3da74a5d2",
+   "rows": 650076
+  },
+  {
    "week": 2920,
    "uid": 1,
    "hotkey": "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r",
@@ -22,6 +32,16 @@
    "time": "2026-12-22 14:38",
    "root": "26e1435480f13ad324b0e5399929d73b1e4cbff5c6830c02bab0cc904d7f91c3",
    "rows": 648717
+  },
+  {
+   "week": 2921,
+   "uid": 1,
+   "hotkey": "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r",
+   "kind": "r1",
+   "block": 8768128,
+   "time": "2026-12-29 16:30",
+   "root": "792a923742f649265dbf52a0c8af65a1f854ff6cff3592a985b5dcb1aecb89df",
+   "rows": 650076
   },
   {
    "week": 2920,
@@ -34,6 +54,26 @@
    "rows": 648717
   },
   {
+   "week": 2921,
+   "uid": 2,
+   "hotkey": "5DXeLvQib7aNXAmAxb29WTdwGG2ThJzgB31cTrecXy4SSR5f",
+   "kind": "copy",
+   "block": 8768209,
+   "time": "2026-12-29 16:46",
+   "root": "792a923742f649265dbf52a0c8af65a1f854ff6cff3592a985b5dcb1aecb89df",
+   "rows": 650076
+  },
+  {
+   "week": 2920,
+   "uid": 3,
+   "hotkey": "5FHwBWFXVxD3YnjRy6qUkjsYXEW9oHRGHUitZnR8Z5UKREHg",
+   "kind": "late",
+   "block": 8768204,
+   "time": "2026-12-29 16:45",
+   "root": "e2113dee74d8055bc4779b880bb7608d1df7269af7b4d89f37040133b53350ce",
+   "rows": 648717
+  },
+  {
    "week": 2920,
    "uid": 4,
    "hotkey": "5G6rNbMzF9p182EgfCytuu47AmVZWcX26PGj2TPPZeJgL4bD",
@@ -42,6 +82,16 @@
    "time": "2026-12-23 22:29",
    "root": "dd695eeb758e09ba7ec0c4fd3b23c8fa527e092ec74b48d8fbb8f244da0192c9",
    "rows": 648717
+  },
+  {
+   "week": 2921,
+   "uid": 4,
+   "hotkey": "5G6rNbMzF9p182EgfCytuu47AmVZWcX26PGj2TPPZeJgL4bD",
+   "kind": "none",
+   "block": 8768128,
+   "time": "2026-12-29 16:30",
+   "root": "ff0438ef0df8887260e366aa6cd200a7122b9d44afbd0b721df3e5ff27dc9a95",
+   "rows": 650076
   },
   {
    "week": 2920,
