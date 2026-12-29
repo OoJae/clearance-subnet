@@ -76,6 +76,13 @@ td{border-bottom:1px solid var(--line);padding:12px 18px 12px 0;vertical-align:t
 .bars b{font:640 1.3rem/1 var(--display)}@media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr) 3.4rem}.bars span{grid-column:1/-1;margin-bottom:-9px}}
 pre{background:var(--code);padding:18px 20px;overflow-x:auto;font:.86rem/1.6 var(--data);margin:16px 0}code{font-family:var(--data);font-size:.88em}
 .swatch{display:block;width:100%;height:auto}
+.top{position:relative;isolation:isolate;margin-top:calc(var(--rail)*-1);display:grid;align-content:end;min-height:clamp(400px,62svh,680px);padding:calc(var(--rail) + 54px) 0 clamp(34px,5vw,72px);color:var(--paper);background:var(--deep) var(--band) center/cover no-repeat}
+.top.raw{color:var(--iron);background-color:var(--raw)}.top>.in{width:100%}.top h1{margin-bottom:.34em;max-width:13em}.top .lede{max-width:36em;margin:0}.top .acts{margin-top:1.7rem}
+html.js .top .ln>span{animation:unroll 1.05s var(--out) both;animation-delay:calc(.12s + var(--l,0)*.09s)}html.js .top .lede,html.js .top .acts,html.js .top form{animation:up .9s var(--out) both;animation-delay:.34s}@keyframes unroll{from{transform:translateY(108%)}}
+.ln{display:block;overflow:hidden;padding-bottom:.11em;margin-bottom:-.11em}.ln>span{display:block}
+.sheet{padding:clamp(64px,9vw,150px) 0 0}.sheet .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.sheet .in>*{grid-column:6/13}.sheet .in>.side{grid-column:1/6;grid-row:1/9;padding-right:8%}.sheet .side h2{margin-bottom:.4em}
+.sheet .wideart{grid-column:1/-1;margin-top:clamp(34px,4vw,64px)}@media(max-width:860px){.sheet .in>*,.sheet .in>.side{grid-column:1/-1;grid-row:auto;padding-right:0}.sheet .side{margin-bottom:20px}}
+.weeks{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px}.weeks b{display:block;font:640 1.06rem/1.15 var(--display);margin:10px 0 3px}.weeks small{display:block;font:500 .78rem/1.45 var(--data);color:var(--soft)}
 .foot{background:var(--deep);color:var(--paper);padding:clamp(44px,6vw,90px) 0 40px;margin-top:clamp(60px,9vw,140px)}.foot a{color:inherit}.foot p{max-width:70ch}.foot .sym{width:clamp(54px,7vw,104px);height:auto;margin-bottom:26px}
 @view-transition{navigation:auto}
 ::view-transition-group(rail){animation:none;z-index:2}::view-transition-old(rail){display:none}::view-transition-new(rail){animation:none}
@@ -98,7 +105,19 @@ var h=document.querySelector('.still');if(h){var c=document.documentElement.clas
 
 
 def css(static: str) -> str:
-    return fonts(static) + TOKENS + f':root{{--cloth:url("{static}cloth.svg")}}' + BASE
+    band = lambda size: f':root{{--band:url("{static}stills/red-{size}.webp")}}.raw{{--band:url("{static}stills/raw-{size}.webp")}}'      # noqa: E731
+    return fonts(static) + TOKENS + f':root{{--cloth:url("{static}cloth.svg")}}' + BASE + band("wide") + "@media(max-aspect-ratio:4/5){" + band("tall") + "}"
+
+
+def lines(*parts: str) -> str:
+    """A headline that rises line by line. Every part is one line on a wide screen."""
+    return " ".join(f'<span class="ln"><span style="--l:{i}">{p}</span></span>' for i, p in enumerate(parts))
+
+
+def top(title: tuple[str, ...], lede: str = "", more: str = "", raw: bool = False) -> str:
+    """How every page but the first opens: one band of the cloth, dyed for sealed tables, raw for the replay."""
+    said = f'<p class="lede">{lede}</p>' if lede else ""
+    return f'<section class="top {"raw" if raw else "onred"}"><div class="in"><h1>{lines(*title)}</h1>{said}{more}</div></section>'
 
 
 def button(href: str, label: str) -> str:

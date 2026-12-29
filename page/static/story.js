@@ -77,7 +77,7 @@ export function start(story, roots, { capture = false } = {}) {
   };
   const wake = () => { if (!frame && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(paint); } };
   const stop = () => { cancelAnimationFrame(frame); seen = false; root.classList.remove('live'); };
-  if (capture) { measure(); cancelAnimationFrame(frame); seen = false; return { cloth, still(i, W, H) { cloth.size(W, H, 1); const { state, text } = pose(i, W / H); state.sway = 1; cloth.draw(state, 0, text); return canvas.toDataURL('image/png'); } }; }
+  if (capture) { measure(); cancelAnimationFrame(frame); seen = false; return { cloth, still(i, W, H) { cloth.size(W, H, 1); const { state, text } = typeof i === 'number' ? pose(i, W / H) : { state: { ...i }, text: i.text || NONE }; state.sway = 1; cloth.draw(state, 0, text); return canvas.toDataURL('image/png'); } }; }
   new ResizeObserver(() => { const b = canvas.parentNode; if (Math.round(b.clientWidth) !== w || Math.abs(b.clientHeight - h) > 1 || chapters[0].offsetHeight !== step) measure(); }).observe(canvas.parentNode);
   new IntersectionObserver(l => { seen = l[0].isIntersecting && root.classList.contains('live'); wake(); }, { rootMargin: '80px' }).observe(story);
   addEventListener('scroll', wake, { passive: true }); addEventListener('held', wake); addEventListener('pageshow', measure); document.addEventListener('visibilitychange', wake);

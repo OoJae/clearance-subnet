@@ -11,6 +11,7 @@ import html
 import json
 
 from clearance import theme
+from clearance.theme import lines
 from clearance.weave import swatch, threads
 
 e = html.escape
@@ -22,7 +23,6 @@ CSS = """
 .ch>picture{position:absolute;inset:0;z-index:-1}.ch>picture img{width:100%;height:100%;object-fit:cover;display:block}
 .words{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:end;padding:calc(var(--rail) + 28px) var(--m) clamp(26px,5.5svh,64px);width:100%;max-width:1600px;margin:0 auto}
 .words>*{grid-column:1/8}.words .lede{max-width:33em}.words h2{margin-bottom:.45em}.ink{color:var(--iron)}
-.ln{display:block;overflow:hidden;padding-bottom:.11em;margin-bottom:-.11em}.ln>span{display:block}
 .first h1{margin-bottom:.42em}.first .slip{grid-column:auto;position:absolute;left:60.4%;right:var(--m);bottom:clamp(26px,5.5svh,64px)}
 .slip{background:var(--paper);color:var(--iron);padding:clamp(18px,1.9vw,30px);font-size:1rem}.slip p{margin:0 0 .6em}.slip p:last-child{margin:0}.slip b,.slip h3{font-family:var(--display)}.slip .big{font:640 clamp(1.5rem,2.1vw,2.3rem)/1.03 var(--display);letter-spacing:-.02em;margin:0 0 .5em}
 .space{align-content:center;justify-items:center;text-align:center}.space>*{grid-column:4/10}.space h2{max-width:9.5em}
@@ -48,23 +48,16 @@ html.live .words{z-index:2}@media(prefers-reduced-motion:reduce){html.live .word
 .words>.eye{left:50%;top:27.5%;width:48vw}.eye p{font-size:1.14rem}.pair>.slip+.slip{margin-top:0}.pair{row-gap:12px}.words>.strip{left:auto;right:19vw;max-width:58vw;padding:0;text-align:right}}
 @media(max-width:760px) and (max-height:760px){.whole p:not(:first-of-type){display:none}.whole h2{padding-top:14px}.first h1{font-size:2.05rem}.first .lede{font-size:1rem;line-height:1.38}.first .slip p:nth-of-type(2){display:none}.space>*{padding:0 40px}}
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(2rem,9.5svh,4rem)}.words h2{font-size:clamp(1.7rem,8svh,3rem)}.words .lede{font-size:1.05rem}}
-.sheet{padding:clamp(64px,9vw,150px) 0 0}.sheet .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.sheet .in>*{grid-column:6/13}.sheet .in>.side{grid-column:1/6;grid-row:1/9;padding-right:8%}.sheet .side h2{margin-bottom:.4em}
-.sheet .wideart{grid-column:1/-1;margin-top:clamp(34px,4vw,64px)}
 .hung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,48px);border-top:10px solid var(--iron);height:clamp(330px,46vw,640px)}.hung>div{position:relative}.hung i{display:block;height:calc(var(--v)/50*82%);background:#A19D96 url("static/raw.svg") 50% 0/clamp(150px,15vw,230px);box-shadow:0 14px 22px -14px rgb(42 19 32/.55);transform-origin:top}
 .hung b{display:block;font:640 clamp(2.2rem,5.6vw,5.6rem)/.9 var(--display);letter-spacing:-.045em;margin-top:.22em}.hung span{display:block;font-size:.98rem;line-height:1.3;margin-top:.35em}
 html.js .hung i[data-rise]{opacity:1;transform:scaleY(.04);transition:transform 1.1s var(--out);transition-delay:calc(var(--i)*.1s)}html.js .hung i.seen{transform:none}
-.weeks{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px}.weeks b{display:block;font:640 1.06rem/1.15 var(--display);margin:10px 0 3px}.weeks small{display:block;font:500 .78rem/1.45 var(--data);color:var(--soft)}
 .ways{display:grid;gap:0}.ways>div{border-top:2px solid var(--iron);padding:20px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center}.ways p{margin:.3em 0 0}
 .why{font:560 clamp(1.4rem,2.35vw,2.5rem)/1.2 var(--display);letter-spacing:-.018em;max-width:27em;text-wrap:pretty}.why+p{margin-top:1.2em}
-@media(max-width:860px){.sheet .in>*,.sheet .in>.side{grid-column:1/-1;grid-row:auto;padding-right:0}.sheet .side{margin-bottom:20px}.ways>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ways>div{grid-template-columns:minmax(0,1fr)}}
 """
 
 GATE = """(function(d){var n=navigator,c=n.connection||{};if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||(n.deviceMemory&&n.deviceMemory<3)||!window.ResizeObserver)return;
 try{var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!g)return;var x=g.getExtension('WEBGL_debug_renderer_info'),r=x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|basic render/i.test(r))return;d.classList.add('live');var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}catch(e){}})(document.documentElement)"""
-
-
-def lines(*parts: str) -> str:
-    return "".join(f'<span class="ln"><span style="--l:{i}">{p}</span></span>' for i, p in enumerate(parts))
 
 
 def still(i: int, first: bool = False) -> str:
