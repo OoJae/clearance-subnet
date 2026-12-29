@@ -9,3 +9,5 @@ mydata/
 sim_out/
 *.pkl
 .pytest_cache/
+# the film is made by brand/render.mjs and is too big for the repository
+brand/pictures/clip.mp4

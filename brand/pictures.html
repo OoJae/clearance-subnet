@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Brand pictures</title>
+<!-- Every picture of the brand, drawn by the renderer of the site. brand/render.mjs opens ?NAME and saves it. ?clip shows the film; seek(seconds) draws one frame. -->
+<style>
+@font-face{font-family:Gabarito;src:url(../page/static/fonts/gabarito.woff2);font-weight:400 800}@font-face{font-family:STIX;src:url(../page/static/fonts/stix-two-text.woff2);font-weight:400 700}@font-face{font-family:Mono;src:url(../page/static/fonts/atkinson-mono.woff2);font-weight:400 700}
+*{box-sizing:border-box}body{margin:0;background:#edf0f3;color:#2a1320;font:400 calc(var(--u)*2.1)/1.45 STIX;overflow:hidden}#f{position:relative;overflow:hidden;width:var(--w);height:var(--h)}canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{font:640 calc(var(--u)*7)/.98 Gabarito;letter-spacing:-.024em;margin:0}.p{color:#edf0f3}.at{position:absolute}img{display:block}p{margin:0}.m{font:500 calc(var(--u)*1.45)/1.3 Mono}.s{opacity:0}.l{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.l>span{display:block}
+</style><body><div id="f"><canvas></canvas><div id="t"></div></div>
+<script type="module">
+import { Cloth } from '../page/static/cloth.js'; import { pose } from '../page/static/story.js';
+const live = await (await fetch('../page/live.json')).json(), root = k => live.seals.find(s => s.week === 2921 && s.kind === k).root;
+const F = document.getElementById('f'), T = document.getElementById('t'), name = location.search.slice(1), set = (w, h) => { F.style.setProperty('--w', w + 'px'); F.style.setProperty('--h', h + 'px'); document.body.style.setProperty('--u', w / 100 + 'px'); };
+const logo = (w, on = 'on-red') => `<img src="logo/logo${on ? '-' + on : ''}.svg" style="width:calc(var(--u)*${w})">`, hung = { gap: .42, fold: 1, light: .2, band: .8, bw: 2.9 };
+const PICS = {
+  share: [1200, 630, { ...hung, view: 7.2, cx: -1.12, bx: -2.1 }, [.44, .68, 1, 1.4], `<div class="at p" style="left:5%;top:9%">${logo(19)}</div><h1 class="at p" style="left:5%;bottom:9%;font-size:calc(var(--u)*6.3)">Sealed before<br>the decision.<br>Graded by the<br>government gazette.</h1>`],
+  cover: [1600, 900, { ...hung, view: 7.2, cx: -1.12, bx: -2.1 }, [.44, .68, 1, 1.4], `<div class="at p" style="left:5%;top:8%">${logo(18)}</div><h1 class="at p" style="left:5%;bottom:8%;font-size:calc(var(--u)*6.3)">Sealed before<br>the decision.<br>Graded by the<br>government gazette.</h1>`],
+  header: [1500, 500, { ...hung, view: 8.2, cx: 1.35, bx: 1.6, cy: .4 }, [0, .001, 0, .001], ''],
+  seal: [1600, 900, { fold: .05, view: 13.2, gap: 8, cx: -11.15, cy: .02, light: .2, low: .25, band: .8, bx: -8.6, bw: 2.9, shade: .5 }, [0, .001, 0, .001], `<div class="at" style="left:5%;top:9%">${logo(15, '')}</div><div class="at" style="left:5%;bottom:9%;width:31%"><h1 style="font-size:calc(var(--u)*4.1)">650,076<br>applications.<br>One seal.</h1><p style="margin-top:.8em">Locked on Bittensor testnet before Brazil’s trademark office decides. The pattern is the seal.</p><p class="m" style="margin-top:1.2em">NetUID 756, week 2921<br>${root('r1').slice(0, 16)}…</p></div>`],
+};
+let cloth;
+if (PICS[name]) {
+  const [w, h, state, dark, html] = PICS[name]; set(w, h); T.innerHTML = html; await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode()));
+  cloth = new Cloth(document.querySelector('canvas'), { left: root('r1'), right: root('owner'), keep: true }); cloth.size(w, h, devicePixelRatio); cloth.draw(state, 0, dark); document.title = 'ready';
+}
+if (name === 'clip') {
+  // The film: the page's own scenes, on a clock instead of a scroll bar. Each line: from, to (seconds), place, words.
+  set(1920, 1080);
+  const END = 18, KEYS = [[0, 0], [3.7, 0], [5.8, 2], [8.7, 2], [10.6, 3], [13.3, 3], [14.8, 1], [18, 1]];
+  const SAY = [
+    [.5, 3.8, 'left:5%;bottom:10%', 'p', ['Sealed before', 'the decision.', 'Graded by the', 'government gazette.'], ''],
+    [6, 8.6, 'left:5%;top:22%;width:33%', '', ['One cloth is', 'one table.'], '650,076 trademark applications in Brazil. Locked on Bittensor before the office decides. The pattern is the seal.'],
+    [10.5, 13.4, 'left:5%;top:30%;width:40%', 'p', ['One crossing is', 'one application.'], 'When the office decides it, the miner must open that one row.'],
+    [11, 13.4, 'left:58%;top:41%;width:25%;text-align:center', 'c', [], 'Nobody in the subnet writes the answer key.'],
+    [14.8, 18.5, 'left:0;width:100%;top:34%;text-align:center', 'z', [], ''],
+  ];
+  T.innerHTML = SAY.map(([, , at, c, L, p]) => `<div class="at s ${c === 'p' ? 'p' : ''}" style="${at}">${c === 'z' ? `<div style="width:max-content;margin:auto">${logo(36, '')}</div><p style="margin-top:1.3em;font-size:calc(var(--u)*2.7)">Live on Bittensor testnet<br>NetUID 756</p><p class="m" style="margin-top:1em;font-size:calc(var(--u)*1.75)">github.com/OoJae/clearance-subnet</p>` : ''}${L.length ? `<h1 style="font-size:calc(var(--u)*${c === 'p' && L.length > 2 ? 6 : 5.6})">${L.map(x => `<span class="l"><span>${x}</span></span>`).join('')}</h1>` : ''}${p ? `<p style="${c === 'c' ? 'font:640 calc(var(--u)*3)/1.08 Gabarito;letter-spacing:-.018em' : 'margin-top:.8em;font-size:calc(var(--u)*2.5);line-height:1.35'}">${p}</p>` : ''}</div>`).join('');
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode()));
+  cloth = new Cloth(document.querySelector('canvas'), { left: root('r1'), right: root('owner'), keep: true }); cloth.size(1920, 1080, 1);
+  const ease = t => t * t * t * (t * (6 * t - 15) + 10), out = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4), els = [...T.children];
+  // between two chapters that are not neighbours the camera goes straight from one to the other
+  const blend = (a, b, t) => { const A = pose(a, 16 / 9), B = pose(b, 16 / 9), S = {}; for (const n in A.state) S[n] = A.state[n] + (B.state[n] - A.state[n]) * t;
+    const u = A.state.view, v = B.state.view; S.view = Math.exp(Math.log(u) + (Math.log(v) - Math.log(u)) * t); for (const n of ['cx', 'cy']) { const g = u < v ? A.state[n] : B.state[n]; S[n] = g - ((g - A.state[n]) / u * (1 - t) + (g - B.state[n]) / v * t) * S.view; }
+    if (B.state.hole > A.state.hole) S.hole = B.state.hole * ease(Math.max(0, (t - .72) / .28)); else if (A.state.hole > B.state.hole) S.hole = A.state.hole * ease(Math.max(0, 1 - t / .3));
+    return [S, A.text.map((x, i) => x + (B.text[i] - x) * t)]; };
+  window.seek = s => {
+    let k = 0; while (k < KEYS.length - 2 && s >= KEYS[k + 1][0]) k++; const [t0, a] = KEYS[k], [t1, b] = KEYS[k + 1], [S, dark] = blend(a, b, ease(Math.min(1, (s - t0) / (t1 - t0))));
+    if (s < 3) S.bx -= 5.5 * Math.pow(1 - s / 3, 3); if (a === b) S.view *= 1 - .018 * (s - t0) / (t1 - t0) * (a === 3 ? 0 : 1);
+    cloth.draw(S, s, dark);
+    SAY.forEach(([from, to], i) => { const e = els[i], q = Math.min(1, Math.max(0, (to - s) / .35)); e.style.opacity = s < from ? 0 : q; [...e.querySelectorAll('.l>span')].forEach((x, j) => { x.style.transform = `translateY(${(1 - out((s - from - j * .09) / 1.05)) * 110}%)`; }); [...e.querySelectorAll('p,img')].forEach((x, j) => { const r = out((s - from - .3 - j * .12) / .9); x.style.opacity = r; x.style.transform = `translateY(${(1 - r) * 26}px)`; }); });
+  };
+  window.END = END; seek(0); document.title = 'ready';
+}
+</script></body></html>
