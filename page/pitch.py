@@ -77,7 +77,7 @@ def main():
 ["Monitoring tools", "Send alerts from the gazette", "A forecast"]])}<p style="margin-top:26px">We test R$ 500 a month per firm. That price is our assumption. About 50 firms would cover the costs without emissions.</p>
 <p>Five firms get an offer of a free report on 7 January. Nobody has told us yet that they would pay.</p>"""),
         ("", """<h2>What you should doubt</h2><ul><li>70% of the rows our model sealed for week 2920 carry a default, not a forecast of their own.</li><li>28% of its first-ranked marks had already lapsed or been refused for good.</li>
-<li>We run the only validator and five of the six registered keys.</li><li>We tested files close to a decision. We do not know how well this works on the day of filing.</li><li>One country, one office, one founder.</li></ul>"""),
+<li>We run the only validator and five of the eight registered keys.</li><li>We tested files close to a decision. We do not know how well this works on the day of filing.</li><li>One country, one office, one founder.</li></ul>"""),
         ("dark", f"""<h2>We launch on mainnet only if</h2><ul style="font-size:27px"><li style="border-color:#35503f">three firms sign a letter of interest, and one pays for a pilot</li><li style="border-color:#35503f">two miners we do not control beat the baseline</li>
 <li style="border-color:#35503f">eight weeks of live scores are public</li><li style="border-color:#35503f">an outsider has tried to break the scoring rules</li></ul><p style="margin-top:34px">Until then we are looking for an outside validator, better miners and five pilot firms.</p><p class="soft"><a href="{REPO}">{REPO.removeprefix("https://")}</a></p>"""),
     ]

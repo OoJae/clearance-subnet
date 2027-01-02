@@ -179,14 +179,14 @@ has finished the rebuild.
 ## 7. Check the validator
 
 Anyone can recompute every score and weight from the published bundle (section 9) and the miners' own files. The
-bundle appears after the first live issue, 2921, is scored on 2 January 2027:
+bundle holds every live issue scored so far. The first, 2921, was scored on 2 January 2027:
 
 ```bash
 .venv/bin/python -m clearance.verify --url https://raw.githubusercontent.com/OoJae/clearance-reveals/main/verify
 ```
 
-This needs only numpy, pandas and pyarrow. Until then, put `rehearsal-2919` in place of `verify` at the end of the
-address to check the last rehearsal. Each line printed is one check. The last one must say `"problems": 0` and not
+This needs only numpy, pandas and pyarrow. To check the last rehearsal instead, put `rehearsal-2919` in place of
+`verify` at the end of the address. Each line printed is one check. The last one must say `"problems": 0` and not
 `"stopped"`. The exit status is then 0. It is 1 if something contradicts the validator. It is 2 if there is no result:
 your own connection, drand or the chain does not answer, or a new issue is being published at that moment. With
 `--data`, it is also 2 when your own gazette archive lacks an issue.
