@@ -1,55 +1,108 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clearance: consulte um pedido de marca</title><meta name="description" content="O que tínhamos registrado sobre um pedido de marca antes da decisão do INPI, com a prova."><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6b4a'/%3E%3Cpath d='M8 17l6 6 11-13' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E"><style>
-:root{color-scheme:light dark;--bg:#f7f8f5;--card:#fff;--ink:#14211b;--soft:#56645c;--line:#d5dbd3;--green:#0d6b4a;--bar:#1f8a62;--rest:#e3e8e1;--amber:#7a4e00;--amberbg:#fdf0cf;--livebg:#d9f0e4;--code:#eef1ec}
-@media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#18211c;--ink:#e9efea;--soft:#a3b0a8;--line:#2d3932;--green:#6fd0a6;--bar:#3fa67c;--rest:#26302a;--amber:#f2cf86;--amberbg:#3a2d10;--livebg:#16382a;--code:#1b2520}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-.in{max-width:1040px;margin:0 auto;padding:0 22px}a{color:var(--green);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--bar);outline-offset:3px;border-radius:3px}
-header{border-bottom:1px solid var(--line)}header .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding-top:16px;padding-bottom:16px;font-size:15px}
-header strong{font-size:18px;letter-spacing:-.01em;margin-right:auto}header a{text-decoration:none}header a:hover{text-decoration:underline}
-h1{font-size:clamp(31px,5.2vw,52px);line-height:1.06;letter-spacing:-.028em;font-weight:750;margin:0 0 20px;text-wrap:balance;max-width:19ch}
-h2{font-size:clamp(23px,3vw,31px);line-height:1.15;letter-spacing:-.018em;margin:0 0 12px;text-wrap:balance}h3{font-size:18px;margin:0 0 6px}
-p{margin:0 0 14px;max-width:66ch}.lede{font-size:19px;line-height:1.5}.soft{color:var(--soft)}section{padding:52px 0;border-top:1px solid var(--line)}.hero{padding:58px 0 50px;border:0}
-.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:46px;align-items:center}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:30px}}
-.tag{display:inline-block;font-size:13px;font-weight:650;padding:2px 9px;border-radius:4px;margin:0 0 12px}.replay{background:var(--amberbg);color:var(--amber)}.live{background:var(--livebg);color:var(--green)}
-.row{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}.row div{padding:15px 20px}.row div+div{border-top:1px dashed var(--line)}
-.row small{display:block;color:var(--soft);font-size:13.5px}.row b{font-size:20px;letter-spacing:-.01em}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
-.next{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bar);border-radius:6px;padding:16px 20px;margin-top:26px}.next p{margin:0;max-width:none}.next p+p{margin-top:4px}
-.bars{display:grid;gap:12px;margin:18px 0 10px}.bars div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 62px;gap:14px;align-items:center}.bars i{display:block;height:20px;background:var(--rest);border-radius:0 4px 4px 0}
-.bars i u{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}.bars b{font-variant-numeric:tabular-nums}@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr) 56px}.bars span{grid-column:1/-1;margin-bottom:-8px}}
-.wrap{overflow-x:auto;margin:14px 0 8px}table{border-collapse:collapse;width:100%;font-size:16px}th{text-align:left;font-size:14px;font-weight:650;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:7px 16px 7px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--line);padding:10px 16px 10px 0;vertical-align:top}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}td small{display:block;color:var(--soft);font-size:14px}
-ol.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}ol.steps li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}ol.steps li p{margin:0}ol.steps b{font-size:18px}
-@media(max-width:560px){ol.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}.doubts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:20px}@media(max-width:760px){.doubts{grid-template-columns:minmax(0,1fr)}}.doubts p{margin:0}
-pre{background:var(--code);border-radius:6px;padding:15px 17px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:14px 0}
-footer{border-top:1px solid var(--line);padding:30px 0 60px;font-size:15px;color:var(--soft)}footer p{max-width:78ch}
-</style></head><body><header><div class="in"><strong>Clearance</strong><a href="./">Início</a><a href="https://github.com/OoJae/clearance-subnet">Código</a><a href="../lookup.html">English</a></div></header><main class="in"><style>
-#ask{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}#ask label{flex-basis:100%;color:var(--soft);font-size:15px;margin-bottom:-4px}
-input[type=text]{font:inherit;font-size:22px;letter-spacing:.04em;width:min(290px,100%);padding:10px 14px;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px;font-variant-numeric:tabular-nums}
-button,.file span{font:inherit;font-weight:650;font-size:16px;padding:10px 18px;border-radius:6px;border:1px solid var(--green);background:none;color:var(--green);cursor:pointer;margin:0 8px 8px 0;display:inline-block}#ask button{background:var(--green);color:var(--bg);margin:0}
-.try button{font-size:15px;padding:4px 10px;margin:0 4px 6px 0;font-weight:500;border-color:var(--line)}:focus-visible,.file input:focus-visible+span{outline:3px solid var(--bar);outline-offset:2px}.file input{position:absolute;opacity:0;width:1px;height:1px}
-#out{scroll-margin-top:12px}#out:not(:empty){border-top:1px solid var(--line);padding-top:34px;margin-top:30px}#out h3{margin-top:22px}#out ul:not(.marks){margin:0;padding-left:20px;max-width:66ch}#out li{margin:4px 0}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:16px 0}#out .box h3{margin:0 0 6px}.box p{margin:0 0 8px}.box p:last-child{margin-bottom:0}.box .big{font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
-.yes{background:var(--livebg);border-color:transparent}.yes h3{color:var(--green)}.no{background:var(--amberbg);border-color:transparent}.no h3{color:var(--amber)}.box button{margin-top:6px}
-.marks{list-style:none;margin:8px 0;padding:0;max-width:760px}.marks li{padding:9px 0;border-top:1px solid var(--line)}.marks li:first-child{border-top:0}.marks small{display:block;color:var(--soft);font-size:14px}.marks .hit>b{color:var(--green)}.marks .hit>b::after{content:"\2002\2713"}
-td .marks{margin:0}td .marks li{padding:0 0 8px;border:0;margin:0}td .marks li:last-child{padding:0}details summary{cursor:pointer;color:var(--green);font-weight:650;margin:14px 0 4px}td details summary{margin:2px 0;font-weight:500;font-size:15px}
-@media(max-width:640px){#out thead{display:none}#out tr{display:grid;grid-template-columns:58px minmax(0,1fr);border-top:1px solid var(--line);padding:12px 0}#out td{border:0;padding:0 0 6px}#out td:nth-child(n+3){grid-column:2}}
-@media print{header,footer,.hero>:not(#out),.noprint,section:not(.hero){display:none!important}#out,.hero{padding:0!important;border:0!important;margin:0!important}tr{break-inside:avoid}body{background:#fff;color:#000}}
-</style><section class="hero"><span class="tag live">Ao vivo na rede de testes Bittensor, NetUID 756</span><h1>Consulte um pedido de marca</h1>
-<p class="lede">Digite o número do pedido no INPI. Se já houve decisão, você vê a estimativa que tínhamos registrado antes dela. Se o pedido ainda aguarda, você vê quando a decisão deve sair.</p>
-<noscript><p>Esta página precisa de JavaScript.</p></noscript>
-<div id="app" hidden><form id="ask" autocomplete="off"><label for="number">Número do pedido, com 9 dígitos</label><input type="text" id="number" inputmode="numeric" maxlength="13"><button>Consultar</button></form>
-<p class="try soft">Ou veja um destes, sorteados por um número aleatório público: <button type="button" data-try="940136643">940136643</button><button type="button" data-try="939592673">939592673</button><button type="button" data-try="938882635">938882635</button><button type="button" data-try="944551050">944551050</button></p></div>
-<div id="out" role="status"></div></section>
-<section><h2>Recebeu uma lista nossa?</h2>
-<p>Um escritório pode receber as estimativas dos seus próprios pedidos em um arquivo. Abra-o aqui: seu navegador confere cada linha com o registro e mostra a lista por risco. O arquivo não sai do seu computador.</p>
-<label class="file"><input type="file" id="file" accept=".json,application/json"><span>Abrir uma lista</span></label></section>
-<section><h2>O que esta página não mostra</h2><div class="doubts">
-<div><h3>O risco de um pedido em andamento</h3><p>Uma lista pública de pedidos frágeis ajudaria golpistas, que já escrevem a titulares no Brasil.</p></div>
-<div><h3>Quem é o titular</h3><p>Não mostramos titulares nem procuradores. A busca do próprio INPI mostra.</p></div>
-<div><h3>Qual número você digitou</h3><p>A página baixa uma de 256 partes dos dados e procura no seu navegador. Nós não ficamos sabendo o número.</p></div>
-<div><h3>Um parecer jurídico</h3><p>As estimativas são estatísticas. O que vale é a RPI e o sistema do INPI.</p></div></div></section>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clearance: consulte um pedido de marca</title><meta name="description" content="O que tínhamos lacrado sobre um pedido de marca antes da decisão do INPI, com a prova."><meta name="theme-color" content="#6E0F27"><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23EDF0F3'/%3E%3Cpath fill='%23A3183A' d='M16 0H8A8 8 0 0 0 8 16H16V13H8A5 5 0 0 1 8 3H16Z'/%3E%3Cpath fill='%232A1320' d='M16 5H8A3 3 0 0 0 8 11H16Z'/%3E%3C/svg%3E"><link rel="preload" href="../static/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Gabarito";src:url("../static/fonts/gabarito.woff2") format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:"STIX Two Text";src:url("../static/fonts/stix-two-text.woff2") format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("../static/fonts/atkinson-mono.woff2") format("woff2");font-weight:400 700;font-display:swap}:root{color-scheme:light;--brazil:#A3183A;--deep:#6E0F27;--paper:#EDF0F3;--iron:#2A1320;--rose:#FFC9BE;--raw:#B4B1AB;--weak:#5E4753;
+--bg:var(--paper);--ink:var(--iron);--soft:var(--weak);--line:#cbc5c9;--bar:var(--weak);--rest:#dcdadb;--code:#dfe2e7;
+--display:"Gabarito",ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;--text:"STIX Two Text","Times New Roman",Times,serif;--data:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
+--out:cubic-bezier(.16,1,.3,1);--m:clamp(20px,5vw,84px);--rail:64px}:root{--cloth:url("../static/cloth.svg");--undyed:url("../static/raw.svg")}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--rail) + 24px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(1.0625rem,1.05vw + .2rem,1.2rem)/1.58 var(--text);font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:640;letter-spacing:-.022em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.8rem + 3.4vw,6rem);line-height:.98}h2{font-size:clamp(2rem,1.53rem + 2vw,3.9rem)}h3{font-size:clamp(1.25rem,1.6vw,1.6rem);letter-spacing:-.012em;line-height:1.12}
+p{margin:0 0 .9em;max-width:62ch}a{color:var(--brazil);text-decoration-thickness:1.5px;text-underline-offset:.2em}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--brazil);outline-offset:3px}.onred :focus-visible,.rail :focus-visible{outline-color:var(--rose)}
+small,.small{font-size:.86em}.soft{color:var(--soft)}.lede{font-size:clamp(1.13rem,1.35vw,1.5rem);line-height:1.42;text-wrap:pretty}
+.mono,.data{font-family:var(--data);font-size:.84em;overflow-wrap:anywhere}.label{font:500 .8rem/1.3 var(--data);letter-spacing:.06em}
+.in{max-width:1600px;margin:0 auto;padding:0 var(--m)}.skip{position:absolute;left:var(--m);top:-60px;z-index:60;background:var(--paper);color:var(--iron);padding:13px 16px;font:600 1rem var(--display)}.skip:focus{top:8px}
+.rail{position:sticky;top:0;z-index:50;background:var(--deep);color:var(--paper);view-transition-name:rail;font:500 1rem/1 var(--display)}
+.rail .in{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);min-height:var(--rail)}.rail a{color:inherit;text-decoration:none;padding:14px 0;position:relative;white-space:nowrap}
+.rail .home{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:1.44rem;font-weight:640;letter-spacing:-.026em}.rail .home strong{font-weight:inherit}.rail .sym{width:27px;height:27px;display:block}
+.rail nav{display:flex;gap:clamp(14px,1.9vw,30px);align-items:center}.rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .32s var(--out)}
+.rail nav a:hover::after,.rail nav a:focus-visible::after,.rail nav a[aria-current]::after{transform:none;transform-origin:left}
+.rail details{display:none}.still{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 0 0 clamp(14px,1.9vw,30px);box-shadow:inset 1px 0 rgb(237 240 243/.3);cursor:pointer;white-space:nowrap}.still[aria-pressed=true]{color:var(--rose)}
+@media(max-width:1020px){.rail nav.wide{display:none}.rail details{display:block}.rail summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:1.06rem}.rail summary::-webkit-details-marker{display:none}
+.rail details nav{position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:4px var(--m) 28px;max-height:calc(100svh - var(--rail));overflow:auto}
+.rail details nav a{font-size:1.55rem;font-weight:600;letter-spacing:-.02em;padding:15px 0;border-top:1px solid rgb(237 240 243/.24)}.rail details nav a::after{display:none}.rail details[open] nav a{animation:up .6s var(--out) both;animation-delay:calc(var(--i)*.045s)}}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.btn{display:inline-flex;gap:4px;font:620 1.06rem/1 var(--display);letter-spacing:-.005em;text-decoration:none;color:var(--paper);background:none;border:0;padding:0;cursor:pointer;vertical-align:middle;transition:transform .09s linear}
+.btn>span{position:relative;display:flex;align-items:center;min-height:56px;padding:0 24px;background:var(--brazil);overflow:hidden;isolation:isolate;transition:background-color .3s}
+.btn>span::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cloth,var(--deep)) center/208px;transform:scaleX(0);transform-origin:left;transition:transform .34s steps(13)}
+.btn::after{content:"";width:14px;background:var(--iron);border-radius:0;transition:transform .34s var(--out)}
+.btn:hover>span::before,.btn:focus-visible>span::before{transform:none}.btn:hover::after{transform:translateX(7px)}.btn:active{transform:scaleY(.93)}
+.onred .btn{color:var(--iron)}.onred .btn>span{background:var(--paper)}.onred .btn::after{background:var(--rose)}.onred .btn>span::before{background:var(--rose)}
+.go{display:inline-block;font:600 1.06rem/1.2 var(--display);color:inherit;text-decoration:none;text-wrap:balance;padding:12px 0 10px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:background-size .5s var(--out)}
+.go:hover{animation:redraw .6s var(--out)}@keyframes redraw{0%{background-size:100% 2px;background-position:100% 100%}45%{background-size:0 2px;background-position:100% 100%}46%{background-size:0 2px;background-position:0 100%}100%{background-size:100% 2px;background-position:0 100%}}
+.acts{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;margin-top:1.5rem}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 .84rem/1.2 var(--display);padding:6px 11px 6px 9px;margin:0 0 18px}.tag::before{content:"";width:10px;height:10px;flex:none;border:2px solid currentColor}
+.tag.live{background:var(--brazil);color:var(--paper)}.tag.live::before{background:currentColor}.tag.replay{background:var(--raw);color:var(--iron)}
+.wrap{overflow-x:auto;margin:16px 0 10px}table{border-collapse:collapse;width:100%;font-size:1rem}th{text-align:left;font:600 .86rem/1.25 var(--display);color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 18px 9px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:12px 18px 12px 0;vertical-align:top}td.n{font-family:var(--data);font-size:.92em;white-space:nowrap}td small{display:block;color:var(--soft)}
+.bars{display:grid;gap:14px;margin:26px 0 30px}.bars div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4rem;gap:16px;align-items:center}.bars i{display:block;height:30px;background:var(--rest)}.bars i u{display:block;height:100%;background:#a19d96 var(--undyed) 0 50%/150px}
+.bars b{font:640 1.3rem/1 var(--display)}@media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr) 3.4rem}.bars span{grid-column:1/-1;margin-bottom:-9px}}
+pre{background:var(--code);padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.6 var(--data);margin:16px 0}code{font-family:var(--data);font-size:.88em}
+.swatch{display:block;width:100%;height:auto}
+.top{position:relative;isolation:isolate;margin-top:calc(var(--rail)*-1);display:grid;align-content:end;min-height:clamp(400px,62svh,680px);padding:calc(var(--rail) + 54px) 0 clamp(34px,5vw,72px);color:var(--paper);background:var(--deep) var(--band) center/cover no-repeat}
+.top.raw{color:var(--iron);background-color:var(--raw);padding-bottom:0}.top.raw .tag.replay{background:var(--raw)}.leaf{background:var(--paper);width:fit-content;max-width:100%;margin-left:calc(clamp(20px,3vw,48px)*-1);padding:clamp(22px,2.6vw,42px) clamp(20px,3vw,48px) clamp(26px,3vw,48px)}.top>.in{width:100%}.top h1{margin-bottom:.34em;max-width:13em}.top .lede{max-width:36em;margin:0}.top .acts{margin-top:1.7rem}
+html.js .top .ln>span{animation:unroll 1.05s var(--out) both;animation-delay:calc(.12s + var(--l,0)*.09s)}html.js .top .lede,html.js .top .acts,html.js .top form{animation:up .9s var(--out) both;animation-delay:.34s}@keyframes unroll{from{transform:translateY(108%)}}
+.ln{display:block;overflow:hidden;padding-bottom:.11em;margin-bottom:-.11em}.ln>span{display:block}
+.sheet{padding:clamp(64px,9vw,150px) 0 0}.sheet .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.sheet .in>*{grid-column:6/13}.sheet .in>.side{grid-column:1/6;grid-row:1/9;padding-right:8%}.sheet .side h2{margin-bottom:.4em}
+.sheet .wideart{grid-column:1/-1;margin-top:clamp(34px,4vw,64px)}@media(max-width:860px){.sheet .in>*,.sheet .in>.side{grid-column:1/-1;grid-row:auto;padding-right:0}.sheet .side{margin-bottom:20px}}
+.weeks{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(150px,22%),1fr));gap:26px 20px}.weeks b{display:block;font:640 1.06rem/1.15 var(--display);margin:10px 0 3px}.weeks small{display:block;font:500 .78rem/1.45 var(--data);color:var(--soft)}
+.foot{background:var(--deep);color:var(--paper);padding:clamp(44px,6vw,90px) 0 40px;margin-top:clamp(60px,9vw,140px)}.foot a{color:inherit}.foot p{max-width:70ch}.foot .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.foot .in>*{grid-column:6/13}.foot .sym{grid-column:1/5;grid-row:1/4;width:clamp(54px,7vw,104px);height:auto;margin-bottom:26px}
+.foot .links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:1em;max-width:none;font:600 1.06rem/1.2 var(--display)}.foot .links a{padding:12px 0;white-space:nowrap;text-decoration:none}.foot .links a:hover{text-decoration:underline}@media(max-width:860px){.foot .in>*,.foot .sym{grid-column:1/-1;grid-row:auto}}
+@view-transition{navigation:auto}
+::view-transition-group(rail){animation:none;z-index:2}::view-transition-old(rail){display:none}::view-transition-new(rail){animation:none}
+::view-transition-old(root){animation:leave .9s var(--out) both}::view-transition-new(root){animation:arrive .9s var(--out) both}
+@keyframes leave{to{transform:translateY(-14%);opacity:.35}}@keyframes arrive{from{transform:translateY(100%)}}
+html.js [data-rise]{opacity:0;transform:translateY(34px);transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--i,0)*.08s)}html.js [data-rise].seen{opacity:1;transform:none}html.js [data-rise]:focus-within{opacity:1;transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}html.js [data-rise]{opacity:1;transform:none}}
+html.held *,html.held *::before,html.held *::after{animation:none!important;transition:none!important}html.held [data-rise]{opacity:1!important;transform:none!important}html.held{scroll-behavior:auto}html.held::view-transition-group(*),html.held::view-transition-old(*),html.held::view-transition-new(*){animation:none!important}
+@media(min-width:861px){.sheet .side{position:sticky;top:calc(var(--rail) + 40px);align-self:start}}@media(max-width:360px){.rail .in{gap:10px}.rail .home{font-size:1.2rem}.still{padding-left:10px;font-size:.88rem}}
+@media print{.rail,.foot,.noprint,.skip{display:none!important}*,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.sheet .side{position:static}html.js [data-rise]{opacity:1;transform:none}}
+:root{--band:url("../static/stills/red-wide.webp")}.raw{--band:url("../static/stills/raw-wide.webp")}@media(max-aspect-ratio:4/5){:root{--band:url("../static/stills/red-tall.webp")}.raw{--band:url("../static/stills/raw-tall.webp")}}</style><script>(function(d){d.className+=' js';try{if(localStorage.getItem('held')==='1')d.className+=' held'}catch(e){}})(document.documentElement)</script><style>
+.nine{--pad:.2em;display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px}.nine label{grid-column:1/-1;font:600 1.06rem/1.2 var(--display)}
+.nine input{font:600 var(--d)/1 var(--data);width:calc(9ch + 2*var(--pad));max-width:100%;padding:.14em var(--pad) .17em;color:var(--iron);caret-color:var(--brazil);border:0;border-radius:0;background:linear-gradient(90deg,transparent 11%,var(--iron) 0 89%,transparent 0) 0 100%/1ch max(3px,.024em) repeat-x content-box,var(--paper)}
+.nine .btn{align-items:stretch}.nine .btn>span{font-size:clamp(1.06rem,1.9vw,1.9rem);padding:0 clamp(24px,2.6vw,46px)}
+.nots>div{border-top:2px solid var(--iron);padding:18px 0 26px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 24px}.nots p{margin:0}.foot a{white-space:nowrap}@keyframes drop{from{transform:translateY(-101%)}}
+@media(max-width:860px){.nine{grid-template-columns:auto;justify-items:start;--d:var(--full)!important;--full:calc((100vw - 2*var(--m))/6.1)}.nots>div{grid-template-columns:minmax(0,1fr)}}
+
+.hero .top{min-height:min(100svh,860px);--d:clamp(3rem,7.2vw,8rem)}.hero h1{max-width:none;margin-bottom:.36em}.hero .top>.in{min-width:0}.hero .top .tag{margin:0 0 16px}
+.try{margin:16px 0 0;max-width:none}.try span{margin-right:12px}.try button{font:500 1.02rem/1 var(--data);color:var(--paper);background:var(--deep);border:0;padding:0 12px;margin:0 6px 6px 0;min-height:44px;cursor:pointer}.try button:hover,.try button[aria-current]{background:var(--paper);color:var(--iron)}
+.under{margin-top:clamp(18px,2.4vw,38px)}.under p{max-width:36em;margin:0 0 .6em}.under p:last-child{margin:0}
+.asked .top{min-height:0;padding:calc(var(--rail) + 20px) 0 24px;--d:clamp(3rem,5.8vw,6.4rem)}.asked h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.asked .under,.asked .try span{display:none}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.asked #app:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:10px 48px}.asked .nine{row-gap:9px}.asked .try{margin:0 0 -6px;width:17.5rem}
+#out{--edge:max(var(--m),calc(50vw - 800px + var(--m)));max-width:1600px;margin:0 auto;padding:0 var(--m);scroll-margin-top:-24px}#out:not(:empty){min-height:64svh;padding-top:clamp(30px,3.6vw,58px)}#out h2{overflow-wrap:anywhere}#out .who{margin:0}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em 1.6em}.side .who{margin-top:.9em!important}
+#out ul:not(.marks){margin:0;padding-left:1.1em;max-width:62ch}#out ul:not(.marks) li{margin:.5em 0}
+.deal,.state{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.deal{grid-template-rows:auto 1fr;margin-top:clamp(22px,2.6vw,40px)}.fall{grid-column:1/7;grid-row:1;overflow:hidden;margin-left:calc(var(--edge)*-1)}
+.cloth{--on:var(--paper);--ground:var(--deep);--figure:var(--brazil);background:var(--ground);color:var(--on);print-color-adjust:exact;-webkit-print-color-adjust:exact}.cloth.raw{--on:var(--iron);--ground:var(--raw);--figure:#9F9B94}
+.cloth a{color:inherit}.cloth:not(.raw) :focus-visible{outline-color:var(--rose)}.cloth>div{padding:clamp(18px,2vw,32px) clamp(18px,2.4vw,40px) clamp(18px,2vw,32px) var(--edge)}.weft{position:relative;isolation:isolate;display:grid;align-content:space-between;min-height:clamp(210px,23vw,430px)}.weft svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cloth path{fill:var(--figure)}
+.weft p{margin:0;font:700 clamp(5.4rem,13.4vw,14rem)/.8 var(--display);letter-spacing:-.015em;margin-left:-.03em}.hem p{margin:0 0 .5em;max-width:36em}.hem p:last-child{margin:0}
+.paper{grid-column:8/13;grid-row:1/3;position:sticky;top:var(--rail);align-self:start;padding-top:clamp(18px,2vw,32px)}.big{font:640 clamp(2.1rem,4.1vw,4.5rem)/1 var(--display);letter-spacing:-.028em;margin:0 0 .45em;text-wrap:balance;max-width:none}.paper .big{margin-top:.62em}.paper .marks{margin-top:26px}.ours{grid-column:1/7;grid-row:2;padding-top:20px}
+.marks{list-style:none;margin:10px 0 0;padding:0;counter-reset:n}.marks li{padding:11px 0 12px;border-top:1px solid var(--line);position:relative}.marks small{display:block;color:var(--soft)}.marks b{font-family:var(--display);font-weight:620;font-size:1.06em}ol.marks li{padding-left:2.6em}ol.marks li::before{counter-increment:n;content:counter(n);position:absolute;left:0;font:500 .92rem/1.75 var(--data);color:var(--soft)}
+.ours .hit{background:var(--brazil);color:var(--paper);margin:0 0 0 calc(var(--edge)*-1);padding-left:calc(var(--edge) + 2.6em);border-color:transparent}.ours .hit::before{left:var(--edge);color:inherit}.ours .hit small{color:inherit}.ours.raw .hit{background:var(--raw);color:var(--iron)}
+#out summary{cursor:pointer;font:600 1.06rem/1.25 var(--display);min-height:44px;display:flex;align-items:center;gap:12px;list-style:none}#out summary::-webkit-details-marker{display:none}#out summary::before{content:"+";font:500 1.5rem/1 var(--data);width:.8em}#out details[open]>summary::before{content:"\2212"}
+.proof{grid-column:1/-1;background:var(--paper);border-top:2px solid var(--iron);margin-top:clamp(40px,5vw,84px);padding-top:22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}.proof>h3{grid-column:1/6;max-width:14em}.proof>div{grid-column:8/13}
+.state>*{grid-column:6/13}.state>.side{grid-column:1/6;grid-row:1/20;padding-right:8%}.state .swatch{width:min(200px,44%);margin-top:28px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.fact{border-top:2px solid var(--iron);padding:18px 0 30px}.fact h3{margin-bottom:.5em}.fact p:last-child{margin-bottom:0}
+.pace{position:relative;height:14px;margin:52px 0 46px;border-bottom:2px solid var(--iron);font:600 .92rem/1 var(--display);print-color-adjust:exact;-webkit-print-color-adjust:exact}.pace i,.pace u{position:absolute;left:0;top:0;height:14px}.pace i{background:var(--iron)}.pace u{border:2px solid var(--iron);border-bottom:0;height:24px;top:-10px}.pace b,.pace span{position:absolute;white-space:nowrap;font-weight:inherit}.pace b{top:-34px}.pace span{top:24px}
+button.go{border:0;cursor:pointer;min-height:44px;padding:0}.list{margin-top:clamp(28px,3vw,48px)}.list td b{font-family:var(--display);font-weight:620}.list td:first-child b{font:640 1.7rem/1 var(--display);letter-spacing:-.03em}.list .marks{margin:0}.list .marks li{border:0;padding-top:0;padding-bottom:9px}
+.file{display:inline-block;position:relative}.file input{position:absolute;opacity:0;width:1px;height:1px}.file input:focus-visible+.btn{outline:3px solid var(--brazil);outline-offset:3px}
+html.js .fall>.cloth{animation:drop 1.05s var(--out) both}html.js .paper,html.js .state>*{animation:up .8s var(--out) both}html.js .paper{animation-delay:.42s}
+@media(max-width:860px){.fall,.paper,.ours,.state>*,.state>.side{grid-column:1/-1;grid-row:auto}.fall,.ours .hit{margin-right:calc(var(--m)*-1)}.state>.side{padding:0;margin-bottom:26px}.paper{position:static;padding-top:26px}.proof{display:block}.proof h3{margin-bottom:.6em}
+.try span{display:block}.asked .top{padding:calc(var(--rail) + 16px) 0 12px}.asked .nine{--d:min(var(--full),5.6rem)!important}.big{font-size:clamp(2.1rem,6vw,3.6rem)}.asked .try{width:auto;max-width:100%;white-space:nowrap;overflow-x:auto;scrollbar-width:none}}
+@media(max-width:640px){#out thead{display:none}#out tr{display:grid;grid-template-columns:76px minmax(0,1fr);border-top:1px solid var(--line);padding:14px 0}#out td{border:0;padding:0 0 6px}#out td:nth-child(n+3){grid-column:2}}
+@page{margin:14mm}@media print{.hero>:not(#out),section:not(.hero),#out button,.list details:not([open]){display:none!important}#out,.hero{padding:0!important;margin:0!important;max-width:none;min-height:0!important;--edge:0px}html.js .hero *{animation:none!important}body{font-size:10pt;line-height:1.4;color:#000}tr,.fact,.marks li{break-inside:avoid}
+#out h2{font-size:19pt}.big{font-size:21pt}.fact{padding:10px 0 12px}.state .swatch{width:80px;margin-top:12px}.fall{margin:0}.cloth>div{padding-left:18px}.weft p{font-size:60pt}.ours .hit,.ours.raw .hit{background:none;color:inherit;padding-left:2.6em}
+.list{margin-top:14px;overflow:visible}.list table{font-size:9pt}.list td:nth-child(2){width:26%}.list td{padding:7px 14px 5px 0}.list td:first-child b{font-size:13pt}.list .marks li{padding:0 0 3px 1.9em}.list .marks small{display:inline;margin-left:.5em}}
+</style></head><body><a class="skip" href="#main">Ir para o texto</a><header class="rail"><div class="in"><a class="home" href="../pt/"><svg class="sym" viewBox="0 0 32 32" aria-hidden="true"><path fill="#EDF0F3" d="M32 0H16A16 16 0 0 0 16 32H32V26H16A10 10 0 0 1 16 6H32Z"/><path fill="#FFC9BE" d="M32 9H16A7 7 0 0 0 16 23H32Z"/></svg><strong>Clearance</strong></a><nav class="wide" aria-label="Menu"><a href="./" style="--i:0">Início</a><a href="consulta.html" style="--i:1" aria-current=page>Consultar um pedido</a><a href="../results/index.html" style="--i:2">Resultados</a><a href="https://github.com/OoJae/clearance-subnet" style="--i:3">Código</a><a href="../lookup.html" style="--i:4">English</a></nav><button class="still" type="button" aria-pressed="false" hidden>Sem movimento</button><details><summary>Menu</summary><nav aria-label="Menu"><a href="./" style="--i:0">Início</a><a href="consulta.html" style="--i:1" aria-current=page>Consultar um pedido</a><a href="../results/index.html" style="--i:2">Resultados</a><a href="https://github.com/OoJae/clearance-subnet" style="--i:3">Código</a><a href="../lookup.html" style="--i:4">English</a></nav></details></div></header><main id="main"><section class="hero"><div class="top onred"><div class="in"><h1><span class="ln"><span style="--l:0">Consulte um pedido de marca</span></span></h1>
+<noscript><p class="lede">Esta página precisa de JavaScript.</p></noscript>
+<div id="app" hidden><form class="nine" id="ask" autocomplete="off"><label for="number">Número do pedido, com 9 dígitos</label><input type="text" id="number" inputmode="numeric" maxlength="13"><button class="btn"><span>Consultar</span></button></form>
+<p class="try"><span>Ou veja um destes, sorteados por um número aleatório público:</span> <button type="button" data-try="940136643">940136643</button> <button type="button" data-try="939592673">939592673</button> <button type="button" data-try="938882635">938882635</button> <button type="button" data-try="944551050">944551050</button></p></div>
+<div class="under"><span class="tag live">Ao vivo na rede de testes Bittensor, NetUID 756</span><p class="lede">Se o INPI já decidiu, você vê a estimativa que tínhamos lacrado antes da decisão. Se o pedido ainda aguarda, você vê quando a decisão deve sair.</p></div></div></div>
+<div id="out"></div><p id="heard" role="status" class="heard"></p></section>
+<section class="sheet"><div class="in"><div class="side"><h2 data-rise>Recebeu uma lista nossa?</h2></div>
+<p class="lede" data-rise>Por enquanto, oferecemos isso a poucos escritórios. Cada um recebe só os seus próprios pedidos, depois de confirmarmos que a pessoa trabalha ali. Se você tem esse arquivo, abra-o aqui: seu navegador confere cada linha com o lacre e mostra a lista por risco. O arquivo não sai do seu computador.</p>
+<p><label class="file"><input type="file" id="file" accept=".json,application/json"><span class="btn"><span>Abrir uma lista</span></span></label></p></div></section>
+<section class="sheet"><div class="in"><div class="side"><h2 data-rise>O que esta página não mostra</h2></div>
+<div class="nots"><div><h3>O risco de um pedido em andamento</h3><p>Uma lista pública de pedidos frágeis ajudaria golpistas, que já escrevem a titulares no Brasil.</p></div><div><h3>Quem é o titular</h3><p>Não mostramos titulares nem procuradores. A busca do próprio INPI mostra.</p></div><div><h3>Qual número você digitou</h3><p>A página baixa uma de 256 partes dos dados e procura no seu navegador. Nós não ficamos sabendo o número.</p></div><div><h3>Um parecer jurídico</h3><p>As estimativas são estatísticas. O que vale é a RPI e o sistema do INPI.</p></div></div></div></section>
 <script type="application/json" id="meta">{"rehearsal":false,"version":2921,"first":2920,"last":2921,"scored":2921,"average":0.2285,"seals":{"5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r":{"2920":["26e1435480f13ad324b0e5399929d73b1e4cbff5c6830c02bab0cc904d7f91c3",648717,false,8717173],"2921":["792a923742f649265dbf52a0c8af65a1f854ff6cff3592a985b5dcb1aecb89df",650076,true,8768128]}},"issues":{"2921":"5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r"},"table":{"week":2921,"n":650076,"block":8768128},"timing":{"issues":8,"plain":[68,73],"opposed":[71,171]},"question":{"archived":[0.431,0.431,0.431,0.431,0.431,0.431,0.431,0.432,0.432,0.431,0.431,0.431,0.349,0.284,0.242,0.221,0.22,0.228,0.231,0.231,0.234,0.231,0.231,0.231,0.221,0.214,0.21,0.206,0.207,0.21,0.209,0.212,0.213,0.215,0.222,0.221,0.216,0.219,0.215,0.224,0.224],"weeks":[12,28],"of":19870},"examples":["940136643","939592673","938882635","944551050"],"round":35276212,"dates":{"from":2224,"all":["2013-08-20","2013-08-27","2013-09-03","2013-09-10","2013-09-17","2013-09-24","2013-10-01","2013-10-08","2013-10-15","2013-10-22","2013-10-29","2013-11-05","2013-11-12","2013-11-19","2013-11-26","2013-12-03","2013-12-10","2013-12-17","2013-12-24","2013-12-31","2014-01-07","2014-01-14","2014-01-21","2014-01-28","2014-02-04","2014-02-11","2014-02-18","2014-02-25","2014-03-05","2014-03-11","2014-03-18","2014-03-25","2014-04-01","2014-04-08","2014-04-15","2014-04-22","2014-04-29","2014-05-06","2014-05-13","2014-05-20","2014-05-27","2014-06-03","2014-06-10","2014-06-17","2014-06-24","2014-07-01","2014-07-08","2014-07-15","2014-07-22","2014-07-29","2014-08-05","2014-08-12","2014-08-19","2014-08-26","2014-09-02","2014-09-09","2014-09-16","2014-09-23","2014-09-30","2014-10-07","2014-10-14","2014-10-21","2014-10-29","2014-11-04","2014-11-11","2014-11-18","2014-11-25","2014-12-02","2014-12-09","2014-12-16","2014-12-23","2014-12-30","2015-01-06","2015-01-13","2015-01-21","2015-01-27","2015-02-03","2015-02-10","2015-02-18","2015-02-24","2015-03-03","2015-03-10","2015-03-17","2015-03-24","2015-03-31","2015-04-07","2015-04-14","2015-04-22","2015-04-28","2015-05-05","2015-05-12","2015-05-19","2015-05-26","2015-06-02","2015-06-09","2015-06-16","2015-06-23","2015-06-30","2015-07-07","2015-07-14","2015-07-21","2015-07-28","2015-08-04","2015-08-11","2015-08-18","2015-08-25","2015-09-01","2015-09-08","2015-09-15","2015-09-22","2015-09-29","2015-10-06","2015-10-13","2015-10-20","2015-10-27","2015-11-03","2015-11-10","2015-11-17","2015-11-24","2015-12-01","2015-12-08","2015-12-15","2015-12-22","2015-12-29","2016-01-05","2016-01-12","2016-01-19","2016-01-26","2016-02-02","2016-02-10","2016-02-16","2016-02-23","2016-03-01","2016-03-08","2016-03-15","2016-03-22","2016-03-29","2016-04-05","2016-04-12","2016-04-19","2016-04-26","2016-05-03","2016-05-10","2016-05-17","2016-05-24","2016-05-31","2016-06-07","2016-06-14","2016-06-21","2016-06-28","2016-07-05","2016-07-12","2016-07-19","2016-07-26","2016-08-02","2016-08-09","2016-08-16","2016-08-23","2016-08-30","2016-09-06","2016-09-13","2016-09-20","2016-09-27","2016-10-04","2016-10-11","2016-10-18","2016-10-25","2016-11-01","2016-11-08","2016-11-16","2016-11-22","2016-11-29","2016-12-06","2016-12-13","2016-12-20","2016-12-27","2017-01-03","2017-01-10","2017-01-17","2017-01-24","2017-01-31","2017-02-07","2017-02-14","2017-02-21","2017-03-01","2017-03-07","2017-03-14","2017-03-21","2017-03-28","2017-04-04","2017-04-11","2017-04-18","2017-04-25","2017-05-02","2017-05-09","2017-05-16","2017-05-23","2017-05-30","2017-06-06","2017-06-13","2017-06-20","2017-06-27","2017-07-04","2017-07-11","2017-07-18","2017-07-25","2017-08-01","2017-08-08","2017-08-15","2017-08-22","2017-08-29","2017-09-05","2017-09-12","2017-09-19","2017-09-26","2017-10-03","2017-10-10","2017-10-17","2017-10-24","2017-10-31","2017-11-07","2017-11-14","2017-11-21","2017-11-28","2017-12-05","2017-12-12","2017-12-19","2017-12-26","2018-01-02","2018-01-09","2018-01-16","2018-01-23","2018-01-30","2018-02-06","2018-02-14","2018-02-20","2018-02-27","2018-03-06","2018-03-13","2018-03-20","2018-03-27","2018-04-03","2018-04-10","2018-04-17","2018-04-24","2018-05-02","2018-05-08","2018-05-15","2018-05-22","2018-05-29","2018-06-05","2018-06-12","2018-06-19","2018-06-26","2018-07-03","2018-07-10","2018-07-17","2018-07-24","2018-07-31","2018-08-07","2018-08-14","2018-08-21","2018-08-28","2018-09-04","2018-09-11","2018-09-18","2018-09-25","2018-10-02","2018-10-09","2018-10-16","2018-10-23","2018-10-30","2018-11-06","2018-11-13","2018-11-21","2018-11-27","2018-12-04","2018-12-11","2018-12-18","2018-12-26","2019-01-02","2019-01-08","2019-01-15","2019-01-22","2019-01-29","2019-02-05","2019-02-12","2019-02-19","2019-02-26","2019-03-06","2019-03-12","2019-03-19","2019-03-26","2019-04-02","2019-04-09","2019-04-16","2019-04-24","2019-04-30","2019-05-07","2019-05-14","2019-05-21","2019-05-28","2019-06-04","2019-06-11","2019-06-18","2019-06-25","2019-07-02","2019-07-09","2019-07-16","2019-07-23","2019-07-30","2019-08-06","2019-08-13","2019-08-20","2019-08-27","2019-09-03","2019-09-10","2019-09-17","2019-09-24","2019-10-01","2019-10-08","2019-10-15","2019-10-22","2019-10-29","2019-11-05","2019-11-12","2019-11-19","2019-11-26","2019-12-03","2019-12-10","2019-12-17","2019-12-24","2019-12-31","2020-01-07","2020-01-14","2020-01-21","2020-01-28","2020-02-04","2020-02-11","2020-02-18","2020-02-27","2020-03-03","2020-03-10","2020-03-17","2020-03-24","2020-03-31","2020-04-07","2020-04-14","2020-04-22","2020-04-28","2020-05-05","2020-05-12","2020-05-19","2020-05-26","2020-06-02","2020-06-09","2020-06-16","2020-06-23","2020-06-30","2020-07-07","2020-07-14","2020-07-21","2020-07-28","2020-08-04","2020-08-11","2020-08-18","2020-08-25","2020-09-01","2020-09-08","2020-09-15","2020-09-24","2020-09-29","2020-10-06","2020-10-13","2020-10-20","2020-10-27","2020-11-03","2020-11-10","2020-11-17","2020-11-24","2020-12-01","2020-12-08","2020-12-15","2020-12-22","2020-12-29","2021-01-05","2021-01-12","2021-01-19","2021-01-26","2021-02-02","2021-02-09","2021-02-17","2021-02-23","2021-03-02","2021-03-09","2021-03-16","2021-03-23","2021-03-30","2021-04-06","2021-04-13","2021-04-20","2021-04-27","2021-05-04","2021-05-11","2021-05-18","2021-05-25","2021-06-01","2021-06-08","2021-06-15","2021-06-22","2021-06-29","2021-07-06","2021-07-13","2021-07-20","2021-07-27","2021-08-03","2021-08-10","2021-08-17","2021-08-24","2021-08-31","2021-09-08","2021-09-14","2021-09-21","2021-09-28","2021-10-05","2021-10-13","2021-10-19","2021-10-26","2021-11-03","2021-11-09","2021-11-16","2021-11-23","2021-11-30","2021-12-07","2021-12-14","2021-12-21","2021-12-28","2022-01-04","2022-01-11","2022-01-18","2022-01-25","2022-02-01","2022-02-08","2022-02-15","2022-02-22","2022-03-03","2022-03-08","2022-03-15","2022-03-22","2022-03-29","2022-04-05","2022-04-12","2022-04-19","2022-04-26","2022-05-03","2022-05-10","2022-05-17","2022-05-24","2022-05-31","2022-06-07","2022-06-14","2022-06-21","2022-06-28","2022-07-05","2022-07-12","2022-07-19","2022-07-26","2022-08-02","2022-08-09","2022-08-16","2022-08-23","2022-08-30","2022-09-06","2022-09-13","2022-09-20","2022-09-27","2022-10-04","2022-10-11","2022-10-18","2022-10-25","2022-11-01","2022-11-08","2022-11-16","2022-11-22","2022-11-29","2022-12-06","2022-12-13","2022-12-20","2022-12-27","2023-01-03","2023-01-10","2023-01-17","2023-01-24","2023-01-31","2023-02-07","2023-02-14","2023-02-23","2023-02-28","2023-03-07","2023-03-14","2023-03-21","2023-03-28","2023-04-04","2023-04-11","2023-04-18","2023-04-25","2023-05-02","2023-05-09","2023-05-16","2023-05-23","2023-05-30","2023-06-06","2023-06-13","2023-06-20","2023-06-27","2023-07-04","2023-07-11","2023-07-18","2023-07-25","2023-08-01","2023-08-08","2023-08-15","2023-08-22","2023-08-29","2023-09-05","2023-09-12","2023-09-19","2023-09-26","2023-10-03","2023-10-10","2023-10-17","2023-10-24","2023-10-31","2023-11-07","2023-11-14","2023-11-21","2023-11-28","2023-12-05","2023-12-12","2023-12-19","2023-12-26","2024-01-02","2024-01-09","2024-01-16","2024-01-23","2024-01-30","2024-02-06","2024-02-15","2024-02-20","2024-02-27","2024-03-05","2024-03-12","2024-03-19","2024-03-26","2024-04-02","2024-04-09","2024-04-16","2024-04-24","2024-04-30","2024-05-07","2024-05-14","2024-05-21","2024-05-28","2024-06-04","2024-06-11","2024-06-18","2024-06-25","2024-07-02","2024-07-09","2024-07-16","2024-07-23","2024-07-30","2024-08-06","2024-08-13","2024-08-20","2024-08-27","2024-09-03","2024-09-10","2024-09-17","2024-09-24","2024-10-01","2024-10-08","2024-10-15","2024-10-22","2024-10-29","2024-11-05","2024-11-12","2024-11-19","2024-11-26","2024-12-03","2024-12-10","2024-12-17","2024-12-24","2024-12-31","2025-01-07","2025-01-14","2025-01-21","2025-01-28","2025-02-04","2025-02-11","2025-02-18","2025-02-25","2025-03-06","2025-03-11","2025-03-18","2025-03-25","2025-04-01","2025-04-08","2025-04-15","2025-04-23","2025-04-29","2025-05-06","2025-05-13","2025-05-20","2025-05-27","2025-06-03","2025-06-10","2025-06-17","2025-06-24","2025-07-01","2025-07-08","2025-07-15","2025-07-22","2025-07-29","2025-08-05","2025-08-12","2025-08-19","2025-08-26","2025-09-02","2025-09-09","2025-09-16","2025-09-23","2025-09-30","2025-10-07","2025-10-14","2025-10-21","2025-10-28","2025-11-04","2025-11-11","2025-11-18","2025-11-25","2025-12-02","2025-12-09","2025-12-16","2025-12-23","2025-12-30","2026-01-06","2026-01-13","2026-01-21","2026-01-27","2026-02-03","2026-02-10","2026-02-18","2026-02-24","2026-03-03","2026-03-10","2026-03-17","2026-03-24","2026-03-31","2026-04-07","2026-04-14","2026-04-22","2026-04-28","2026-05-05","2026-05-12","2026-05-19","2026-05-26","2026-06-02","2026-06-09","2026-06-16","2026-06-23","2026-06-30","2026-07-07","2026-07-14","2026-07-21","2026-07-28","2026-08-04","2026-08-11","2026-08-18","2026-08-25","2026-09-01","2026-09-08","2026-09-15","2026-09-22","2026-09-29","2026-10-06","2026-10-13","2026-10-20","2026-10-27","2026-11-03","2026-11-10","2026-11-17","2026-11-24","2026-12-01","2026-12-08","2026-12-15","2026-12-22","2026-12-29"]},"counts":{"waiting":650076,"opened":9375}}</script>
 <script>(function(){var K=[],H0=[];(function(){var n=2,c=0;function f(x){return(x-Math.floor(x))*4294967296|0}while(c<64){var p=true;for(var i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){if(c<8)H0[c]=f(Math.pow(n,1/2));K[c++]=f(Math.pow(n,1/3))}n++}})();
 function sha(b){var l=b.length,m=b.slice();m.push(128);while(m.length%64!==56)m.push(0);var L=l*8;for(var i=7;i>=0;i--)m.push(Math.floor(L/Math.pow(256,i))&255);var h=H0.slice(),w=new Array(64);
@@ -88,8 +141,9 @@ function dayOf(issue) {
   d.setUTCDate(d.getUTCDate() + 7 * Math.max(0, i - last));
   return d;
 }
-function show(d) { return d ? d.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '' }
+function show(d) { return d ? d.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^(\d+) (de )?/, function (x) { return x.replace(/ /g, '\u00a0') }) : '' }      // the day stays on the line of its month
 function gazette(n) { var d = show(dayOf(n)); return t('gazette ' + n, 'RPI ' + n) + (d ? t(' of ', ', de ') + d : '') }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1) }
 function weeks(n) { return n === 1 ? t('1 week', '1 semana') : n + t(' weeks', ' semanas') }
 
 // ---------------------------------------------------------------- the proof
@@ -108,6 +162,15 @@ function known(hotkey, week) { var s = (M.seals[hotkey] || {})[week]; return s &
 function blockLink(block) {
   if (M.rehearsal) return t('block ' + block + ' of our private rehearsal chain', 'bloco ' + block + ' da nossa rede de ensaio');
   return h('a', { href: 'https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Ftest.finney.opentensor.ai#/explorer/query/' + block }, t('block ', 'bloco ') + num(block));
+}
+
+// ---------------------------------------------------------------- the cloth of a seal: dyed when it is on chain, raw for a rehearsal
+var RAW = M.rehearsal ? ' raw' : '', WEAVE = import(PT ? '../static/weave.js' : './static/weave.js').catch(function () { });
+function svg(tag, attrs) { var n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n }
+function weave(root, attrs) {      // plain at first; the figure follows as soon as the weaver is loaded
+  var s = svg('svg', Object.assign({ viewBox: '0 0 64 64', 'aria-hidden': 'true' }, attrs));
+  WEAVE.then(function (w) { if (w) s.append(svg('path', { d: w.outline(root) })) });
+  return s;
 }
 
 // ---------------------------------------------------------------- names
@@ -129,16 +192,30 @@ function named(marks, p) {
 function nameOf(m) { return m.name || t('(no name on file)', '(sem nome no arquivo)') }
 function classes(m) { return m.nice.length ? t('class ', 'classe ') + m.nice.join(', ') : '' }
 function gone(m) { return /extint|definitivamente arquivad|\bnulo\b|inexistente|indeferido \((sem|mantido)/i.test(m.status) }      // INPI's own words for a mark that can no longer block
+var WORDS = PT ? [] : [[/^registro de marca em vigor/i, 'registration in force'], [/^registro (de marca )?extinto/i, 'registration ended'], [/definitivamente arquivad/i, 'application archived for good'],
+  [/indeferid[oa] \((sem|mantid)/i, 'application refused for good'], [/recurso contra o indeferimento/i, 'application refused, an appeal is possible or pending'], [/^aguardando prazo de apresentação de oposição/i, 'application open for opposition'],
+  [/manifestação sobre oposição/i, 'application opposed'], [/exame de mérito/i, 'application waiting for a decision'], [/exigência de mérito/i, 'application waiting for an answer to INPI’s question'], [/fim de sobrestamento/i, 'application suspended'], [/^registro de marca nulo/i, 'registration annulled'],
+  [/recurso contra cancelamento/i, 'registration cancelled, an appeal is possible or pending'], [/concessão do registro/i, 'application approved, registration under way']];
+function status(m) { var w = WORDS.filter(function (x) { return x[0].test(m.status) })[0]; return w ? w[1] : m.status }      // INPI's words, in English where we have them
 function facts() { return [].slice.call(arguments).filter(Boolean).join('; ') }
 function markLine(p, mine, marks, note) {
   var m = named(marks, p);
-  return [h('b', null, nameOf(m)), ' ', h('span', { class: 'mono' }, p), h('small', null, facts(note, mine && reason(mine.name, m.name), classes(m), m.status))];
+  return [h('b', null, nameOf(m)), ' ', h('span', { class: 'mono' }, p), h('small', null, facts(note, mine && reason(mine.name, m.name), classes(m), status(m)))];
 }
 
 // ---------------------------------------------------------------- one application
-var out = document.getElementById('out'), asked = 0;
-function say() { out.textContent = ''; [].slice.call(arguments).forEach(function add(c) { if (Array.isArray(c)) c.forEach(add); else if (c != null && c !== false) out.append(c) }) }
-function box(kind, title) { return h('div', { class: 'box ' + kind }, h('h3', null, title), [].slice.call(arguments, 2)) }
+var out = document.getElementById('out'), tries = [].slice.call(document.querySelectorAll('[data-try]')), asked = 0;
+function say() {
+  out.parentNode.classList.add('asked'); out.textContent = '';
+  [].slice.call(arguments).forEach(function add(c) { if (Array.isArray(c)) c.forEach(add); else if (c != null && c !== false) out.append(c) });
+  var head = out.querySelector('h2'), sum = out.querySelector(head ? '.big' : 'p');      // a screen reader hears the gist, not the whole answer
+  document.getElementById('heard').textContent = [head, sum].map(function (n) { return n ? n.textContent : '' }).filter(Boolean).join('. ');
+}
+function side(title) { return h('div', { class: 'side' }, h('h2', null, title), [].slice.call(arguments, 1)) }
+function state() { return h('div', { class: 'state' }, [].slice.call(arguments)) }      // paper only: the heading left, the rest right
+function fact(title) { return h('div', { class: 'fact' }, title && h('h3', null, title), [].slice.call(arguments, 1)) }
+function big(text) { return h('p', { class: 'big' }, text) }
+function soft() { return h('p', { class: 'soft' }, [].slice.call(arguments)) }
 function p() { return h('p', null, [].slice.call(arguments)) }
 
 function get(url, how) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r[how]() }) }
@@ -157,68 +234,81 @@ function find(pid) {      // the record of an application in its part of the ind
 }
 function lookup(text) {
   var s = text.replace(/[\s.\-]/g, ''), me = ++asked;
-  if (!/^\d{9}$/.test(s) || +s === 0) return say(p(t('An application number has 9 digits, for example ', 'O número do pedido tem 9 dígitos, por exemplo '), h('span', { class: 'mono' }, M.examples[0] || '930000000'), '.'));
+  scrollTo(0, 0);
+  tries.forEach(function (b) { if (b.dataset.try === s) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') });
+  field.setAttribute('aria-invalid', !/^\d{9}$/.test(s) || +s === 0);
+  if (!/^\d{9}$/.test(s) || +s === 0) return say(state(side(t('That is not an application number', 'Esse não é um número de pedido')),
+    fact('', p(t('An application number has 9 digits, for example ', 'O número do pedido tem 9 dígitos, por exemplo '), h('span', { class: 'mono' }, M.examples[0] || '930000000'), '.'))));
   history.replaceState(null, '', '#' + s);
-  say(p(t('Looking…', 'Consultando…')));
+  say(h('p', { class: 'lede' }, t('Looking…', 'Consultando…')));
   find(+s).then(function (r) {
     if (me !== asked) return;
     if (!r) return missing(s);
     if (!r.end) return waiting(s, r);
     if (!r.row) return unopened(s, r);
     return get(BASE + 'd/' + r.end + '/' + r.part + '.json', 'json').then(function (d) { if (me === asked) decided(s, r, d) });
-  }).catch(function () { if (me === asked) say(p(t('The data did not load. Check your connection and try again.', 'Os dados não carregaram. Verifique a conexão e tente de novo.'))) });
+  }).catch(function () { if (me === asked) say(state(side(t('The data did not load', 'Os dados não carregaram')), fact('', p(t('Check your connection and try again.', 'Verifique a conexão e tente de novo.'))))) });
 }
 function missing(s) {
-  say(h('h2', null, t('We have no row for ', 'Não temos o pedido ') + s), p(t('The usual reasons:', 'Motivos mais comuns:')), h('ul', null,
+  say(state(side(t('We have no row for ', 'Não temos o pedido ') + s), fact(t('The usual reasons', 'Motivos mais comuns'), h('ul', null,
     h('li', null, t('INPI had closed or decided it by ' + gazette(M.first) + ', when we started.', 'O INPI já o tinha decidido ou encerrado até a ' + gazette(M.first) + ', quando começamos.')),
     h('li', null, t('It has not been published for opposition yet.', 'Ele ainda não foi publicado para oposição.')),
     h('li', null, t('It has no words to compare (a logo alone, a shape or a position mark), or it came through the Madrid system.', 'Ele não tem palavras para comparar (marca figurativa, tridimensional ou de posição), ou veio pelo Protocolo de Madri.')),
-    h('li', null, t('A digit is wrong.', 'Há um dígito errado.'))));
+    h('li', null, t('A digit is wrong.', 'Há um dígito errado.'))))));
 }
 function unopened(s, r) {
-  var when = gazette(r.end);
-  if (r.closed) return say(h('h2', null, t('Application ', 'Pedido ') + s), p(t('It was closed in ' + when + ' without a decision on the mark itself, so we do not grade it.', 'Foi encerrado na ' + when + ', sem decisão sobre a marca em si, e por isso não entra na nossa conferência.')));
-  say(h('h2', null, t('Application ', 'Pedido ') + s), p(t('INPI’s decision in ' + when + ': ', 'Decisão do INPI na ' + when + ': '), h('b', null, KINDS[r.kind][L]), '.'),
-    p(r.opposed ? t('Somebody opposed this application. We do not grade those, because the opposition itself can name the mark that blocks it.', 'Houve oposição a este pedido. Não conferimos esses casos, porque a própria oposição pode indicar a marca que impede o registro.') :
-      r.end > M.scored ? t('Our row for it opens when the scores of this gazette are out, on the Saturday after it.', 'Nossa estimativa para ele abre quando sair o resultado desta RPI, no sábado seguinte.') :
-      r.kind === 4 || r.kind > 4 ? t('We grade approvals, and refusals and suspensions over an earlier mark. This one is neither.', 'Conferimos deferimentos, e indeferimentos ou sobrestamentos por marca anterior. Este caso não é nenhum deles.') :
-      t('No row of ours was opened for it, so we cannot show what we had said.', 'Nenhuma linha nossa foi aberta para ele, e por isso não mostramos o que tínhamos dito.')));
+  var when = gazette(r.end), head = side(t('Application ', 'Pedido ') + s);
+  if (r.closed) return say(state(head, fact('', big(t('Closed without a decision on the mark', 'Encerrado sem decisão sobre a marca')),
+    p(t('It was closed in ' + when + ' without a decision on the mark itself, so we do not grade it.', 'Foi encerrado na ' + when + ', sem decisão sobre a marca em si, e por isso não entra na nossa conferência.')))));
+  say(state(head, fact(t('What INPI decided', 'O que o INPI decidiu'), big(cap(KINDS[r.kind][L])), soft(t('In ', 'Na ') + when + '.')),
+    fact(t('Our row for it is not open', 'Nossa linha para ele não está aberta'), p(r.opposed ? t('Somebody opposed this application. We do not grade those, because the opposition itself can name the mark that blocks it.', 'Houve oposição a este pedido. Não conferimos esses casos, porque a própria oposição pode indicar a marca que impede o registro.') :
+      r.end > M.scored ? t('It opens when the scores of this gazette are out, on the Saturday after it.', 'Ela abre quando sair o resultado desta RPI, no sábado seguinte.') :
+      r.kind >= 4 ? t('We grade approvals, and refusals and suspensions over an earlier mark. This one is neither.', 'Conferimos deferimentos, e indeferimentos ou sobrestamentos por marca anterior. Este caso não é nenhum deles.') :
+      t('No row of ours was opened for it, so we cannot show what we had said.', 'Nenhuma linha nossa foi aberta para ele, e por isso não mostramos o que tínhamos dito.')))));
 }
 
 function decided(s, r, d) {
   var x = d.r[s], hk = M.issues[r.end], seal = known(hk, x[1]), path = [], raw = atob(x[3]), lf = unleaf(x[2]);
   for (var i = 0; i < raw.length; i += 32) path.push(hex(raw.slice(i, i + 32).split('').map(function (c) { return c.charCodeAt(0) })));
   var ok = !!lf && !!seal && lf.p === s && sealOf(x[2], x[0], seal.n, path, hk, seal.bound) === seal.root;
-  if (!ok) return say(h('h2', null, t('Application ', 'Pedido ') + s), box('no', t('This row does not match its seal', 'Esta linha não confere com o registro'), p(t('So we show nothing from it. Please tell us.', 'Por isso não mostramos nada dela. Por favor, avise-nos.'))));
+  if (!ok) return say(state(side(t('Application ', 'Pedido ') + s), fact('', big(t('This row does not match its seal', 'Esta linha não confere com o lacre')), p(t('So we show nothing from it. Please tell us.', 'Por isso não mostramos nada dela. Por favor, avise-nos.')))));
   var me = named(d.m, s), cited = x[4], hits = cited.filter(function (c) { return lf.marks.indexOf(c) >= 0 }), blocked = r.kind === 2 || r.kind === 3;
   var receipt = { format: 'clearance-list/1', network: M.rehearsal ? null : 'test', netuid: M.rehearsal ? null : 756, hotkey: hk, week: x[1], n: seal.n, root: seal.root, bound: seal.bound,
     block: seal.block, sealed_at: null, rows: [{ p: s, i: x[0], leaf: x[2], path: path, decided: { issue: r.end, kind: Object.keys(KIND)[r.kind - 1], cited: cited } }], not_in_table: [], marks: {} };
   [s].concat(lf.marks, cited).forEach(function (q) { var m = named(d.m, q); receipt.marks[q] = m });
-  say(h('h2', null, nameOf(me)), p(t('Application ', 'Pedido '), h('span', { class: 'mono' }, s), classes(me) ? ', ' + classes(me) : ''),
-    h('div', { class: 'pair' },
-      box('', t('What we had sealed', 'O que tínhamos registrado'), h('p', { class: 'big' }, pct(lf.risk, 1)),
-        p(lf.marks.length ? t('risk of a conflict with an earlier mark. The average is ' + pct(M.average) + '.', 'de risco de conflito com marca anterior. A média é ' + pct(M.average) + '.') :
+  say(h('div', { class: 'head' }, h('h2', null, nameOf(me)), h('p', { class: 'who' }, t('Application ', 'Pedido '), h('span', { class: 'mono' }, s), classes(me) ? ', ' + classes(me) : '')),
+    h('div', { class: 'deal' },
+      h('div', { class: 'fall' }, h('div', { class: 'cloth' + RAW },      // before the decision it is cloth
+        h('div', { class: 'weft' }, weave(seal.root, { preserveAspectRatio: 'xMidYMid slice' }), h('h3', null, t('What we had sealed', 'O que tínhamos lacrado')), h('p', null, pct(lf.risk, 1))),
+        h('div', { class: 'hem' }, p(lf.marks.length ? t('risk of a conflict with an earlier mark. The average is ' + pct(M.average) + '.', 'de risco de conflito com marca anterior. A média é ' + pct(M.average) + '.') :
           t('This is the default. We had made no forecast of its own for this application.', 'Este é o valor padrão. Não tínhamos feito uma estimativa própria para este pedido.')),
-        h('p', { class: 'soft' }, t('Sealed after ' + gazette(x[1]) + ', in ', 'Registrado após a ' + gazette(x[1]) + ', no '), blockLink(seal.block), '.')),
-      box(blocked ? 'blocked' : '', t('What INPI decided', 'O que o INPI decidiu'), h('p', { class: 'big' }, KINDS[r.kind][L]),
+          p(t('Sealed after ' + gazette(x[1]) + ', in ', 'Lacrado após a ' + gazette(x[1]) + ', no '), blockLink(seal.block), '.'),
+          M.rehearsal && p(t('This was a rehearsal, so the cloth is not dyed.', 'Como foi um ensaio, o tecido não foi tingido.'))))),
+      h('div', { class: 'paper' }, h('h3', null, t('What INPI decided', 'O que o INPI decidiu')), big(cap(KINDS[r.kind][L])),      // after it, paper
         blocked && p(!lf.marks.length ? t('We had listed no marks for it.', 'Não tínhamos listado nenhuma marca para ele.') : !hits.length ? t('The cited mark was not on our list.', 'A marca citada não estava na nossa lista.') :
           t('The cited mark was number ' + (lf.marks.indexOf(hits[0]) + 1) + ' on our list.', 'A marca citada estava em ' + (lf.marks.indexOf(hits[0]) + 1) + 'º lugar na nossa lista.')),
-        h('p', { class: 'soft' }, t('In ', 'Na ') + gazette(r.end) + '.', r.opposed || r.kind > 3 ? t(' This row is open, but it does not count in the score', ' Esta linha está aberta, mas não conta na conferência') + (r.opposed ? t(', because the application was opposed.', ', porque houve oposição ao pedido.') : '.') : null))),
-    blocked && cited.length ? [h('h3', null, t('Cited by the examiner', 'Citadas pelo examinador')), h('ul', { class: 'marks' }, cited.map(function (c) {
-      var i = lf.marks.indexOf(c); return h('li', { class: i >= 0 ? 'hit' : null }, markLine(c, me, d.m, i >= 0 ? t('number ' + (i + 1) + ' on our list', i + 1 + 'º lugar na nossa lista') : lf.marks.length ? t('not on our list', 'fora da nossa lista') : '')) }))] : null,
-    lf.marks.length ? h('details', { open: blocked ? null : '' }, h('summary', null, t('The ' + lf.marks.length + ' marks we had listed, most likely first', 'As ' + lf.marks.length + ' marcas que tínhamos listado, da mais provável para a menos')),
-      h('ol', { class: 'marks' }, lf.marks.map(function (c) { return h('li', { class: cited.indexOf(c) >= 0 ? 'hit' : null }, markLine(c, me, d.m)) }))) : null,
-    h('div', { class: 'box yes' }, h('h3', null, t('Your browser checked it: this row was in the sealed table', 'Seu navegador conferiu: esta linha estava na tabela registrada')),
-      p(t('Row ' + num(x[0] + 1) + ' of ' + num(seal.n) + '. Its ' + path.length + ' hashes lead to the seal ', 'Linha ' + num(x[0] + 1) + ' de ' + num(seal.n) + '. Os ' + path.length + ' códigos da prova levam ao registro '), h('span', { class: 'mono' }, seal.root), '.'),
-      save(t('Save the proof', 'Salvar a prova'), 'clearance-' + s + '.json', JSON.stringify(receipt), 'application/json')));
+        soft(t('In ', 'Na ') + gazette(r.end) + '.', r.opposed || r.kind > 3 ? t(' This row is open, but it does not count in the score', ' Esta linha está aberta, mas não conta na conferência') + (r.opposed ? t(', because the application was opposed.', ', porque houve oposição ao pedido.') : '.') : null),
+        blocked && cited.length ? h('div', { class: 'marks' }, h('h3', null, t('Cited by the examiner', 'Citadas pelo examinador')), h('ul', { class: 'marks' }, cited.map(function (c) {
+          var i = lf.marks.indexOf(c); return h('li', null, markLine(c, me, d.m, i >= 0 ? t('number ' + (i + 1) + ' on our list', i + 1 + 'º lugar na nossa lista') : lf.marks.length ? t('not on our list', 'fora da nossa lista') : '')) }))) : null),
+      lf.marks.length ? h('details', { class: 'ours' + RAW, open: blocked ? '' : null }, h('summary', null, t('The ' + lf.marks.length + ' marks we had listed, most likely first', 'As ' + lf.marks.length + ' marcas que tínhamos listado, da mais provável para a menos')),
+        h('ol', { class: 'marks' }, lf.marks.map(function (c) { var hit = cited.indexOf(c) >= 0; return h('li', { class: hit ? 'hit' : null }, markLine(c, me, d.m, hit ? t('cited by the examiner', 'citada pelo examinador') : '')) }))) : null,
+      h('div', { class: 'proof' }, h('h3', null, t('Your browser checked it: this row was in the sealed table', 'Seu navegador conferiu: esta linha estava na tabela lacrada')), h('div', null,
+        p(t('Row ' + num(x[0] + 1) + ' of ' + num(seal.n) + '. The ' + path.length + ' hashes of its proof lead to the seal ', 'Linha ' + num(x[0] + 1) + ' de ' + num(seal.n) + '. Os ' + path.length + ' códigos da prova levam ao lacre '), h('span', { class: 'mono' }, seal.root), '.',
+          t(' The pattern on the cloth is that seal.', ' O desenho do tecido é feito com esse lacre.')),
+        save(t('Save the proof', 'Salvar a prova'), 'clearance-' + s + '.json', JSON.stringify(receipt), 'application/json')))));
 }
 
+function pace(age, T) {      // the time it has waited, against that of the decided ones; the sentence under it says the same
+  var end = 1.02 * Math.max(age, T[1]), at = function (x) { return (100 * x / end).toFixed(2) + '%' }, back = function (x) { return 'right:' + at(end - x) };
+  return h('div', { class: 'pace', 'aria-hidden': 'true' }, h('i', { style: 'width:' + at(age) }), h('u', { style: 'left:' + at(T[0]) + ';width:' + at(T[1] - T[0]) }),
+    h('b', { style: age > end / 2 ? back(age) : 'left:' + at(age) }, t('now', 'agora')), h('span', { style: back(T[1]) }, t('8 in 10 decisions came here', '8 em cada 10 decisões saíram aqui')));
+}
 function waiting(s, r) {
   var age = M.last - r.pub, g = r.opposed ? 'opposed' : 'plain', T = M.timing[g], A = M.question, q = r.question ? Math.min(M.last - r.question, A.archived.length - 1) : null, body = [];
   if (r.question) {
     var due = dayOf(r.question), open; due.setUTCDate(due.getUTCDate() + 60); open = due >= dayOf(M.last);
     var share = A.archived[q];
-    body.push(box(open ? 'no' : '', open ? t('INPI has asked a question, and the deadline is still open', 'Há uma exigência com prazo em aberto') : t('INPI asked a question about it', 'O INPI fez uma exigência'),
+    body.push(fact('', big(open ? t('INPI has asked a question, and the deadline is still open', 'Há uma exigência com prazo em aberto') : t('INPI asked a question about it', 'O INPI fez uma exigência')),
       p(t('The question came out in ' + gazette(r.question) + '. The answer is due within 60 days, so around ' + show(due) + '. Check the exact date at INPI. We cannot see whether it was answered.',
         'A exigência saiu na ' + gazette(r.question) + '. O prazo para responder é de 60 dias, ou seja, por volta de ' + show(due) + '. Confira a data exata no INPI. Não temos como ver se ela já foi respondida.')),
       p(q ? t('Of the applications that were still waiting ' + weeks(q) + ' after such a question, ' + pct(share) + ' were archived instead of decided.', 'Dos pedidos que ainda aguardavam ' + weeks(q) + ' depois de uma exigência, ' + pct(share) + ' foram arquivados em vez de decididos.') :
@@ -226,30 +316,30 @@ function waiting(s, r) {
   }
   var from = r.pub + T[0], to = r.pub + T[1], basis = t('Of the applications ' + (r.opposed ? 'with' : 'without') + ' an opposition that were decided in the last ' + M.timing.issues + ' gazettes, the middle 80% had waited ' + T[0] + ' to ' + T[1] + ' weeks since publication. This one has waited ' + weeks(age) + '.',
     'Entre os pedidos ' + (r.opposed ? 'com' : 'sem') + ' oposição decididos nas últimas ' + M.timing.issues + ' RPIs, os 80% centrais esperaram de ' + T[0] + ' a ' + T[1] + ' semanas desde a publicação. Este já esperou ' + weeks(age) + '.');
-  if (!r.question) body.push(box('', from > M.last ? t('A decision is likely between ' + show(dayOf(from)) + ' and ' + show(dayOf(to)), 'A decisão deve sair entre ' + show(dayOf(from)) + ' e ' + show(dayOf(to))) :
-    to > M.last ? t('A decision can come any week now', 'A decisão pode sair a qualquer semana') : t('It has waited longer than most', 'Este pedido já esperou mais que a maioria'),
-    p(basis), h('p', { class: 'soft' }, t('INPI’s pace can change.', 'O ritmo do INPI pode mudar.'))));
-  else if (M.last - r.question < A.weeks[1]) body.push(box('', t('When the decision may come', 'Quando a decisão pode sair'), p(t('Applications with such a question that were decided got their decision ' + A.weeks[0] + ' to ' + A.weeks[1] + ' weeks after it (the middle 80%).', 'Os pedidos com exigência que foram decididos tiveram a decisão de ' + A.weeks[0] + ' a ' + A.weeks[1] + ' semanas depois dela (os 80% centrais).'))));
-  else body.push(box('', t('It has waited longer than most', 'Este pedido já esperou mais que a maioria'), p(t('Of the applications with such a question that were decided, 9 in 10 got their decision within ' + A.weeks[1] + ' weeks of it. For this one it is already ' + (M.last - r.question) + '.', 'Dos pedidos com exigência que foram decididos, 9 em cada 10 tiveram a decisão em até ' + A.weeks[1] + ' semanas depois dela. Para este, já são ' + (M.last - r.question) + '.'))));
-  if (r.opposed) body.push(box('', t('Somebody has opposed it', 'Há oposição a este pedido'), p(t('We make no forecast of our own for opposed applications.', 'Não fazemos estimativa própria para pedidos com oposição.'))));
-  say(h('h2', null, t('Application ' + s + ' is still waiting', 'O pedido ' + s + ' ainda aguarda decisão')),
-    p(t('Published for opposition in ' + gazette(r.pub) + '. Status up to ' + gazette(M.last) + '.', 'Publicado para oposição na ' + gazette(r.pub) + '. Situação até a ' + gazette(M.last) + '.')), body,
-    r.pos !== 4294967295 && box('', t('Our row for it is sealed, and it stays closed for now', 'Nossa linha para ele está registrada e continua fechada'),
-      p(t('It is row ' + num(r.pos + 1) + ' of ' + num(M.table.n) + ' in the table sealed in ', 'É a linha ' + num(r.pos + 1) + ' de ' + num(M.table.n) + ' na tabela registrada no '), blockLink(M.table.block), '.'),
-      p(t('We do not show the risk of a waiting application here. A public list of weak applications would help the fraudsters who write to applicants. A firm can get the list of its own applications.',
-        'Não mostramos aqui o risco de um pedido em andamento. Uma lista pública de pedidos frágeis ajudaria os golpistas que escrevem a titulares. Um escritório pode receber a lista dos seus próprios pedidos.'))));
+  if (!r.question) body.push(fact('', big(from > M.last ? t('A decision is likely between ' + show(dayOf(from)) + ' and ' + show(dayOf(to)), 'A decisão deve sair entre ' + show(dayOf(from)) + ' e ' + show(dayOf(to))) :
+    to > M.last ? t('A decision can come any week now', 'A decisão pode sair a qualquer semana') : t('It has waited longer than most', 'Este pedido já esperou mais que a maioria')),
+    pace(age, T), p(basis), soft(t('INPI’s pace can change.', 'O ritmo do INPI pode mudar.'))));
+  else if (M.last - r.question < A.weeks[1]) body.push(fact(t('When the decision may come', 'Quando a decisão pode sair'), p(t('Applications with such a question that were decided got their decision ' + A.weeks[0] + ' to ' + A.weeks[1] + ' weeks after it (the middle 80%). Here that means between ' + show(dayOf(r.question + A.weeks[0])) + ' and ' + show(dayOf(r.question + A.weeks[1])) + '.', 'Os pedidos com exigência que foram decididos tiveram a decisão de ' + A.weeks[0] + ' a ' + A.weeks[1] + ' semanas depois dela (os 80% centrais). Neste caso, entre ' + show(dayOf(r.question + A.weeks[0])) + ' e ' + show(dayOf(r.question + A.weeks[1])) + '.'))));
+  else body.push(fact(t('It has waited longer than most', 'Este pedido já esperou mais que a maioria'), p(t('Of the applications with such a question that were decided, 9 in 10 got their decision within ' + A.weeks[1] + ' weeks of it. For this one it is already ' + (M.last - r.question) + '.', 'Dos pedidos com exigência que foram decididos, 9 em cada 10 tiveram a decisão em até ' + A.weeks[1] + ' semanas depois dela. Para este, já são ' + (M.last - r.question) + '.'))));
+  if (r.opposed) body.push(fact(t('Somebody has opposed it', 'Há oposição a este pedido'), p(t('We make no forecast of our own for opposed applications.', 'Não fazemos estimativa própria para pedidos com oposição.'))));
+  say(state(side(t('Application ' + s + ' is still waiting', 'O pedido ' + s + ' ainda aguarda decisão'),
+    h('p', { class: 'who' }, t('Published for opposition in ' + gazette(r.pub) + '. Status up to ' + gazette(M.last) + '.', 'Publicado para oposição na ' + gazette(r.pub) + '. Situação até a ' + gazette(M.last) + '.'))), body,
+    r.pos !== 4294967295 && fact(t('Our row for it is sealed, and it stays closed for now', 'Nossa linha para ele está lacrada e continua fechada'),
+      p(t('It is row ' + num(r.pos + 1) + ' of ' + num(M.table.n) + ' in the table sealed in ', 'É a linha ' + num(r.pos + 1) + ' de ' + num(M.table.n) + ' na tabela lacrada no '), blockLink(M.table.block), '.'),
+      p(t('We do not show the risk of a waiting application here. A public list of weak applications would help the fraudsters who write to applicants. A firm can get such a list only for its own applications, after we confirm who is asking.',
+        'Não mostramos aqui o risco de um pedido em andamento. Uma lista pública de pedidos frágeis ajudaria os golpistas que escrevem a titulares. Um escritório só pode receber a lista dos seus próprios pedidos, depois de confirmarmos quem está pedindo.')))));
 }
 
 // ---------------------------------------------------------------- a list from us
 function save(label, name, text, type) {
-  return h('button', { type: 'button', on: function () {
+  return h('button', { type: 'button', class: 'go', on: function () {
     var a = h('a', { href: URL.createObjectURL(new Blob([text], { type: type })), download: name });
     document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000);
   } }, label);
 }
 function cell(x) { x = String(x == null ? '' : x); return '"' + (/^[=+\-@\t\r]/.test(x) ? "'" + x : x).replace(/"/g, '""') + '"' }      // a spreadsheet must not run a mark's name
 function openList(d) {
-  var bad = function (why) { say(h('h2', null, t('This file cannot be used', 'Este arquivo não pode ser usado')), p(why)) };
+  var bad = function (why) { say(state(side(t('This file cannot be used', 'Este arquivo não pode ser usado')), fact('', p(why)))) };
   var hash = /^[0-9a-f]{64}$/, whole = Number.isInteger;
   if (!d || d.format !== 'clearance-list/1' || typeof d.hotkey !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{40,60}$/.test(d.hotkey) || !whole(d.week) || !whole(d.n) || !hash.test(d.root) || typeof d.bound !== 'boolean' || !Array.isArray(d.rows))
     return bad(t('It is not a list from Clearance.', 'Não é uma lista da Clearance.'));
@@ -260,30 +350,30 @@ function openList(d) {
     seen[r.p] = 1; rows.push({ p: r.p, risk: lf.risk, marks: lf.marks, own: Array.isArray(r.own) ? r.own : [], decided: r.decided && KIND[r.decided.kind] && whole(r.decided.issue) && Array.isArray(r.decided.cited) ? r.decided : null });
   });
   if (!d.rows.length) return bad(t('It holds no application.', 'Ele não tem nenhum pedido.'));
-  if (wrong) return bad(t(wrong + ' of its ' + d.rows.length + ' rows do not match the seal. The file was changed or damaged, so we show nothing from it.', wrong + ' das ' + d.rows.length + ' linhas não conferem com o registro. O arquivo foi alterado ou está danificado, e por isso não mostramos nada dele.'));
+  if (wrong) return bad(t(wrong + ' of its ' + d.rows.length + (wrong === 1 ? ' rows does' : ' rows do') + ' not match the seal. The file was changed or damaged, so we show nothing from it.', wrong + ' das ' + d.rows.length + (wrong === 1 ? ' linhas não confere' : ' linhas não conferem') + ' com o lacre. O arquivo foi alterado ou está danificado, e por isso não mostramos nada dele.'));
   var k = known(d.hotkey, d.week), same = !!k && k.root === d.root && k.n === d.n && k.bound === d.bound, own = rows.filter(function (r) { return r.marks.length }), rest = rows.length - own.length;
-  if (!same && !d.bound) return bad(t('Its seal is not one that this page knows.', 'O registro dele não é um dos que esta página conhece.'));
+  if (!same && !d.bound) return bad(t('Its seal is not one that this page knows.', 'O lacre dele não é um dos que esta página conhece.'));
   own.sort(function (a, b) { return b.risk - a.risk || (a.p < b.p ? -1 : 1) });
   var some = own.some(function (r) { return r.decided }), kind = function (r) { return r.decided ? KINDS[KIND[r.decided.kind]][L] : '' };
   var csv = [[t('risk', 'risco'), t('application', 'pedido'), t('mark', 'marca'), t('class', 'classe'), t('decision', 'decisão'), t('earlier marks', 'marcas anteriores')]].concat(own.map(function (r) {
     var m = named(d.marks, r.p); return [pct(r.risk, 1), r.p, m.name, m.nice.join(' '), kind(r), r.marks.map(function (c) { return c + ' ' + named(d.marks, c).name }).join(' | ')] })).map(function (r) { return r.map(cell).join(';') }).join('\r\n');
   function line(r) {
     var top = r.marks.filter(function (c) { return !gone(named(d.marks, c)) }).slice(0, 3), more = r.marks.filter(function (c) { return top.indexOf(c) < 0 });
-    var me = named(d.marks, r.p), li = function (c) { return h('li', { class: r.decided && r.decided.cited.indexOf(c) >= 0 ? 'hit' : null }, markLine(c, me, d.marks, r.own.indexOf(c) >= 0 ? t('same owner', 'mesmo titular') : '')) };
+    var me = named(d.marks, r.p), li = function (c) { var hit = r.decided && r.decided.cited.indexOf(c) >= 0; return h('li', null, markLine(c, me, d.marks, facts(hit && t('cited by the examiner', 'citada pelo examinador'), r.own.indexOf(c) >= 0 && t('same owner', 'mesmo titular')))) };
     return h('tr', null, h('td', { class: 'n' }, h('b', null, pct(r.risk))), h('td', null, h('b', null, nameOf(me)), h('small', null, r.p + (classes(me) ? ', ' + classes(me) : ''))),
       some ? h('td', null, r.decided ? [KINDS[KIND[r.decided.kind]][L], h('small', null, gazette(r.decided.issue))] : t('waiting', 'aguarda')) : null,
       h('td', null, top.length ? h('ol', { class: 'marks' }, top.map(li)) : h('small', null, t('None of the marks on our list is still in force.', 'Nenhuma marca da nossa lista continua em vigor.')),
         more.length ? h('details', null, h('summary', null, t('more', 'mais')), h('ol', { class: 'marks' }, more.map(li))) : null));
   }
-  say(h('h2', null, t(num(rows.length) + ' applications, forecasts made after ', num(rows.length) + ' pedidos, estimativas feitas após a ') + gazette(d.week)),
-    h('div', { class: 'box ' + (same ? 'yes' : 'no') }, h('h3', null, same ? t('Every row matches the seal', 'Todas as linhas conferem com o registro') : t('Every row matches the seal in the file, but this page does not know that seal', 'Todas as linhas conferem com o registro do arquivo, mas esta página não conhece esse registro')),
-      same ? p(t('These forecasts were in the table sealed in ', 'Estas estimativas estavam na tabela registrada no '), blockLink(k.block), t('. Nobody has changed them since.', '. Ninguém as alterou desde então.')) :
+  say(state(side(t(num(rows.length) + (rows.length === 1 ? ' application, forecast made after ' : ' applications, forecasts made after '), num(rows.length) + (rows.length === 1 ? ' pedido, estimativa feita após a ' : ' pedidos, estimativas feitas após a ')) + gazette(d.week), same && weave(d.root, { class: 'swatch cloth' + RAW })),
+    fact(same ? t('Every row matches the seal', 'Todas as linhas conferem com o lacre') : t('Every row matches the seal in the file, but this page does not know that seal', 'Todas as linhas conferem com o lacre do arquivo, mas esta página não conhece esse lacre'),
+      same ? p(t('These forecasts were in the table sealed in ', 'Estas estimativas estavam na tabela lacrada no '), blockLink(k.block), t('. Nobody has changed them since.', '. Ninguém as alterou desde então.')) :
         p(t('Ask the chain: ', 'Consulte a rede: '), h('span', { class: 'mono' }, 'python -m clearance.deliver check ' + t('list', 'lista') + '.json --network test --netuid 756')),
-      h('p', { class: 'soft' }, t('The file stayed on your computer.', 'O arquivo não saiu do seu computador.'))),
-    p(t('The risk is the chance of a refusal or a suspension over an earlier mark. The average is ' + pct(M.average) + '. It is a statistic and does not replace a lawyer’s reading.', 'O risco é a chance de indeferimento ou sobrestamento por marca anterior. A média é ' + pct(M.average) + '. É estatística e não substitui a análise de um profissional.')),
-    h('div', { class: 'noprint' }, h('button', { type: 'button', on: function () { print() } }, t('Print or save as PDF', 'Imprimir ou salvar em PDF')),
-      save(t('Save as a spreadsheet (CSV)', 'Salvar em planilha (CSV)'), 'clearance-' + d.week + '.csv', '\ufeff' + csv, 'text/csv')),
-    own.length ? h('div', { class: 'wrap' }, h('table', null, h('thead', null, h('tr', null, [t('Risk', 'Risco'), t('Application', 'Pedido')].concat(some ? [t('Decision', 'Decisão')] : [], [t('Earlier marks most likely to be cited', 'Marcas anteriores com mais chance de citação')]).map(function (x) { return h('th', { scope: 'col' }, x) }))),
+      soft(t('The file stayed on your computer.', 'O arquivo não saiu do seu computador.'))),
+    fact(t('How to read the risk', 'Como ler o risco'), p(t('The risk is the chance of a refusal or a suspension over an earlier mark. The average is ' + pct(M.average) + '. It is a statistic and does not replace a lawyer’s reading.', 'O risco é a chance de indeferimento ou sobrestamento por marca anterior. A média é ' + pct(M.average) + '. É estatística e não substitui a análise de um profissional.')),
+      h('div', { class: 'acts noprint' }, h('button', { type: 'button', class: 'btn', on: function () { print() } }, h('span', null, t('Print or save as PDF', 'Imprimir ou salvar em PDF'))),
+        save(t('Save as a spreadsheet (CSV)', 'Salvar em planilha (CSV)'), 'clearance-' + d.week + '.csv', '\ufeff' + csv, 'text/csv')))),
+    own.length ? h('div', { class: 'wrap list' }, h('table', null, h('thead', null, h('tr', null, [t('Risk', 'Risco'), t('Application', 'Pedido')].concat(some ? [t('Decision', 'Decisão')] : [], [t('Earlier marks most likely to be cited', 'Marcas anteriores com mais chance de citação')]).map(function (x) { return h('th', { scope: 'col' }, x) }))),
       h('tbody', null, own.map(line)))) : null,
     rest ? p(t((rest === 1 ? 'One more application has' : num(rest) + ' more applications have') + ' no forecast of their own yet: too far from a decision, or opposed.', (rest === 1 ? 'Mais um pedido ainda não tem' : 'Mais ' + num(rest) + ' pedidos ainda não têm') + ' estimativa própria: estão longe do exame ou têm oposição.')) : null,
     Array.isArray(d.not_in_table) && d.not_in_table.length ? p(t('Not in our table: ', 'Fora da nossa tabela: '), h('span', { class: 'mono' }, d.not_in_table.slice(0, 200).map(String).join(', ')), '.') : null);
@@ -296,15 +386,22 @@ function read(file) {
 }
 
 // ---------------------------------------------------------------- the form
-document.getElementById('ask').addEventListener('submit', function (x) { x.preventDefault(); lookup(document.getElementById('number').value) });
+var field = document.getElementById('number');
+document.getElementById('ask').addEventListener('submit', function (x) { x.preventDefault(); if (matchMedia('(pointer:coarse)').matches) field.blur(); lookup(field.value) });      // the keyboard would hide the answer
+field.addEventListener('input', function () { field.removeAttribute('aria-invalid'); var c = field.value.replace(/[\s.\-]/g, ''); if (c !== field.value) field.value = c });      // 939.979.837 fills the nine places too
 document.getElementById('file').addEventListener('change', function () { read(this.files[0]); this.value = '' });
-[].forEach.call(document.querySelectorAll('[data-try]'), function (b) { b.addEventListener('click', function () { document.getElementById('number').value = b.dataset.try; lookup(b.dataset.try) }) });
-function fromHash() { var s = location.hash.slice(1); if (/^\d{9}$/.test(s)) { document.getElementById('number').value = s; lookup(s) } }
+tries.forEach(function (b) { b.addEventListener('click', function () { field.value = b.dataset.try; lookup(b.dataset.try) }) });
+function fromHash() { var s = location.hash.slice(1); if (/^\d{9}$/.test(s)) { field.value = s; lookup(s) } }
 addEventListener('hashchange', fromHash);
 document.getElementById('app').hidden = false; fromHash();
-})();</script></main><footer><div class="in"><p>Feito com dados públicos do INPI e sem vínculo com o INPI. Nunca cobramos nem procuramos titulares de marcas.</p>
-<p>Encontrou um erro, ou algo sobre você? <a href="https://github.com/OoJae/clearance-subnet/issues">Avise-nos</a>: nós corrigimos, e retiramos um nome em até sete dias se você pedir.</p></div></footer><script>
+})();</script></main><footer class="foot onred"><div class="in"><svg class="sym" viewBox="0 0 32 32" aria-hidden="true"><path fill="#EDF0F3" d="M32 0H16A16 16 0 0 0 16 32H32V26H16A10 10 0 0 1 16 6H32Z"/><path fill="#FFC9BE" d="M32 9H16A7 7 0 0 0 16 23H32Z"/></svg><p>Feito com dados públicos do INPI e sem vínculo com o INPI. Nunca cobramos nem procuramos titulares de marcas.</p>
+<p>Encontrou um erro, ou algo sobre você? <a href="https://github.com/OoJae/clearance-subnet/issues">Avise-nos</a>: nós corrigimos, e retiramos um nome em até sete dias se você pedir.</p>
+<p class="links"><a href="https://github.com/OoJae/clearance-subnet">Código</a> <a href="https://github.com/OoJae/clearance-reveals">Linhas abertas</a> <a href="../evidence.html">Evidências (em inglês)</a> <a href="../check.html">Testar a prova (em inglês)</a></p></div></footer><script>
 (function(){var b=document.getElementById('next');if(!b)return;var due=JSON.parse(b.dataset.due),now=Date.now(),i=0;while(i<due.length&&Date.parse(due[i].t)<now)i++;
 var late=i>0&&due[i-1].n>+b.dataset.shown&&now-Date.parse(due[i-1].t)>43200000;if(late){document.getElementById('late').hidden=false}
 if(i<due.length){document.getElementById('nextwhen').textContent=due[i].text}else{document.getElementById('nextline').hidden=true}})();
-</script></body></html>
+</script><script>(function(){var r=[].slice.call(document.querySelectorAll('[data-rise]'));function all(){r.forEach(function(x){x.classList.add('seen')})}
+if(!('IntersectionObserver'in window)){all();return}var o=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('seen');o.unobserve(x.target)}})},{rootMargin:'0px 0px -14% 0px'});r.forEach(function(x){o.observe(x)});addEventListener('beforeprint',all);
+var d=document.querySelector('.rail details');if(d){d.addEventListener('click',function(k){if(k.target.closest('nav a'))d.open=false});d.addEventListener('focusout',function(k){if(k.relatedTarget&&!d.contains(k.relatedTarget))d.open=false});
+addEventListener('keydown',function(k){if(k.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});addEventListener('pointerdown',function(k){if(d.open&&!d.contains(k.target))d.open=false})}
+var h=document.querySelector('.still');if(h){var c=document.documentElement.classList,s=function(){h.setAttribute('aria-pressed',c.contains('held'))};h.hidden=matchMedia('(prefers-reduced-motion:reduce)').matches;s();h.addEventListener('click',function(){c.toggle('held');try{localStorage.setItem('held',c.contains('held')?'1':'0')}catch(e){}s();dispatchEvent(new Event('held'))})}})();</script></body></html>
