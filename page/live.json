@@ -1,7 +1,7 @@
 {
  "netuid": 756,
- "read_at_block": 8768703,
- "read_at": "2026-12-29 18:25",
+ "read_at_block": 8795259,
+ "read_at": "2027-01-02 10:56",
  "seals": [
   {
    "week": 2920,
@@ -102,6 +102,36 @@
    "time": "2026-12-25 11:49",
    "root": "4d10576fde0f478cacc5bf47d7758da7c65fc28106da831f3d64c584446c3327",
    "rows": 648717
+  },
+  {
+   "week": 2921,
+   "uid": 5,
+   "hotkey": "5GjXDawqa6oE7v7CdwndPMDZQHNNehNNBGcA38BpWY3mYmhe",
+   "kind": "miner",
+   "block": 8775630,
+   "time": "2026-12-30 17:31",
+   "root": "6148faae9557fa3a2adcb59e16bd05324594b64ae41950aed2d5d8bef115181f",
+   "rows": 650076
+  },
+  {
+   "week": 2921,
+   "uid": 6,
+   "hotkey": "5EXFQDa1mmhfUA3X7dpA6agH9iaFNSSCX7wztkbqo2nA8Wic",
+   "kind": "miner",
+   "block": 8773133,
+   "time": "2026-12-30 09:11",
+   "root": "400bc3cc134d5bbc132b3568eaf56bc1ad4e4cd9cd1eccb8ba9f13f1b24c8aa5",
+   "rows": 650076
+  },
+  {
+   "week": 2921,
+   "uid": 7,
+   "hotkey": "5E7shBpWMHEvRvqioNwtzmC8aQ3gUc1zH28d2ej41LwEAAGF",
+   "kind": "miner",
+   "block": 8782434,
+   "time": "2026-12-31 16:11",
+   "root": "56bd559b6990e27094d131acaa27646c682edf1bc99ca8fe01a25ff48bdae7dc",
+   "rows": 650076
   }
  ]
 }

@@ -48,10 +48,11 @@ html.live .words{z-index:2}html.live .on .words{z-index:3}html:not(.live) .strip
 .first .slip{position:static;margin:20px calc(var(--m)*-1) calc(clamp(26px,5.5svh,64px)*-1);padding:14px var(--m) 18px;font-size:.92rem}.first .slip .big{font-size:1.2rem;margin-bottom:.25em}.first .slip .soft{display:none}.words .lede{font-size:1.06rem}.first h1,.first .lede,.crown .lede,.crown h2,.crown .acts{max-width:74vw}.words .btn>span{padding:0 17px}.first .acts{margin-top:1rem;gap:8px 24px}
 .first h1{font-size:clamp(2.6rem,1.8rem + 3.4vw,5.7rem)}.space>*{padding:0 17px 0 52px}.whole,.row1{align-content:end}.whole h2,.row1 h2{font-size:1.85rem}.whole p,.row1 p{font-size:1rem;line-height:1.42;margin-bottom:.6em}.whole .label{display:none}.seals{margin:8px 0 6px;gap:8px}.seals small{font-size:.68rem}
 .words>.eye{left:50%;top:max(27.5%,calc(13.1% + 30vw));width:48vw}.eye p{font-size:1.14rem}.pair>.slip+.slip{margin-top:0}.pair{row-gap:12px}.words>.strip{left:auto;right:19vw;max-width:58vw;padding:0;text-align:right}}
-@media(max-width:760px) and (max-height:760px){.whole p:not(:first-of-type),.whole .seals{display:none}.whole h2{padding-top:14px}.first h1{font-size:2.05rem}.first .lede{font-size:1rem;line-height:1.38}.first .slip p:nth-of-type(2){display:none}.space>*{padding:0 22px 0 56px}}
+@media(max-width:760px) and (max-height:830px){.whole p:not(:first-of-type),.whole .seals{display:none}.whole h2{padding-top:14px}}
+@media(max-width:760px) and (max-height:760px){.first h1{font-size:2.05rem}.first .lede{font-size:1rem;line-height:1.38}.first .slip p:nth-of-type(2){display:none}.space>*{padding:0 22px 0 56px}}
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(2rem,9.5svh,4rem)}.words h2{font-size:clamp(1.7rem,8svh,3rem)}.words .lede{font-size:1.05rem}}
 @media(max-height:560px),(max-width:760px) and (min-aspect-ratio:4/5){.ch{min-height:0;background:var(--paper)}.ch.onred{background:var(--deep)}.ch>picture,.ch.end,.words>.strip{display:none}.words{padding-top:44px;padding-bottom:44px}.words.first{padding-top:calc(var(--rail) + 28px)}.words>*,.words>.eye,.first .slip,.pair>.slip,.pair>.slip+.slip,.pair>.tag,.space>*{grid-column:1/-1;position:static;transform:none;width:auto;max-width:none;text-align:left;color:inherit;margin-right:0}.space{text-align:left;justify-items:start}.words .slip{color:var(--iron);padding:18px 20px;margin:18px 0 0}.whole .seals{max-width:480px}}
-@media print{html .stage,.ch.end,.ch>picture,.words .acts{display:none!important}.story,html .chapters{margin:0!important}html .ch,html.live .ch{height:auto!important;min-height:0!important;color:var(--iron);break-inside:avoid;display:block!important}html .words,html.live .words{position:static!important;height:auto!important;display:block;padding:0 var(--m) 28px!important}html .words>*,html.live .words>*{position:static!important;opacity:1!important;transform:none!important;width:auto!important;max-width:none!important;margin:0 0 12px!important;color:var(--iron);text-align:left!important}html .ln>span{transform:none!important}.words .seals{max-width:420px!important}}
+@media print{html.live .story+.sheet{margin-top:0;padding-top:clamp(30px,6vw,80px)}html .stage,.ch.end,.ch>picture,.words .acts{display:none!important}.story,html .chapters{margin:0!important}html .ch,html.live .ch{height:auto!important;min-height:0!important;color:var(--iron);break-inside:avoid;display:block!important}html .words,html.live .words{position:static!important;height:auto!important;display:block;padding:0 var(--m) 28px!important}html .words>*,html.live .words>*{position:static!important;opacity:1!important;transform:none!important;width:auto!important;max-width:none!important;margin:0 0 12px!important;color:var(--iron);text-align:left!important}html .ln>span{transform:none!important}.words .seals{max-width:420px!important}}
 .hung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,48px);border-top:10px solid var(--iron);height:clamp(330px,46vw,640px)}.hung>div{position:relative}.hung i{display:block;height:calc(var(--v)/50*82%);background:#A19D96 url("static/raw.svg") 50% 0/clamp(150px,15vw,230px);box-shadow:0 14px 22px -14px rgb(42 19 32/.55);transform-origin:top}
 .hung b{display:block;font:640 clamp(2.2rem,5.6vw,5.6rem)/.9 var(--display);letter-spacing:-.045em;margin-top:.22em}.hung span{display:block;font-size:.98rem;line-height:1.3;margin-top:.35em}
 html.js .hung i[data-rise]{opacity:1;transform:scaleY(.04);transition:transform 1.1s var(--out);transition-delay:calc(var(--i)*.1s)}html.js .hung i.seen{transform:none}
@@ -94,6 +95,8 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
         raise SystemExit(f"the cloth of the story is {warp} x {picks} threads: a table of {left['rows']:,} rows does not fill it")
     name = lambda s: M.get(s["hotkey"], {}).get("name", {}).get("en", "Independent miner")      # noqa: E731
     same = [name(s) for s in week if s["root"] == left["root"] and s is not left]
+    own = [s for s in week if s["kind"] != "miner"]      # the row has place for these; the others are counted in words
+    theirs = len(week) - len(own)
     ours, keys = sum(m["kind"] != "miner" for m in M.values()), len(M)
     due = B.results_due("en")
     soon = next((d for d in due if d["n"] > shown), due[-1])      # a script picks by the clock; without one this stands
@@ -102,7 +105,7 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
 
     head = f"""<section class="ch onred" id="top">{still(0, True)}<div class="words first">
 <h1>{lines("Sealed before", "the decision.", "Graded by the", "government gazette.")}</h1>
-<p class="lede" style="--i:3">Every week, miners on this Bittensor subnet forecast which of about 650,000 trademark applications in Brazil will be blocked by an earlier mark. The forecasts are locked on chain first. Then the government decides.</p>
+<p class="lede" style="--i:3">Every week, miners on this Bittensor subnet forecast which of about 650,000 trademark applications in Brazil will be blocked by an earlier mark. A fingerprint of the forecasts goes on chain first. Then the government decides.</p>
 <div class="acts" style="--i:4">{theme.button("check.html", "Try to change a sealed forecast")}<a class="go" href="#accuracy">Skip to the evidence</a></div>
 <div class="slip next" id="next" style="--i:6" data-shown="{shown}" data-due="{e(json.dumps(due))}"><p class="big">The answer key is printed every Tuesday.</p>
 <p>By the trademark office itself, in Brazil’s <span lang="pt">Revista da Propriedade Industrial</span>. We have no link to the office and no say in its decisions.</p>
@@ -114,9 +117,9 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
         chapter(1, "space ink", f"""<h2>{lines("This space is", "called clearance.")}</h2>
 <p class="lede" style="--i:2">A new trademark must keep this distance from every earlier one. When it comes too close, the office refuses or suspends it. That happened in {B.p0(N["conflict_rate"])} of the decisions that we replayed.</p>""", red=False),
         chapter(2, "whole ink", f"""<h2>{lines("One cloth is one", "sealed table.")}</h2>
-<p style="--i:2">Each miner fills one row for every waiting application: a risk, and up to ten earlier marks that the examiner may cite. In our own table for week 2920, 70% of the rows hold only one default risk. By Saturday 03:00 UTC, the table’s fingerprint goes on chain. The pattern is that fingerprint. Change one forecast and it becomes another cloth.</p>
-<ul class="seals" style="--i:3;--n:{len(week)}">{"".join(f'<li>{swatch(s["root"], e(name(s)))}<small>{e(name(s))}</small></li>' for s in week)}</ul>
-<p style="--i:4">{f"Two of these are the same: the copier copied our model. A seal is tied to its owner’s key, so the copy fails." if same else "Every one is different, because every table is."}</p>
+<p style="--i:2">Each miner fills one row for every waiting application: a risk, and up to ten earlier marks that the examiner may cite. In our table for week 2920, 70% of the rows hold one default risk. By Saturday 03:00 UTC, its fingerprint goes on chain. The pattern is that fingerprint: change one forecast and the cloth changes.</p>
+<ul class="seals" style="--i:3;--n:{len(own)}">{"".join(f'<li>{swatch(s["root"], e(name(s)))}<small>{e(name(s))}</small></li>' for s in own)}</ul>
+<p style="--i:4">{f"Two are the same: the copier copied our model. A seal is tied to its owner’s key, so the copy fails." if same else "Every one is different, because every table is."}{f" {B.WORDS[theirs]} more came from miners we do not run." if theirs > 1 else ""}</p>
 <p class="label" style="--i:5">Week {STORY_WEEK}, our model. {left["rows"]:,} rows = {warp} × {picks} threads. Seal {left["root"][:12]}…</p>""", ident="how", red=False),
         chapter(3, "row1", f"""<h2>{lines("One crossing is", "one application.")}</h2>
 <p class="lede" style="--i:2">When the office decides it, a public random number picks which of the last twelve tables is graded. The miner opens that one row and proves that it was in the sealed table.</p>
@@ -125,13 +128,13 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
 <div class="slip raw" style="--i:1"><p class="label">Our forecast</p><p class="big">{100 * ex["risk"]:.0f}% risk of a conflict, and ten earlier marks</p><p>{e(ex["name"])}, application {ex["p"]}, class {ex["cls"]}</p></div>
 <div class="slip" style="--i:4"><p class="label">The gazette, issue {N["examples"]["issue"]}</p><p class="big">Refused over an earlier mark</p><p>The examiner cited a mark that was number {ex["rank"]} on our list. In the replay, one of the cited marks was among our ten in {B.p0(N["r1"]["any_of_ten"])} of conflicts.</p></div>""", red=False),
         chapter(5, "crown", f"""<h2>{lines("A challenger has to", "clear the leader", "by 3%.")}</h2>
-<p class="lede" style="--i:3">With that much less error, a miner takes the crown and all the weight. With less, nothing changes hands. Anyone can try: the data, the code and a working forecaster are public.</p>
+<p class="lede" style="--i:3">With that much less error, a miner takes the crown and all the miners’ pay. With less, nothing changes hands. On testnet the coin has no money value. The data, the code and a working forecaster are public.</p>
 <div class="acts" style="--i:4">{theme.button(f"{B.REPO}/blob/main/docs/MINER.md", "Start mining")}<a class="go" href="how.html">How the scoring works</a></div>
 <div class="strip" style="--i:5"><p>The white strip is exactly 3% of your screen.</p></div>"""),
         chapter(6, "back", f"""<h2>{lines("Now look at the back.")}</h2>
 <ul style="--i:2"><li>No firm uses it yet. <small>Nobody has told us that they would pay. We launch on mainnet only if firms use it.</small></li>
-<li>We run the only validator, and {B.WORDS[ours].lower()} of the {B.WORDS[keys].lower()} registered keys. <small>Three of those attack the subnet on purpose. You can recompute every score without us.</small></li>
-<li>{"Every accuracy number so far is a replay." if not live else "Most accuracy numbers are a replay."} <small>{"The first live week has not been scored yet." if not live else "Live weeks are few so far, and they only test forecasts made one to three weeks ahead."}</small></li></ul>
+<li>We run the only validator, and {B.WORDS[ours].lower()} of the {B.WORDS[keys].lower()} registered keys. <small>Three of those attack the subnet on purpose. You can recompute every score yourself.</small></li>
+<li>{"Every accuracy number so far is a replay." if not live else "Most accuracy numbers are a replay."} <small>{"The first live week has not been scored yet." if not live else ("Only one live week has been scored" if len(F) == 1 else "Live weeks are few so far") + ", and January only tests forecasts made one to three weeks ahead."}</small></li></ul>
 <div class="acts" style="--i:4">{theme.button("evidence.html#doubts", "Everything you should doubt")}</div>""", ident="doubts"),
         f'<section class="ch end">{still(7)}</section>',
     ]
@@ -146,8 +149,8 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
     accuracy = f"""<section class="sheet" id="accuracy"><div class="in"><div class="side"><span class="tag replay">Replay, not live results</span><h2 data-rise>It shows what to check first</h2></div>
 <p class="lede" data-rise>We replayed {N["decisions"]:,} real decisions from {N["issues"][1] - N["issues"][0] + 1} weekly gazettes. The model saw only what was public before each decision. Of every 100 applications, this many were blocked by an earlier mark, which means refused or suspended:</p>
 <div class="wideart"><div class="hung">{"".join(f'<div><i style="--v:{100 * v:.1f};--i:{i}" data-rise></i><b>{100 * v:.0f}</b><span>{x}</span></div>' for i, (x, v) in enumerate((("in the tenth that we rated riskiest", t[0]), (f"of all {N['decisions']:,}", N["conflict_rate"]), ("in the tenth that we rated safest", t[-1]))))}</div></div></div></section>
-<section class="sheet"><div class="in"><div class="side"><h2 data-rise>It names the marks that block them</h2></div>
-<p data-rise>When an application was blocked, how often was a mark that the examiner cited among the ten we listed?</p>{B.bars(look, .75)}
+<section class="sheet"><div class="in"><div class="side"><span class="tag replay">The same replay</span><h2 data-rise>It lists the marks that may block them</h2></div>
+<p data-rise>When an application was blocked, how often was a mark that the examiner cited among the ten we listed?</p>{B.bars(look, 1)}
 <p>It rarely says “this will be refused”: only {100 * N["above_half"]:.1f}% of its forecasts are above 50%. Checking the riskiest fifth finds {B.p0(N["riskiest_fifth_finds"])} of all conflicts, so {B.p0(1 - N["riskiest_fifth_finds"])} are outside it.</p>
 <p><a class="go" href="evidence.html">Ten random decisions, and every limit</a></p></div></section>"""
 
@@ -163,15 +166,15 @@ def body(N: dict, L: dict, S: dict | None, F: list[dict], M: dict, B) -> str:
 <p class="lede" data-rise>Week {STORY_WEEK} is the second week on chain, after 2920. {B.WORDS[n]} tables are sealed for it so far. {"An outside miner also sealed" if out == 1 else f"{out} outside miners also sealed"} week 2920: another hackathon team. We agreed to mine on each other’s subnets.</p>
 <div class="wideart"><ul class="weeks">{cards}</ul><p class="soft" style="margin-top:22px">Read from the chain at block {L["read_at_block"]:,} ({L["read_at"]} UTC). One of our test miners seals only after the gazette is out, to show that this fails. It is not here yet.</p></div></div></section>"""
 
-    attacks = f"""<section class="sheet" id="attacks"><div class="in"><div class="side"><h2 data-rise>Eight ways to cheat, none crowned</h2></div>
+    attacks = f"""<section class="sheet" id="attacks"><div class="in"><div class="side"><h2 data-rise>Eight attacks failed. One still works.</h2></div>
 <p class="lede" data-rise>We attacked our own rules for 104 replayed weeks: copying, hiding wrong rows, sealing late, knowing one trademark firm’s results in advance. Three attackers also run live on testnet.</p>
-<p>Two other teams found holes that we had missed, and we fixed them before the first live score: <a href="https://github.com/mryavascann/loophole">Loophole</a> and Swift Bot Labs. Three limits remain. The largest: a miner who knew three large classes in advance did win in our tests, in 5 of 8.</p>
+<p>Two other teams found holes that we had missed, and we fixed them before the first live score: <a href="https://github.com/mryavascann/loophole">Loophole</a> and Swift Bot Labs. One attack still works: a miner who knew every result in three large classes of goods in advance won 5 of our 8 tests. Two smaller limits remain too.</p>
 <p><a class="go" href="evidence.html#attacks">Every attack and what happened</a></p></div></section>"""
 
     url = f"{B.RAW}/{'verify' if live else 'rehearsal-2919'}"
     check = f"""<section class="sheet" id="check"><div class="in"><div class="side"><h2 data-rise>Do not take our word for it</h2></div><div class="ways">
 <div data-rise><div><h3>Change one digit</h3><p>{"Open a real sealed row" if live else "Open a row from our last rehearsal"} in your browser and try to change it. The cloth no longer matches.</p></div>{theme.button("check.html", "Try the proof")}</div>
-<div data-rise><div><h3>Look up an application</h3><p>{"What we had sealed" if live else "See it on a rehearsal: our row"}, next to what the office decided. While an application is waiting, we show no risk.</p></div>{theme.button("lookup.html", "Look up")}</div>
+<div data-rise><div><h3>Look up an application</h3><p>{"What we had sealed" if live else "See it on a rehearsal: our row"}, next to what the office decided. For a waiting application we show no risk in public. A firm gets the list of its own applications in private, and we are offering the first reports free.</p></div>{theme.button("lookup.html", "Look up")}</div>
 <div data-rise><div><h3>Recompute everything</h3><p>On a Mac or Linux computer with git and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, this downloads the public files, recomputes every score, the crown and the weights, and compares them with what the validator published. {"" if live else "Until the first live week is scored, it checks our last rehearsal, on a private chain. "}The last line must say <code>&quot;problems&quot;: 0</code>.</p></div></div>
 <pre style="margin-top:-14px">git clone {B.REPO} &amp;&amp; cd clearance-subnet
 uv run --isolated --no-project --python 3.12 --with numpy --with pandas --with pyarrow \\

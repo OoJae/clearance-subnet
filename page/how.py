@@ -99,7 +99,7 @@ def body(N: dict, L: dict, M: dict, B) -> str:
 
     pay = f"""<section class="sheet" id="pay"><div class="in"><div class="side"><h2 data-rise>The leader gets everything</h2></div>
 <p class="lede" data-rise>Weight decides who is paid. The leader has all of it until somebody beats it. Everyone else has none.</p>
-<p>The race starts with our baseline, a plain search for identical names. While it leads, no miner is paid, and the chain gives the miners’ share to the validator, which is ours. The chain also burns miner pay for keys under the owner’s wallet: we read that in its code, and we will publish what we see on chain.</p>
+<p>The race starts with our baseline, a plain search for identical names. While it leads, no miner is paid, and the chain gives the miners’ share to the validator, which is ours. The chain also burns miner pay for keys under the owner’s wallet: we read that in its code, and after the first live score our own model was credited while its balance stayed at zero.</p>
 <p>On the test network none of this has money value. We launch on mainnet only if firms use it.</p></div></section>
 <section class="sheet" id="start"><div class="in"><div class="side"><h2 data-rise>Start on a normal laptop</h2></div>
 <p class="lede" data-rise>The miner guide goes from a 112 MB download to a tested forecaster in about half an hour. You need a Mac or a Linux computer with 16 GB of memory, and no GPU.</p>

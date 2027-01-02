@@ -62,8 +62,8 @@ def main():
         live = [["2027-01-02 03:00 UTC", f"First live score, gazette {FIRST_ISSUE}", ""], ["2027-01-09 and 16", "Second and third live scores", ""]]
     elif F[-1]["n"] + 1 in due:
         live.append([due[F[-1]["n"] + 1], f'Next live score, gazette {F[-1]["n"] + 1}', ""])
-    n21 = sum(s["week"] == 2921 for s in L["seals"])
-    n21 = WORDS.get(n21, str(n21))
+    w21 = [s["kind"] for s in L["seals"] if s["week"] == 2921]
+    n21, out21 = (WORDS.get(n, str(n)) for n in (len(w21), w21.count("miner")))
     look = [("Exact name search", N["r0"]["any_of_ten"], p0(N["r0"]["any_of_ten"]))]
     if S:
         look.append(("Ordinary similarity search", S["value"], p0(S["value"])))
@@ -75,29 +75,29 @@ def main():
             ("132,455", "trademark applications were refused in Brazil in January to November 2026. That is 22% of all its decisions, for any reason."),
             ("17 months", "is about how long an application waits from filing to its first decision."),
             ("489", "representatives file 100 or more applications a year. They find out which of their files were refused when the gazette comes out.")])),
-        ("", f"""<div class="half"><h2>Which files to check first, and which mark will block them</h2><p>Each week, for the applications closest to a decision: the risk of a conflict, and the ten earlier marks the examiner is most likely to cite.</p>
+        ("", f"""<div class="half"><h2>Which files to check first, and which marks may block them</h2><p>Each week, for the applications closest to a decision: the risk of a conflict, and the ten earlier marks the examiner is most likely to cite.</p>
 <p class="soft small">This row is from a replay of past decisions, so its cloth is not dyed. A public random number picked the ten examples it comes from.</p></div>
 <div class="right" style="width:620px">{still("raw", cut="tall")}<div class="slip raw" style="margin:0 96px 0 48px"><p>Our forecast, one row of the weekly table</p><b>{100 * ex["risk"]:.0f}% risk of a conflict</b><p>{e(ex["name"])}<br>Application {ex["p"]}, class {ex["cls"]}</p></div>
 <div class="slip" style="margin:28px 48px 0 96px"><p>Published in the gazette</p><b>Refused over an earlier mark</b><p>The cited mark was number {ex["rank"]} on our list</p></div></div>"""),
-        ("", f"""<span class="tag replay">Replay of {N["decisions"]:,} decisions over two years</span><h2>It sorts the risk, and it names the marks</h2><div class="two"><div><p>Of every 100 applications, this many were blocked by an earlier mark, which means refused or suspended:</p>
+        ("", f"""<span class="tag replay">Replay of {N["decisions"]:,} decisions over two years</span><h2>It sorts the risk, and<br>it lists the marks</h2><div class="two"><div><p>Of every 100 applications, this many were blocked by an earlier mark, which means refused or suspended:</p>
 <div class="hung">{"".join(f'<div><i style="--v:{100 * v:.1f}"></i><b>{100 * v:.0f}</b><span>{x}</span></div>' for x, v in (("in the 10% rated riskiest", t[0]), (f"of all {N['decisions']:,}", N["conflict_rate"]), ("in the 10% rated safest", t[-1])))}</div></div>
-<div><p>When one was blocked, how often a cited mark was among the ten listed:</p>{bars(look, 0.6)}</div></div>"""),
+<div><p>When one was blocked, how often a cited mark was among the ten listed:</p>{bars(look, 1)}</div></div>"""),
         ("", """<div class="half" style="width:560px"><h2 style="font-size:46px">Nobody in the subnet writes the answer key</h2>""" + facts([
             ("Seal", "Every miner’s weekly table is fingerprinted on chain by Saturday 03:00 UTC."), ("Draw", "When the office decides a case, a public random beacon picks which of the last 12 tables is graded."),
             ("Reveal", "The miner opens that one row and proves it was in the table. Hiding it gets the worst score."), ("Score", "Honest probabilities and the best ranking give the lowest expected error."),
             ("Crown", "A challenger needs 3% less error, and the lead must survive leaving out any large trademark firm, any large applicant or its two best classes.")], "steps")
          + f"""</div><div class="right onred" style="width:600px">{still("3", "98% 50%")}<p class="eye">What was decided is printed in the gazette</p></div>"""),
-        ("", f"""<span class="tag replay">Replay of the full protocol, 104 weeks</span><h2>Eight attacks, none crowned</h2>{table(["Attack", "Result"], [
+        ("", f"""<span class="tag replay">Replay of the full protocol, 104 weeks</span><h2>Eight attacks failed. One still works.</h2>{table(["Attack", "Result"], [
 ["Copy the leader on a second key", "0 of 99 weekly tests won"], ["Know every outcome in the largest goods class in advance", "0 of 99. It would have passed 96 without our class rule"],
 ["Hide the rows it got wrong", "4,994 hidden rows got the worst score"], ["Seal after the decisions are out", "Every row rejected"]])}
-<div class="two after"><p>Two outside teams then found three holes that we had missed. All three were fixed before the first live score.</p><p><b>Known limit:</b> a miner who knows three large classes in advance won 5 of 8 tests.</p></div>"""),
+<div class="two after"><p>Two outside teams then found three holes that we had missed. All three were fixed before the first live score.</p><p><b>What still works:</b> a miner who knew every result in three large classes in advance won 5 of our 8 tests.</p></div>"""),
         ("", "<h2>Why this belongs on Bittensor</h2>" + facts([
             ("Outsiders can beat us.", "The best model takes all the weight, whoever wrote it, and ours is only the first to beat. The open model in our repository is a starting point for miners."),
             ("Nobody has to trust us.", "The seals, the draw and the scores are public, and one command recomputes every weight."),
             ("The answer key is free and never ends.", "Thousands of newly graded cases come out every Tuesday."), ("It runs on laptops.", "No GPU, for miners or for validators.")], "words")),
         ("", f"""<span class="tag live">Live on testnet, NetUID 756</span><h2>The first seals on chain</h2><div class="cloths" style="--w:{236 if len(live) < 3 else 196}px">{cloth(0, "The baseline seals week 2920")}{cloth(1, "Our model seals week 2920")}{cloth(5, "The first outside miner seals week 2920")}
 <ul class="due">{"".join(f'<li{"" if x else " class=raw"}><small>{w}</small><b>{what}</b>{x or "to come"}</li>' for w, what, x in live)}</ul></div>
-<p class="small soft" style="margin:22px 0 0;max-width:none">{n21} tables are sealed for week 2921 so far. The outside miner is a swap with another hackathon team. January tests forecasts made one to three weeks ahead. The full 12-week draw starts in March.</p>"""),
+<p class="small soft" style="margin:22px 0 0;max-width:none">{n21} tables were sealed for week 2921, {out21.lower()} of them by miners that we do not run. Two of those are swaps with other hackathon teams. January tests forecasts made one to three weeks ahead. The full 12-week draw starts in March.</p>"""),
         ("big", f"""<h2>First buyers: the 489 heavy filers</h2>{table(["", "What it does", "What it does not show"], [
 ["INPI’s own form", "Shows similar marks at filing, free", "A probability or a track record"], ["TrademarkIQ Signal", "Sells a risk score for Brazil, and says that it was tested on past decisions", "We found no published result"],
 ["Monitoring tools", "Send alerts from the gazette", "A forecast"]])}<div class="two after"><p>We test R$ 500 a month per firm. That price is our assumption. About 50 firms would cover the costs without emissions.</p>

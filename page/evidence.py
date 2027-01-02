@@ -89,7 +89,7 @@ def verdict(W: list[dict]) -> str:
     if boss == "owner":
         said = f"No miner has beaten a plain search for identical names yet. That search still leads, with an error of {lead:.3f}, and no miner is paid."
     else:
-        said = f"In the latest week the leader’s error was {lead:.3f}. A plain search for identical names had {base:.3f}. " + (
+        said = f"In the latest week the leader{', our own model,' if boss == 'r1' else ''} had an average error of {lead:.3f}. Zero is perfect. A plain search for identical names had {base:.3f}. " + (
             "The leader was no better than that search. This is a weak result." if less <= 0 else
             f"The leader had only {100 * less:.1f}% less error. This is a weak result." if less < .03 else f"The leader had {100 * less:.0f}% less error.")
     few = {1: " One week is little evidence.", 2: " Two weeks are little evidence.", 3: " Three weeks are little evidence."}
@@ -124,7 +124,7 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
 <p>It is our own test of a plain letter comparison: names that share the most three-letter pieces, inside the same goods class, among marks filed earlier. We ran it on {S["n"]:,} of these conflicts. On the same ones, our open model had {p0(S["open_model"]["any_of_ten"])} and exact names {p0(S["exact_name"]["any_of_ten"])}.</p>
 <p>The {p0(S["value"])} flatters it: it left out ended marks with a status list that was made later. Without that help it had {p0(S["every_mark"]["any_of_ten"])}. <a href="{blob}/audit/similarity_baseline.py">Read the script</a></p>""" if S else ""
     names = f"""<section class="sheet" id="marks"><div class="in"><div class="side"><h2 data-rise>How often the cited mark was on our list</h2></div>
-<p class="lede" data-rise>When an application was blocked, how often was a mark that the examiner cited among the ten we listed?</p>{B.bars(look, .75)}
+<p class="lede" data-rise>When an application was blocked, how often was a mark that the examiner cited among the ten we listed?</p>{B.bars(look, 1)}
 <p>The cited mark was in first place in {p0(N["r1"]["first"])} of cases. The open model is in <a href="{blob}/clearance/miner/forecast_r1.py">our repository</a>, as a starting point for miners.</p>{fair}</div></section>"""
 
     D = [("Most rows carry a default", "In the table our model sealed for week 2920, 30% of the rows hold a forecast of their own. The other 70% carry one default probability and no marks, because they are opposed (19%, never scored) or were too far from a decision (51%). When the office decides one of those early, the default is graded, and that costs us."),
@@ -132,7 +132,7 @@ def body(N: dict, L: dict, S: dict | None, W: list[dict], M: dict, B) -> str:
          ("January tests short forecasts", "A decision can be graded on any of the last 12 weekly tables, but the first table is from 22 December. The January results test forecasts made one to three weeks ahead. They say nothing about accuracy at the time of filing."),
          ("Somebody could know early", "A person inside the trademark office could mine. The draw is our defence: early knowledge only improves the newest table, and once 12 tables exist, the draw picks that one for about 8% of the decisions. In January there are only one to three tables to draw from, so this defence is weak until March."),
          ("We run most of it", f'We own the only validator, and {COUNT[ours].lower()} of the {COUNT[len(kinds)].lower()} registered keys are ours. {COUNT[bad]} of those attack the subnet on purpose. You do not have to believe our scores: <a href="index.html#check">recompute them</a>. <a href="{blob}/docs/OWNER.md">What the owner can and cannot do</a>'),
-         ("Our own model leads" if leads else "Our own model may lead", ("It leads today, so the weight goes to it." if leads else "If it wins the crown, the weight goes to it.") + " The chain burns miner pay for keys under the owner’s wallet, and we will publish what we see on chain. Any outsider with at least 3% less error takes the crown."),
+         ("Our own model leads" if leads else "Our own model may lead", ("It leads today, so the weight goes to it." if leads else "If it wins the crown, the weight goes to it.") + " The chain burns miner pay for keys under the owner’s wallet" + (": after the first live score our model was credited, and its balance stayed at zero." if leads else ".") + " Any outsider with at least 3% less error takes the crown."),
          ("No firm uses it yet", f'We have not found anyone who has asked for a refusal forecast, and nobody has told us they would pay. We are offering free reports to Brazilian trademark firms to find out. We launch on mainnet only if firms use it: <a href="{blob}/docs/GO_TO_MARKET.md">our launch conditions</a>.')]
     doubts = f"""<section class="sheet" id="doubts"><div class="in"><div class="side"><h2 data-rise>What you should doubt</h2><p>These are the weak points we know of.</p></div>
 <div class="list-of">{"".join(f"<div data-rise><h3>{h}</h3><p>{x}</p></div>" for h, x in D)}</div></div></section>"""
