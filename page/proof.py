@@ -41,7 +41,7 @@ WEAVE = open(os.path.join(HERE, "static", "weave.js"), encoding="utf-8").read().
 JS = r"""
 (function(){
 var K=[],H0=[],D=JSON.parse(document.getElementById('data').textContent),$=function(i){return document.getElementById(i)};
-""" + HASH + WEAVE + r"""function seal(p,prob,marks,r){var h=climb(sha([0].concat(leaf(p,prob,marks))),r.i,D.size,r.path);return h&&hex(sha(txt('clearance/bind/v1').concat(h,txt(D.hotkey))))}
+""" + HASH + WEAVE + r"""function seal(p,prob,marks,r){var h=climb(sha([0].concat(leaf(p,prob,marks))),r.i,D.size,r.path);return h&&hex(D.bound?sha(txt('clearance/bind/v1').concat(h,txt(D.hotkey))):h)}
 window.clearanceSeal=seal;var cur=0,turn=0;
 function read(){var v=$('risk').value.trim().replace(',','.'),prob=Math.round(parseFloat(v)*10),bad=!/^\d+(\.\d)?$/.test(v)||prob>1000,m=[];document.querySelectorAll('#marks input').forEach(function(x){var s=x.value.trim();if(!/^\d{1,9}$/.test(s)||+s===0)bad=true;else m.push(+s)});
 if(new Set(m).size!==m.length)bad=true;return{prob:prob,marks:m,bad:bad}}
@@ -96,19 +96,20 @@ def rows(bundle: str, issue: int, hotkey: str, arch: dict) -> tuple[list[dict], 
     meta = json.load(open(os.path.join(bundle, "bundle.json"), encoding="utf-8")).get("mirror_copies", {})
     weeks = {int(k): v for k, v in c.items()}
     week = max(weeks)
-    w, root, size, _, mirror, block, _ = weeks[week]
+    _, root, size, _, mirror, block, *b = weeks[week]
+    bound = bool(b and b[0])                  # the first two live tables were sealed without the miner's key
     base = os.path.join("kept", hotkey)       # live weeks: what the validator kept; rehearsals: the copied mirror
     if not os.path.exists(os.path.join(bundle, base, "reveals", f"{issue}.jsonl.gz")):
         base = next(v + mirror[len(k):] for k, v in meta.items() if mirror.startswith(k))
     with gzip.open(os.path.join(bundle, base, "reveals", f"{issue}.jsonl.gz"), "rt") as f:
-        rev = {r["p"]: r for r in map(json.loads, f) if r["w"] == week}
+        rev = {f"{int(r['p']):09d}": r for r in map(json.loads, f) if r["w"] == week}     # text in a miner's file, a number in what the validator kept
     it = pd.read_parquet(os.path.join(bundle, "tables", "items.parquet"), columns=["p", "merit_n", "eligible", "label_kind", "label", "nice"])
     it = it[(it.merit_n == issue) & it.eligible.fillna(False).astype(bool) & it.p.isin(rev)]
     out = []
     for r in it.itertuples():
         x = rev[r.p]
         lf = Leaf.from_bytes(bytes.fromhex(x["leaf"]))
-        assert verify_leaf(bytes.fromhex(x["leaf"]), x["i"], size, [bytes.fromhex(h) for h in x["path"]], bytes.fromhex(root), hotkey), r.p
+        assert verify_leaf(bytes.fromhex(x["leaf"]), x["i"], size, [bytes.fromhex(h) for h in x["path"]], bytes.fromhex(root), hotkey if bound else None), r.p
         if r.label_kind in KIND and lf.earlier:
             hit = [f"No.\u00a0{k}" for k, m in enumerate(lf.earlier, 1) if str(m) in {m.lstrip("0") for m in r.label if m.isdigit()}]
             found = ("The mark that the examiner cited is not in the row." if not hit else f"The mark that the examiner cited is {hit[0]} in the row." if len(hit) == 1
@@ -117,7 +118,7 @@ def rows(bundle: str, issue: int, hotkey: str, arch: dict) -> tuple[list[dict], 
                 "p": r.p, "i": x["i"], "path": x["path"], "prob": lf.p_conflict, "marks": list(lf.earlier), "short": KIND[r.label_kind][0],
                 "what": KIND[r.label_kind][1].format(found), "cited": [int(m) for m in r.label if m.isdigit()] if r.label_kind != "none" else []}))
     out = [r for _, r in sorted(out, key=lambda x: x[0])]
-    return [r for r in out if r["short"] != "approved"][:3] + [r for r in out if r["short"] == "approved"][:3], [week, root, size, block]
+    return [r for r in out if r["short"] != "approved"][:3] + [r for r in out if r["short"] == "approved"][:3], [week, root, size, block, bound]
 
 
 def main():
@@ -131,9 +132,12 @@ def main():
     issue = a.issue or max(int(f[5:-5]) for f in os.listdir(adir) if f.startswith("issue"))
     arch = json.load(open(os.path.join(adir, f"issue{issue}.json"), encoding="utf-8"))
     rehearsal, hotkey = bool(arch.get("deadline_shift_days")), a.hotkey or arch["head"]
-    R, (week, root, size, block) = rows(a.bundle, issue, hotkey, arch)
-    data = {"root": root, "size": size, "hotkey": hotkey, "rows": R, "dyed": not rehearsal,
+    R, (week, root, size, block, bound) = rows(a.bundle, issue, hotkey, arch)
+    data = {"root": root, "size": size, "hotkey": hotkey, "bound": bound, "rows": R, "dyed": not rehearsal,
             "ink": [[weave.FIGURE, weave.GROUND], [weave.UNDYED_GROUND, RAW_LIGHT]]}
+    last_step = ("<h3>Bind</h3><p>It hashes the top together with the miner’s public key. A copier who seals the same fingerprint under another key fails here.</p>" if bound else
+                 "<h3>Compare</h3><p>The top of the tree is the sealed fingerprint. This is one of our first two tables, sealed on 22 December, before the miner’s public key became part of every seal. "
+                 "A copier repeated this seal and got nothing: it counts only for the miner who sealed it first. In later tables the key is hashed in too.</p>")
     where = (f"on our private rehearsal chain, block {block:,}" if rehearsal else
              f'on Bittensor testnet, <a href="https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Ftest.finney.opentensor.ai#/explorer/query/{block}">block {block:,}</a>')
     tag = ('<span class="tag replay">Rehearsal on a private chain, public files</span>' if rehearsal else '<span class="tag live">Live on Bittensor testnet, NetUID 756</span>')
@@ -152,7 +156,7 @@ def main():
 <section class="sheet"><div class="in"><div class="side"><h2 data-rise>What your browser just did</h2></div><ol class="did">
 <li><h3>Hash the row</h3><p>The application number, the risk and the marks become a few bytes, and SHA-256 turns them into one hash.</p></li>
 <li><h3>Climb</h3><p>It joins that hash with {len(R[0]["path"])} others from the proof, one level at a time, up to the top of the tree over all {size:,} rows.</p></li>
-<li><h3>Bind</h3><p>It hashes the top together with the miner’s public key. A copier who seals the same fingerprint under another key fails here.</p></li></ol>
+<li>{last_step}</li></ol>
 <p class="soft">Six rows are on this page: the first three blocked and the first three approved, in an order set by a public random number (drand round {arch["drand_round"]}), among the rows that name marks. It runs in your browser and sends nothing.</p></div></section>
 <section class="sheet"><div class="in"><div class="side"><h2 data-rise>You do not have to trust this page</h2></div><p class="lede">The same check on every row, every miner and every score, from the public files. You need git and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>:</p>
 <pre>git clone {REPO} &amp;&amp; cd clearance-subnet
