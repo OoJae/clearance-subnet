@@ -69,6 +69,7 @@ def opened(bundle: str, reveals: str | None, r: dict, hotkey: str) -> dict[str, 
     if path:
         with gzip.open(path, "rt") as f:
             for x in map(json.loads, f):
+                x["p"] = f"{int(x['p']):09d}"         # text in a miner's file, a number in what the validator kept
                 c = seals.get(x["w"])
                 lf = Leaf.from_bytes(bytes.fromhex(x["leaf"]))
                 if c is None or f"{lf.process:09d}" != x["p"] or not verify_leaf(bytes.fromhex(x["leaf"]), x["i"], int(c[2]), [bytes.fromhex(s) for s in x["path"]],

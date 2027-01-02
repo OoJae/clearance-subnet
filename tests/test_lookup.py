@@ -16,6 +16,7 @@ import pytest
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "page")
 sys.path.insert(0, PAGE)
 import lookup  # noqa: E402
+import proof  # noqa: E402
 
 from clearance.miner.table import Table, write_reveals  # noqa: E402
 from clearance.protocol.leaf import Leaf  # noqa: E402
@@ -25,8 +26,8 @@ from clearance.rpi.queue import QueueIndex, queue_hash  # noqa: E402
 HK, N, G = "5DDNVKYKCDHczfwMGi9b3ChXPcxe3ub3H6R5Nxr9VtQwBs6r", 111, 110
 
 
-@pytest.fixture()
-def world(tmp_path):
+@pytest.fixture(params=[int, str], ids=["kept by the validator", "a miner's file"])
+def world(tmp_path, request):
     """600 applications: a third decided in gazette 111, one closed, one opposed, one with a question, the rest waiting."""
     p = [f"{930000001 + i}" for i in range(600)]
     items = pd.DataFrame({"p": p, "pub_n": [100] * 599 + [111], "merit_n": [N if i % 3 == 0 else None for i in range(600)], "arch_n": [N if i == 1 else None for i in range(600)],
@@ -42,7 +43,7 @@ def world(tmp_path):
     q = QueueIndex(items.assign(pid=items.p.astype(np.int64))).queue(G)
     table = Table.build(G, q, lambda pid: Leaf(pid, 100 + pid % 800, (900000001, 900000002) if pid % 2 else (900000002,)))
     reveals = [table.reveal(int(x)) for x in items.p[items.merit_n == N]]
-    write_reveals(str(b / "kept" / HK / "reveals" / f"{N}.jsonl.gz"), reveals)
+    write_reveals(str(b / "kept" / HK / "reveals" / f"{N}.jsonl.gz"), [{**r, "p": request.param(r["p"])} for r in reveals])
     rec = {"issue": N, "head": HK, "genesis_week": G, "randomness": "cd" * 32, "drand_round": 5,
            "commitments": {HK: {str(G): [G, bind_root(table.root, HK).hex(), len(q), queue_hash(q).hex(), "https://m", 77, True]}}}
     (b / "archive" / f"issue{N}.json").write_text(json.dumps(rec))
@@ -84,6 +85,17 @@ def test_no_forecast_of_a_waiting_application_gets_out(world):
     p, (_, (i, w, leaf, path, cited)) = next(iter(rows.items()))
     raw = base64.b64decode(path)
     assert verify_leaf(bytes.fromhex(leaf), i, 599, [raw[k:k + 32] for k in range(0, len(raw), 32)], bytes.fromhex(M["seals"][HK][w][0]), HK)
+
+
+@pytest.mark.parametrize("bound", [True, False])
+def test_the_proof_page_finds_its_rows_in_what_the_validator_kept(world, bound):
+    os.makedirs(os.path.join(world.bundle, "tables"))
+    world.items.assign(eligible=True, nice=[["35"]] * 600, label=[x or [] for x in world.items.label]).to_parquet(os.path.join(world.bundle, "tables", "items.parquet"))
+    seal = world.rec["commitments"][HK][str(G)]
+    seal[1], seal[6] = (bind_root(world.table.root, HK) if bound else world.table.root).hex(), bound
+    rows, got = proof.rows(world.bundle, N, HK, world.rec)
+    assert [r["short"] for r in rows] == ["refused"] * 3 + ["not blocked"] * 3 and got == [G, seal[1], 599, 77, bound]
+    assert all(r["marks"] and type(r["p"]) is str and len(r["p"]) == 9 for r in rows)
 
 
 def test_a_row_that_does_not_open_the_seal_stops_the_build(world):
