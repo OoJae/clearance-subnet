@@ -103,7 +103,7 @@ def main():
 ["Monitoring tools", "Send alerts from the gazette", "A forecast"]])}<div class="two after"><p>We test R$ 500 a month per firm. That price is our assumption. About 50 firms would cover the costs without emissions.</p>
 <p>Five firms get an offer of a free report on 7 January. <b>Nobody has told us yet that they would pay.</b></p></div>"""),
         ("onred back", f"""{still("6")}<h2>What you should doubt</h2><ul><li>70% of the rows our model sealed for week 2920 carry a default, not a forecast of their own.</li><li>28% of its first-ranked marks had already lapsed or been refused for good.</li>
-<li>We run the only validator and five of the six registered keys.</li><li>We tested files close to a decision. We do not know how well this works on the day of filing.</li><li>One country, one office, one founder.</li></ul>"""),
+<li>We run the only validator and five of the eight registered keys.</li><li>We tested files close to a decision. We do not know how well this works on the day of filing.</li><li>One country, one office, one founder.</li></ul>"""),
         ("if", f"""<div class="half"><h2>We launch on mainnet only if</h2><ul><li>three firms sign a letter of interest, and one pays for a pilot</li><li>two miners we do not control beat the baseline</li>
 <li>eight weeks of live scores are public</li><li>an outside reviewer has tried to break the final scoring rules</li></ul><p style="margin:20px 0 8px">Until then we are looking for an outside validator, better miners and five pilot firms.</p><p style="margin:0"><a href="{REPO}">{REPO.removeprefix("https://")}</a></p></div>
 <div class="right" style="width:432px">{still("raw", cut="tall")}<span class="tag replay">Still to come</span></div>"""),

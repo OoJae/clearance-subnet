@@ -4,5 +4,7 @@
  "5DXeLvQib7aNXAmAxb29WTdwGG2ThJzgB31cTrecXy4SSR5f": {"name": {"en": "Copier", "pt": "Copiador"}, "kind": "copy"},
  "5FHwBWFXVxD3YnjRy6qUkjsYXEW9oHRGHUitZnR8Z5UKREHg": {"name": {"en": "Late sealer", "pt": "Atrasado"}, "kind": "late"},
  "5G6rNbMzF9p182EgfCytuu47AmVZWcX26PGj2TPPZeJgL4bD": {"name": {"en": "Always “no conflict”", "pt": "Sempre “sem conflito”"}, "kind": "none"},
- "5GjXDawqa6oE7v7CdwndPMDZQHNNehNNBGcA38BpWY3mYmhe": {"name": {"en": "Independent miner", "pt": "Participante independente"}, "kind": "miner"}
+ "5GjXDawqa6oE7v7CdwndPMDZQHNNehNNBGcA38BpWY3mYmhe": {"name": {"en": "Independent miner", "pt": "Participante independente"}, "kind": "miner"},
+ "5EXFQDa1mmhfUA3X7dpA6agH9iaFNSSCX7wztkbqo2nA8Wic": {"name": {"en": "Independent miner 2", "pt": "Participante independente 2"}, "kind": "miner"},
+ "5E7shBpWMHEvRvqioNwtzmC8aQ3gUc1zH28d2ej41LwEAAGF": {"name": {"en": "Independent miner 3", "pt": "Participante independente 3"}, "kind": "miner"}
 }
